@@ -9,6 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="{% static 'css/base.css' %}">
     <link rel="stylesheet" href="{% static 'css/fontawesomefree/css/fontawesome.css' %}" type="text/css">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}" type="text/css">
     <link rel="stylesheet" href="{% static 'css/fontawesomefree/css/solid.css' %}" type="text/css">
     <title>{% block title %}Base Titel{% endblock %}</title>
 </head>
@@ -30,7 +31,7 @@
           <a class="nav-link" href="#"><i class="fa-solid fa-message fa-xl mx-2"></i></a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#"><i class="fa-solid fa-user fa-xl mx-2"></i></a>
+          <a class="nav-link" href="{% url 'login' %}"><i class="fa-solid fa-user fa-xl mx-2"></i></a>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="#"><i class="fa-solid fa-cart-shopping fa-xl ms-2 me-5"></i></a>

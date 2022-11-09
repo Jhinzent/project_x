@@ -1,0 +1,10 @@
+.carousel-item img {
+    object-fit: cover;
+    object-position: center;
+    height: 55vh;
+    overflow: hidden;
+}
+
+#carousel {
+    background-color: rgba(224, 224, 224, 0.75)
+}
