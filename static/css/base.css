@@ -26,10 +26,35 @@ a {
     font-size: 1.1rem;
 }
 
+nav form {
+    width: 51.8vw;
+    margin: 0 7vw 0 11.7vw;
+}
+
+nav ul {
+    margin: 0 3vw 0 0;
+}
+
 .logo {
-    margin: 0 9% 0 9%;
+    margin: 0 0 0 9vw;
+}
+
+.amount {
+    font-size: 1.5rem
 }
 
 .form-rounded {
     border-radius: 1rem;
+}
+
+#currency {
+    position: fixed;
+    top: 58px;
+    right: 0;
+    z-index: 2;
+    background-color: #212529;
+}
+
+#currency span {
+    color: #7ce3ef;
 }

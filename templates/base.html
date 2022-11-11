@@ -16,19 +16,21 @@
     <title>{% block title %}Base Titel{% endblock %}</title>
 </head>
 <body>
+<div id="currency">
+    <span><i class="fa-solid fa-coins fa-xl mx-2"></i></span>
+    <span class="amount me-2">0.00</span>
+</div>
     <nav class="navbar navbar-dark bg-dark flex-nowrap">
   <div class="container-fluid flex-nowrap">
-    <a class="navbar-brand logo" href="#">Logo</a>
     <div class="d-flex flex-nowrap flex-grow-0 w-100" id="navbarSupportedContent">
-        <form class="d-flex flex-nowrap mx-5 w-100" role="search">
+        <a class="navbar-brand logo" href="#">Logo</a>
+        <form class="d-flex flex-nowrap pe-4" role="search">
             <div class="input-group flex-nowrap">
                 <input class="form-control form-rounded" type="search" placeholder="Search" aria-label="Search" aria-describedby="button-addon2">
                 <button class="btn bg-white form-rounded" type="button" id="button-addon2"><i class="fa-solid fa-magnifying-glass"></i></button>
             </div>
       </form>
-        <span class="navbar-text"><i class="fa-solid fa-coins fa-xs mx-2"></i></span>
-          <span class="navbar-text">0.00</span>
-      <ul class="navbar-nav flex-row flex-nowrap float-end ms-5 me-5 mb-2 mb-lg-0">
+      <ul class="navbar-nav flex-row flex-nowrap float-end mb-2 mb-lg-0">
           <li class="nav-item">
           <a class="nav-link" href="#"><i class="fa-solid fa-message fa-xl mx-2"></i></a>
         </li>
