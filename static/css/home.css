@@ -1,0 +1,44 @@
+.carousel-item img {
+    object-fit: cover;
+    object-position: center;
+    height: 55vh;
+    overflow: hidden;
+}
+
+.product-slider {
+    width: 80vw;
+    background-color: rgba(224, 224, 224, 0.75);
+}
+
+.slick-slide {
+    margin: 0 3vw 0 3vw
+}
+
+.slick-prev:before,
+.slick-next:before {
+    color: black;
+}
+
+.slick-slide img {
+    height: auto;
+    width: 100%;
+    object-fit: cover;
+    margin: 2vh 0 0 0;
+}
+
+.slick-slide a {
+    color: black;
+    text-decoration: none;
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+#carousel {
+    background-color: rgba(224, 224, 224, 0.75)
+}
+
+#products-div {
+    width: fit-content;
+    margin: 0 auto 0 auto;
+}
+

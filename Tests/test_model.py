@@ -1,0 +1,19 @@
+from django.test import TestCase
+from Useradmin.models import MyUser
+
+
+class MyUserTestCase(TestCase):
+    def setUp(self):
+        MyUser.objects.create(username="karl", password="karlchen", email="karl.chen@gmx.de")
+
+    def test_user_has_correct_data(self):
+        # user data is correctly assigned, and false data identified
+        karl = MyUser.objects.get(username="karl")
+
+        # test password
+        self.assertEqual(karl.password, "karlchen")
+        self.assertNotEqual(karl.password, "karline1")
+
+        # test email
+        self.assertEqual(karl.email, "karl.chen@gmx.de")
+        self.assertNotEqual(karl.email, "karl.che@gmx.de")
