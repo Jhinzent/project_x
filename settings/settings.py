@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'Useradmin.apps.UseradminConfig',
     'bootstrap5',
     'fontawesomefree',
+    'django_browser_reload',
 ]
 
 MIDDLEWARE = [
@@ -50,6 +51,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'django_browser_reload.middleware.BrowserReloadMiddleware',
 ]
 
 ROOT_URLCONF = 'settings.urls'
