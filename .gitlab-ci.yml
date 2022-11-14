@@ -30,6 +30,13 @@
 # .gitlab-ci.yml are passed to the service and variables defined in the GitLab UI are not.
 # https://gitlab.com/gitlab-org/gitlab/-/issues/30178
 
+# job to run tests
+run_tests: 
+  #overwrite default ruby docker image to python
+  image: python:3.10-slim-buster
+  script:
+    - python3 manage.py test 
+
 variables:
   # DJANGO_CONFIG: "test"
   MYSQL_DATABASE: $MYSQL_DB
