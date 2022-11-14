@@ -6,7 +6,7 @@ from django.utils import timezone
 
 class Product(models.Model):
     PRODUCT_TYPE = [
-        ('Fahrezeug', 'Fahrzeug'),
+        ('Fahrzeug', 'Fahrzeug'),
         ('Baby', 'Baby'),
         ('Bastel- & Künstlerbedarf', 'Bastel- & Künstlerbedarf'),
         ('Beauty & Gesundheit', 'Beauty & Gesundheit'),
