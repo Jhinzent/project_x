@@ -30,8 +30,13 @@
 # .gitlab-ci.yml are passed to the service and variables defined in the GitLab UI are not.
 # https://gitlab.com/gitlab-org/gitlab/-/issues/30178
 
+stages:
+  - test
+  - build
+
 # job to run tests
 run_tests: 
+  stage: test
   #overwrite default ruby docker image to python
   image: python:3.10-slim-buster
   script:
@@ -39,6 +44,7 @@ run_tests:
 
 #build docker image
 build_image:
+  stage: build
   image: docker:20.10.16
   services:
     - docker:20.10.16-dind
