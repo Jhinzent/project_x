@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'Useradmin.apps.UseradminConfig',
     'bootstrap5',
     'fontawesomefree',
+    'Products.apps.ProductsConfig'
 ]
 
 MIDDLEWARE = [

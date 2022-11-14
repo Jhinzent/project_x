@@ -1,0 +1,18 @@
+{% extends 'home.html' %}
+{% load static %}
+
+{% block title %}Products list{% endblock %}
+
+{% block content %}
+    <h2>Products list</h2>
+    <ul>
+        {% for product in all_the_products %}
+            <a href={% url 'product-detail' product.id %}>more</a>
+            {{ product.title }} / {{ product.get_type_display }}<br>
+            <br>
+        {% endfor %}
+    </ul>
+
+
+    <a href={% url 'product-create' %}>Add a new product</a><br>
+{% endblock %}

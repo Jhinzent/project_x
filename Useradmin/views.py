@@ -15,6 +15,7 @@ class MySignUp(generic.CreateView):
     success_url = reverse_lazy('login')
     template_name = 'signup.html'
 
+
 class MyLoginView(LoginView):
     template_name = 'registration/login.html'
 
