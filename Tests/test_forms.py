@@ -13,7 +13,7 @@ class LogInTest(TestCase):
         self.client = Client()
 
         # create test user
-        MyUser.objects.create_user(username="karl", password="karlchen")
+        MyUser.objects.create_user(username="karl", password="karlchen", date_of_birth="1990-11-10")
 
     def test_login(self):
         # send login data
@@ -38,10 +38,16 @@ class SignUpTest(TestCase):
     def test_signup_fails_if_password_shorter_than_8_characters(self):
         # signup must go wrong, since the password is too short (< 8 characters).
         # so there can't result a user in the signup, which is equivalent to an AnonymousUser object instance
-        signup_post = self.client.post('/useradmin/signup/', {'username': 'karl', 'password': 'karl'})
+        signup_post = self.client.post('/useradmin/signup/', {'username': 'karl', 'password': 'karl', 'date_of_birth': '1990-11-10'})
         self.assertIsInstance(signup_post.context['user'], AnonymousUser)
 
         #self.assertContains(s)'This password is too short.It must contain at least 8 characters.'
+
+    def test_signup_fails_if_date_of_birth_is_empty(self):
+        # signup must go wrong, since the date_of_birth is not entered
+        # so there can't result a user in the signup, which is equivalent to an AnonymousUser object instance
+        signup_post = self.client.post('/useradmin/signup/', {'username': 'karl', 'password': 'karlchen'})
+        self.assertIsInstance(signup_post.context['user'], AnonymousUser)
 
     # def test_signup_succeeds_if_all_necessary_data_is_filled_in(self):
     #     # profile_picture is necessary, but set to be blank=true, why?
