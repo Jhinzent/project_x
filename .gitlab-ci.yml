@@ -52,10 +52,17 @@ build_image:
     - docker-20.10.16-dind
   services:
     - docker:dind
+    - name: docker:20.10.16-dind
+      alias: docker
+      # in our experience although you'd assume this would be sufficient, this did 
+      # nothing to prevent connection errors without `DOCKER_TLS_CERTDIR` being set 
+      # to an empty string, and I would call that beyond mildly infuriating.
+      command: ["--tls=false"]
+
   variables:
     # Tell docker CLI how to talk to Docker daemon; see
     # https://docs.gitlab.com/ee/ci/docker/using_docker_build.html#use-docker-in-docker-executor
-    DOCKER_HOST: tcp://127.0.0.1:2375/
+    DOCKER_HOST: tcp://docker:2375
     # Use the overlayfs driver for improved performance:
     DOCKER_DRIVER: overlay2
     DOCKER_TLS_CERTDIR: "/certs"
