@@ -1,11 +1,6 @@
 <!DOCTYPE html>
 <html>
-
 <head>
-  
-  {% block css %}
-  {% endblock %}
-
   {% load static %}
   {% load bootstrap5 %}
   {% bootstrap_css %}
@@ -13,6 +8,13 @@
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{% static 'css/fontawesomefree/css/fontawesome.css' %}" type="text/css">
+  <link rel="stylesheet" href="{% static 'css/fontawesomefree/css/solid.css' %}" type="text/css">
+  <link rel="stylesheet" href="{% static 'css/slick/slick.css' %}" type="text/css">
+  <link rel="stylesheet" type="text/css" href="{% static 'css/slick/slick-theme.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/base.css' %}" type="text/css">
+  {% block css %}
+  {% endblock %}
 
   <title>{% block title %}Base Titel{% endblock %}</title>
 </head>
