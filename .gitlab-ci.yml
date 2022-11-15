@@ -57,7 +57,7 @@ build_image:
   before_script:
     - docker login -u $DOCKER_USER -p $DOCKER_PASSWORD
   script: 
-    - docker build -t maroka1011/memory_market1.0:mm1
-    - docker push maroka1011/memory_market1.0:mm1
+    - docker build -t maroka1011/memory_market1.0:mm1.0 .
+    - docker push maroka1011/memory_market1.0:mm1.0
 
 
