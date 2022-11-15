@@ -47,11 +47,11 @@ run_tests:
 #build docker image
 build_image:
   stage: build
-  image: docker:20.10.16
+  image: docker:latest
   tags:
-    - docker-20.10.16-dind
+    - docker-latest-dind
   services:
-    - docker:20.10.16-dind
+    - docker:dind
   variables:
     DOCKER_TLS_CERTDIR: "/certs"
   before_script:
