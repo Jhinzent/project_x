@@ -51,7 +51,7 @@ build_image:
   tags:
     - docker-20.10.16-dind
   services:
-    - docker:dind
+    #- docker:dind
     - name: docker:20.10.16-dind
       alias: docker
       # in our experience although you'd assume this would be sufficient, this did 
@@ -68,7 +68,7 @@ build_image:
     DOCKER_TLS_CERTDIR: "/certs"
 
   before_script:
-    - docker login -u $DOCKER_USER -p $DOCKER_PASSWORD
+    - docker login -u $DOCKER_USER --password_stdin $DOCKER_PASSWORD
   script: 
     - docker build -t maroka1011/memory_market1.0:mm1.0 .
     - docker push maroka1011/memory_market1.0:mm1.0
