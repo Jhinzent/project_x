@@ -39,6 +39,8 @@ run_tests:
   stage: test
   #overwrite default ruby docker image to python
   image: python:3.8-slim-buster
+  before_script:
+    - pip install -r requirements.txt
   script:
     - python3 manage.py test 
 
