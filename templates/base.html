@@ -11,19 +11,21 @@
     <link rel="stylesheet" href="{% static 'css/fontawesomefree/css/solid.css' %}" type="text/css">
     <link rel="stylesheet" href="{% static 'css/slick/slick.css' %}" type="text/css">
     <link rel="stylesheet" type="text/css" href="{% static 'css/slick/slick-theme.css' %}"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Play&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/base.css' %}" type="text/css">
     {% block css %}CSS{% endblock %}
     <title>{% block title %}Base Titel{% endblock %}</title>
 </head>
 <body>
 <div id="currency">
-    <span><i class="fa-solid fa-coins fa-xl mx-2"></i></span>
-    <span class="amount me-2">0.00</span>
+    <div><i class="fa-solid fa-coins fa-xl mx-2"></i></div>
+    <div><span class="amount me-2">0.00</span></div>
 </div>
-    <nav class="navbar navbar-dark bg-dark flex-nowrap">
+    <nav class="navbar navbar-dark bg-dark flex-nowrap pb-0">
   <div class="container-fluid flex-nowrap">
     <div class="d-flex flex-nowrap flex-grow-0 w-100" id="navbarSupportedContent">
-        <a class="navbar-brand logo" href="#">Logo</a>
+        <a class="navbar-brand logo" href="{% url 'home' %}"><span>Logo</span></a>
         <form class="d-flex flex-nowrap pe-4" role="search">
             <div class="input-group flex-nowrap">
                 <input class="form-control form-rounded" type="search" placeholder="Search" aria-label="Search" aria-describedby="button-addon2">
@@ -32,13 +34,94 @@
       </form>
       <ul class="navbar-nav flex-row flex-nowrap float-end mb-2 mb-lg-0">
           <li class="nav-item">
-          <a class="nav-link" href="#"><i class="fa-solid fa-message fa-xl mx-2"></i></a>
+          <a class="nav-link" href="#"><i class="fa-solid fa-message fa-lg mx-2"></i></a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="{% url 'login' %}"><i class="fa-solid fa-user fa-xl mx-2"></i></a>
+          <a class="nav-link" href="{% url 'login' %}"><i class="fa-solid fa-user fa-lg mx-2"></i></a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#"><i class="fa-solid fa-cart-shopping fa-xl ms-2 me-5"></i></a>
+          <a class="nav-link" href="#"><i class="fa-solid fa-cart-shopping fa-lg ms-2 me-5"></i></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<nav id="category-nav" class="navbar navbar-dark bg-dark flex-nowrap py-0">
+  <div class="container-fluid flex-nowrap">
+    <div class="d-flex flex-nowrap flex-grow-0 w-100">
+      <ul id="category-ul" class="navbar-nav d-flex justify-content-evenly flex-row flex-nowrap w-75 mx-auto float-end mb-2 mb-lg-0">
+          <li class="nav-item">
+              <div class="dropdown">
+          <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button class="dropbtn">Kleidung & Accessoires</button></a>
+              <div class="dropdown-content">
+                  <a href="#">Beauty & Gesundheit</a>
+                  <a href="#">Uhren & Schmuck</a>
+              </div>
+              </div>
+        </li>
+          <li class="divider-container"><div class="divider"></div></li>
+          <li class="nav-item">
+              <div class="dropdown">
+          <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button class="dropbtn">Sammeln & Seltenes</button></a>
+              <div class="dropdown-content">
+                  <a href="#">Briefmarken</a>
+                  <a href="#">Münzen</a>
+              </div>
+              </div>
+        </li>
+          <li><div class="divider"></div></li>
+          <li class="nav-item">
+              <div class="dropdown">
+          <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button class="dropbtn">Elektronik</button></a>
+              <div class="dropdown-content">
+                  <a href="#">Computer, Tablets & Netzwerk</a>
+                  <a href="#">Filme & Serien</a>
+                  <a href="#">Foto & Camcorder</a>
+                  <a href="#">Handy & Kommunikation</a>
+                  <a href="#">Musik</a>
+                  <a href="#">PC- & Videospiele</a>
+                  <a href="#">TV, Video & Audio</a>
+              </div>
+              </div>
+        </li>
+          <li><div class="divider"></div></li>
+          <li class="nav-item">
+              <div class="dropdown">
+          <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button class="dropbtn">Haus & Garten</button></a>
+              <div class="dropdown-content">
+                  <a href="#">Garten & Terasse</a>
+                  <a href="#">Haushaltsgeräte</a>
+                  <a href="#">Haustierbedarf</a>
+                  <a href="#">Möbel & Wohnen</a>
+              </div>
+              </div>
+        </li>
+          <li><div class="divider"></div></li>
+          <li class="nav-item">
+              <div class="dropdown">
+          <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button class="dropbtn">Business & Industrie</button></a>
+              <div class="dropdown-content">
+                  <a href="#">Büro & Schreibwaren</a>
+                  <a href="#">Heimwerk</a>
+              </div>
+              </div>
+        </li>
+          <li><div class="divider"></div></li>
+          <li class="nav-item">
+              <div class="dropdown">
+          <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button class="dropbtn">Sonstiges</button></a>
+              <div class="dropdown-content">
+                  <a href="#">Baby</a>
+                  <a href="#">Fahrzeug</a>
+                  <a href="#">Bastel- und Künstlerbedarf</a>
+                  <a href="#">Bücher & Zeitschriften</a>
+                  <a href="#">Feinschmecker</a>
+                  <a href="#">Spielzeug</a>
+                  <a href="#">Reisen</a>
+                  <a href="#">Sport</a>
+                  <a href="#">Tickets</a>
+              </div>
+              </div>
         </li>
       </ul>
     </div>
@@ -47,6 +130,25 @@
     {% block content %}Base Block{% endblock %}
     <br />
     Mehr Inhalt
+<footer>
+<div class="footer">
+<div class="row">
+<ul>
+<li><a href="#">Contact us</a></li>
+<li><a href="#">Our Services</a></li>
+<li><a href="#">Privacy Policy</a></li>
+<li><a href="#">Terms & Conditions</a></li>
+<li><a href="#">Career</a></li>
+</ul>
+</div>
+
+<div class="row">
+    <span>
+        Copyright © 2021 - All rights reserved
+    </span>
+</div>
+</div>
+</footer>
 <script type="text/javascript" src="//code.jquery.com/jquery-1.11.0.min.js"></script>
 <script type="text/javascript" src="//code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
 <script type="text/javascript" src="{% static 'css/slick/slick.min.js' %}"></script>

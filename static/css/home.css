@@ -35,7 +35,7 @@ a {
     text-decoration: none;
 }
 
-span {
+.product-slider span {
     font-size: 1.3rem;
     font-weight: 500;
 }
@@ -58,10 +58,18 @@ span {
 
 #category-div img {
     margin: 0 3% 0 0;
-    height: auto;
-    width: 80px;
-    overflow: hidden;
+    max-height: 40px;
+    width: auto;
     object-fit: cover;
+}
+
+.col {
+    vertical-align: middle;
+}
+
+.align-items-center {
+    display: flex;
+    align-items: center;
 }
 
 #products-div {
