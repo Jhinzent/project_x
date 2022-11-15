@@ -47,9 +47,9 @@ run_tests:
 #build docker image
 build_image:
   stage: build
-  image: docker:latest
+  image: docker:20.10.16
   tags:
-    - docker-latest-dind
+    - docker-20.10.16-dind
   services:
     - docker:dind
   variables:
