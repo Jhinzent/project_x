@@ -48,6 +48,8 @@ run_tests:
 build_image:
   stage: build
   image: docker:20.10.16
+  tags:
+    - docker-20.10.16-dind
   services:
     - docker:20.10.16-dind
   variables:
