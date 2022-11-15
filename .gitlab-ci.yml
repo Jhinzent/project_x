@@ -30,53 +30,43 @@
 # .gitlab-ci.yml are passed to the service and variables defined in the GitLab UI are not.
 # https://gitlab.com/gitlab-org/gitlab/-/issues/30178
 
-variables:
-  # DJANGO_CONFIG: "test"
-  MYSQL_DATABASE: $MYSQL_DB
-  MYSQL_ROOT_PASSWORD: $MYSQL_PASS
-  MYSQL_USER: $MYSQL_USER
-  MYSQL_PASSWORD: $MYSQL_PASS
+stages:
+  - test
+  - build
 
-default:
-  image: ubuntu:20.04
-  #
-  # Pick zero or more services to be used on all builds.
-  # Only needed when using a docker container to run your tests in.
-  # Check out: https://docs.gitlab.com/ee/ci/services/index.html
-  services:
-    - mysql:8.0
-  #
-  # This folder is cached between builds
-  # http://docs.gitlab.com/ee/ci/yaml/README.html#cache
-  cache:
-    paths:
-      - ~/.cache/pip/
-  before_script:
-    - apt -y update
-    - apt -y install apt-utils
-    - apt -y install net-tools python3.8 python3-pip mysql-client libmysqlclient-dev
-    - apt -y upgrade
-    - pip3 install -r requirements.txt
-
-
-migrations:
-  stage: build
-  script:
-    - python3 manage.py makemigrations
-    # - python3 manage.py makemigrations myapp
-    - python3 manage.py migrate
-    - python3 manage.py check
-
-
-django-tests:
+# job to run tests
+run_tests: 
   stage: test
+  #overwrite default ruby docker image to python
+  image: python:3.8-slim-buster
+  before_script:
+    - pip install -r requirements.txt
   script:
-    # The MYSQL user only gets permissions for MYSQL_DB, so Django can't create a test database.
-    - echo "GRANT ALL on *.* to '${MYSQL_USER}';"| mysql -u root --password="${MYSQL_ROOT_PASSWORD}" -h mysql
-    # use python3 explicitly. see https://wiki.ubuntu.com/Python/3
-    - python3 manage.py test
+    - python3 manage.py test 
 
-deploy:
-  stage: deploy
-  script: echo "Define your deployment script!"
-  environment: production
+#build docker image
+build_image:
+  stage: build
+  image: docker:20.10.16
+  tags:
+    - docker-20.10.16-dind
+  services:
+    - name: docker:20.10.16-dind
+      alias: docker
+      #command: ["--tls=false"]
+
+  variables:
+    # Tell docker CLI how to talk to Docker daemon; see
+    # https://docs.gitlab.com/ee/ci/docker/using_docker_build.html#use-docker-in-docker-executor
+    DOCKER_HOST: tcp://docker:2375
+    # Use the overlayfs driver for improved performance:
+    DOCKER_DRIVER: overlay2
+    DOCKER_TLS_CERTDIR: ""
+
+  before_script:
+    - docker login -u $DOCKER_USER -p $DOCKER_PASSWORD
+  script: 
+    - docker build -t maroka1011/memory_market1.0:mm1.0 .
+    - docker push maroka1011/memory_market1.0:mm1.0
+
+

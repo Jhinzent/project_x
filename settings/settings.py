@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-2hdt3#v_%9mw_)_f8c&x!ra-28eu@)z+!p+#=rh)#$ky@p)0w^
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -41,6 +41,9 @@ INSTALLED_APPS = [
     'bootstrap5',
     'fontawesomefree',
     'django_browser_reload',
+    'Products.apps.ProductsConfig',
+    'Reviews.apps.ReviewsConfig',
+    'Votes.apps.VotesConfig'
 ]
 
 MIDDLEWARE = [

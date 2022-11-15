@@ -1,12 +1,27 @@
 {% extends 'base.html' %}
+{% load static %}
+{% load bootstrap5 %}
+{% bootstrap_css %}
+{% bootstrap_javascript %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/login.css' %}" type="text/css">
+{% endblock %}
 
 {% block title %}Login{% endblock %}
 
 {% block content %}
-    <h2>Login</h2>
-    <form method="post">
+<div id="loginBackground">
+    <div id="loginContent">
+        <h2 id="loginHeading">Login</h2>
+        <form method="post" id="loginForm">
         {% csrf_token %}
-        {{ form.as_p }}
-    <button type="submit">Login</button>
-</form>
+        <label for="username" id="usernameLoginLabel">Username:</label><br>
+        <input type="text" id="usernameLoginInput" name="username" placeholder="Type your username"> <br>
+        <label for="password" id="passwordLoginLabel">Password:</label><br>
+        <input type="text" id="passwordLoginInput" name="password" placeholder="Type your password"> <br>
+        <button id="loginButton" type="submit">Login</button>
+        </form>
+    </div>
+</div>
 {% endblock %}
