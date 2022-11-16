@@ -7,11 +7,15 @@
 
 .product-slider {
     width: 80vw;
-    background-color: rgba(224, 224, 224, 0.75);
 }
 
 .slick-slide {
-    margin: 0 3vw 0 3vw
+    margin: 0 3vw 0 3vw;
+    transition: transform .2s;
+}
+
+.slick-list {
+    background-color: rgba(224, 224, 224, 0.75);
 }
 
 .slick-prev:before,
@@ -26,15 +30,46 @@
     margin: 2vh 0 0 0;
 }
 
-.slick-slide a {
+a {
     color: black;
     text-decoration: none;
+}
+
+.product-slider span {
     font-size: 1.3rem;
     font-weight: 500;
 }
 
+.slick-slide:hover {
+    transform: scale(1.05);
+}
+
+.slick-slide a:hover {
+    color: black;
+}
+
 #carousel {
     background-color: rgba(224, 224, 224, 0.75)
+}
+
+#category-div h2 {
+    width: fit-content;
+}
+
+#category-div img {
+    margin: 0 3% 0 0;
+    max-height: 40px;
+    width: auto;
+    object-fit: cover;
+}
+
+.col {
+    vertical-align: middle;
+}
+
+.align-items-center {
+    display: flex;
+    align-items: center;
 }
 
 #products-div {
