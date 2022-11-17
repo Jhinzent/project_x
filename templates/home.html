@@ -68,65 +68,21 @@
   </button>
 </div>
     </div>
-<div id="products-div">
+<div id="products-div" class="mb-5">
 <h3 class="mt-5 mb-4">Vorgestellte Produkte</h3>
-<div class="product-slider mx-auto">
+<div class="product-slider">
+    {% for product in random_products %}
     <div>
         <a href="#">
-            <img src="{% static 'img/carton.jpg' %}">
+            <div class="crop">
+            <img src="{{ product.product_picture.url }}">
+            </div>
             <div class="ps-1">
-                <span>5.99</span>
+                <span>{{ product.price }}</span>
             </div>
         </a>
     </div>
-    <div>
-        <a href="#">
-            <img src="{% static 'img/carton.jpg' %}">
-            <div class="ps-1">
-                <span>5.99</span>
-            </div>
-        </a>
-    </div>
-    <div>
-        <a href="#">
-            <img src="{% static 'img/carton.jpg' %}">
-            <div class="ps-1">
-                <span>5.99</span>
-            </div>
-        </a>
-    </div>
-    <div>
-        <a href="#">
-            <img src="{% static 'img/carton.jpg' %}">
-            <div class="ps-1">
-                <span>5.99</span>
-            </div>
-        </a>
-    </div>
-    <div>
-        <a href="#">
-            <img src="{% static 'img/carton.jpg' %}">
-            <div class="ps-1">
-                <span>5.99</span>
-            </div>
-        </a>
-    </div>
-    <div>
-        <a href="#">
-            <img src="{% static 'img/carton.jpg' %}">
-            <div class="ps-1">
-                <span>5.99</span>
-            </div>
-        </a>
-    </div>
-    <div>
-        <a href="#">
-            <img src="{% static 'img/carton.jpg' %}">
-            <div class="ps-1">
-                <span>5.99</span>
-            </div>
-        </a>
-    </div>
+    {% endfor %}
 </div>
     </div>
 {% endblock %}
