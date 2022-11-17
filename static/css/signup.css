@@ -1,0 +1,100 @@
+#signupContent{
+    border-radius: 5px;
+
+    height: 85vh;
+    width: 500px;
+    margin: 0 auto;
+    margin-top: 20px;
+    padding: 20px;
+    background-color: white;
+}
+
+.infoDiv{
+    display: none;
+    position: absolute;
+    margin-left: 320px;
+
+    background-color:rgb(61, 61, 61);
+    color: white;
+
+    border-radius: 10px;
+
+    padding: 15px;
+}
+
+#usernameInfoIcon:hover + #usernameInfoDiv {
+    display: block;
+}
+
+#dateOfBirthInfoIcon:hover + #dateOfBirthInfoDiv {
+    display: block;
+}
+
+#passwordInfoIcon:hover + #passwordInfoDiv {
+    display: block;
+}
+
+#signupBackground{
+    background-image: url("../img/background.png");
+    height: 100vh;
+    width: 99.2vw;
+
+    padding: 20px;
+}
+
+#signupHeading{
+    margin-top: 30px;
+    text-align: center;
+    font-weight: bold;
+}
+
+#signupForm{
+    margin-top: 60px;
+}
+
+.signupInput{
+    border-style: none;
+    box-shadow: 0px 2px rgb(122, 122, 122);
+    width: 90%;
+    padding: 8px;
+    margin-right: 12px;
+    margin-top: 9px;
+    background-color: rgb(250, 250, 250);
+    border-radius: 5px;
+}
+
+#usernamesignupInput::placeholder,
+#passwordsignupInput::placeholder{
+    font-size: small;
+}
+
+#usernamesignupLabel,
+#passwordsignupLabel{
+    font-size:small;
+    margin-left: 20%;
+    margin-bottom: 5px;
+}
+
+#passwordsignupLabel{
+    margin-top: 20px;
+}
+
+#signupInputDiv{
+    margin-left: 30px;
+    margin-bottom: 80px
+}
+
+#signupButton{
+    border-style: hidden;
+    border-radius: 50px;
+    padding: 5px;
+    padding-left: 100px;
+    padding-right: 100px;
+
+    display: table;
+    margin: 0 auto;
+
+    color: white;
+
+    background-image:url("../img/backgroundGrayDark.png");
+}
