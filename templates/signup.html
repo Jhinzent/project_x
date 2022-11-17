@@ -1,12 +1,56 @@
 {% extends 'base.html' %}
+{% load static %}
+{% load bootstrap5 %}
+{% bootstrap_css %}
+{% bootstrap_javascript %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/fontawesomefree/css/fontawesome.css' %}" type="text/css">
+<link rel="stylesheet" href="{% static 'css/fontawesomefree/css/solid.css' %}" type="text/css">
+<link rel="stylesheet" href="{% static 'css/slick/slick.css' %}" type="text/css">
+<link rel="stylesheet" type="text/css" href="{% static 'css/slick/slick-theme.css' %}"/>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Play&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/base.css' %}" type="text/css">
+<link rel="stylesheet" href="{% static 'css/signup.css' %}" type="text/css">
+{% endblock %}
 
 {% block title %}Sign Up{% endblock %}
 
 {% block content %}
-    <h2>Sign up</h2>
-    <form method="post" enctype="multipart/form-data">
-        {% csrf_token %}
-        {{ form.as_p }}
-    <button type="submit">Sign up</button>
-    </form>
+<div id="signupBackground">
+    <div id="signupContent">
+        <h2 id="signupHeading">Sign Up</h2>
+        <form method="post" id="signupForm" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div id="signupInputDiv">
+                <input type="text" class="signupInput" name="username" placeholder="Username"> 
+                <i class="fa-solid fa-circle-info" id="usernameInfoIcon"></i>
+                <div id="usernameInfoDiv" class="infoDiv">
+                    <p>Required. 150 Characters or fewer.</p>
+                    <p>Allowed Characters: Letters, Digits, @ / ./ + - /_</p>
+                </div> <br><br>
+                <input type="text" class="signupInput" name="firstname" placeholder="First Name"> <br><br>
+                <input type="text" class="signupInput" name="lastname" placeholder="Last Name"> <br><br>
+                <input type="text" class="signupInput" name="dateofbirth" placeholder="Date of Birth">
+                <i class="fa-solid fa-circle-info" id="dateOfBirthInfoIcon"></i>
+                <div id="dateOfBirthInfoDiv" class="infoDiv">
+                    <p>Format:</p>
+                </div> <br><br>
+                <input type="password" class="signupInput" name="password" placeholder="Password">
+                <i class="fa-solid fa-circle-info" id="passwordInfoIcon"></i>
+                <div id="passwordInfoDiv" class="infoDiv">
+                    <p>Can not be similar to your other personal information.</p>
+                    <p>Can not be a commonly used password.</p>
+                    <p>Must not contain only numbers.</p>
+                    <p>Must contain at least 8 characters.</p>
+                </div> <br><br>
+                <input type="password" class="signupInput" name="confirmpassword" placeholder="Confirm Password"> <br><br>
+                <label for="profilepic" id="signupProfilePicLabel">Profile Picture:</label><br>
+                <input type="file" id="signupPictureInput" accept="image/png, image/jpg" name="profilepic">
+            </div>
+            <button id="signupButton" type="submit">Sign Up</button>
+        </form>
+    </div>
+</div>
 {% endblock %}

@@ -5,6 +5,12 @@
 {% bootstrap_javascript %}
 
 {% block css %}
+<link rel="stylesheet" href="{% static 'css/fontawesomefree/css/fontawesome.css' %}" type="text/css">
+<link rel="stylesheet" href="{% static 'css/fontawesomefree/css/solid.css' %}" type="text/css">
+<link rel="stylesheet" href="{% static 'css/slick/slick.css' %}" type="text/css">
+<link rel="stylesheet" type="text/css" href="{% static 'css/slick/slick-theme.css' %}"/>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Play&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/login.css' %}" type="text/css">
 {% endblock %}
 
@@ -19,7 +25,7 @@
         <label for="username" id="usernameLoginLabel">Username:</label><br>
         <input type="text" id="usernameLoginInput" name="username" placeholder="Type your username"> <br>
         <label for="password" id="passwordLoginLabel">Password:</label><br>
-        <input type="text" id="passwordLoginInput" name="password" placeholder="Type your password"> <br>
+        <input type="password" id="passwordLoginInput" name="password" placeholder="Type your password"> <br>
         <button id="loginButton" type="submit">Login</button>
         </form>
     </div>
