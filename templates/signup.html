@@ -21,7 +21,7 @@
 <div id="signupBackground">
     <div id="signupContent">
         <h2 id="signupHeading">Sign Up</h2>
-        <form method="post" id="signupForm">
+        <form method="post" id="signupForm" enctype="multipart/form-data">
             {% csrf_token %}
             <div id="signupInputDiv">
                 <input type="text" class="signupInput" name="username" placeholder="Username"> 
