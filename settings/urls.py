@@ -14,14 +14,27 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.conf import settings
+import random
+from django.shortcuts import render
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
+from Products.models import Product
 from django.views.generic.base import TemplateView
+
+def home_view(request):
+    items = list(Product.objects.all())
+    if(len(items) >= 8):
+        random_products = random.sample(items, 8)
+
+    else:
+        random_products = random.sample(items, len(items))
+    context = {'random_products': random_products}
+    return render(request, 'home.html', context)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('home/', TemplateView.as_view(template_name='home.html'), name='home'),
+    path('home/', home_view, name='home'),
     path('useradmin/', include('Useradmin.urls')),
     path('useradmin/', include('django.contrib.auth.urls')),
     path('__reload__/', include('django_browser_reload.urls')),
@@ -30,3 +43,4 @@ urlpatterns = [
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
