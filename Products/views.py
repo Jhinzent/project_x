@@ -6,10 +6,13 @@ from .forms import ProductForm
 from Products.models import Product
 
 
-class ProductListView(ListView):
-    model = Product
-    context_object_name = 'all_the_products'
-    template_name = 'product-list.html'
+def productListView(request):
+    if request.GET.get('q', ''):
+        products = Product.objects.filter(type = request.GET.get('q').replace('andsign', '&'))
+    else:
+        products = Product.objects.all()
+    context = {'products': products}
+    return render(request, 'product-list.html', context)
 
 
 def product_detail(request, **kwargs):
