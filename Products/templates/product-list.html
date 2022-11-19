@@ -7,8 +7,8 @@
     <h2>Products list</h2>
     <ul>
         {% for product in products %}
-            <a href={% url 'product-detail' product.id %}>more</a>
-            {{ product.title }} / {{ product.get_type_display }}<br>
+            <a href={% url 'product-detail' product.id %}>{{ product.title }} / {{ product.get_type_display }}</a>
+            <!--{{ product.title }} / {{ product.get_type_display }}<br>-->
             <br>
         {% endfor %}
     </ul>

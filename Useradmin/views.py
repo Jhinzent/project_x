@@ -1,12 +1,15 @@
 from django.contrib.auth import (
     login as auth_login,
 )
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView
 from django.http import HttpResponseRedirect
+from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
 from django.views import generic
+from django.views.generic import UpdateView
 from django.views.generic.base import TemplateView
-from .forms import MySignUpForm
+from .forms import MySignUpForm, MyUserEditForm
 from .models import MyUser
 
 
@@ -30,3 +33,25 @@ class MyUserListView(generic.ListView):
     model = MyUser
     context_object_name = 'all_myusers'
     template_name = 'myuser_list.html'
+
+
+def myuser_detail(request, **kwargs):
+    myuser_id = kwargs['pk']
+    myuser = MyUser.objects.get(id=myuser_id)
+    context = {'that_one_user': myuser}
+    return render(request, 'myuser_detail.html', context)
+
+
+class MyUserEditView(UpdateView):
+    model = MyUser
+    form_class = MyUserEditForm
+    template_name = 'myuser_edit.html'
+    success_url = reverse_lazy('home')
+
+    def get_context_data(self, **kwargs):
+        context = super(MyUserEditView, self).get_context_data(**kwargs)
+        myuser = self.request.user
+        myuser_id = myuser.id
+        context['myuser_id'] = myuser_id
+        return context
+
