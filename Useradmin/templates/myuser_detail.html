@@ -1,0 +1,42 @@
+{% extends 'home.html' %}
+{% load static %}
+
+{% block title %}User detail{% endblock %}
+
+{% block content %}
+<h2>My Profile</h2>
+
+    {% if that_one_user.profile_picture %}
+        <img id="profile_picture" src="{{ that_one_user.profile_picture.url }}"><br><br>
+    {% endif %}
+    <table>
+    <tr>
+        <td><b>Username:</b></td>
+        <td>{{ that_one_user.username }}<br></td>
+    </tr>
+    <tr>
+        <td><b>First Name:</b></td>
+        <td>{{ that_one_user.first_name }}<br></td>
+    </tr>
+    <tr>
+        <td><b>Last Name:</b></td>
+        <td>{{ that_one_user.last_name }}<br></td>
+    </tr>
+    <tr>
+        <td><b>Birth date:</b></td>
+        <td>{{ that_one_user.date_of_birth }}<br></td>
+    </tr>
+    <tr>
+        <td><b>Points:</b></td>
+        <td>{{ that_one_user.points }}<br></td>
+    </tr>
+    <tr>
+        <td><b>Email:</b></td>
+        <td>{{ that_one_user.email }}<br></td>
+    </tr>
+    </table><br><br>
+    {% if that_one_user.id == user.id %}
+        <a href="{% url 'logout' %}">Logout</a><br>
+        <a href="{% url 'myuser-edit' user.id %}">edit</a>
+    {% endif %}
+{% endblock %}

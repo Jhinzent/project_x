@@ -1,0 +1,22 @@
+{% extends 'home.html' %}
+
+{% load static %}
+
+{% block title %}Profile edit{% endblock %}
+
+{% block logged_in_content %}
+<h2>Profile edit</h2>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <br>
+            <p>Username: {{ form.username }}</p>
+            <p>First Name: {{ form.first_name }}</p>
+            <p>Last Name: {{ form.last_name }}</p>
+            <p>Birth date: {{ form.date_of_birth }}</p>
+            <p>E-Mail: {{ form.email }}</p>
+            <p>Profile Picture: {{ form.profile_picture }}</p>
+            <br>
+            <button type="submit">Edit</button>
+        </form>
+{% endblock %}
+

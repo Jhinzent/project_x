@@ -1,15 +1,18 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
-from django.views.generic import ListView, CreateView
+from django.views.generic import ListView, CreateView, UpdateView
 from .forms import ProductForm
 
 from Products.models import Product
 
 
-class ProductListView(ListView):
-    model = Product
-    context_object_name = 'all_the_products'
-    template_name = 'product-list.html'
+def productListView(request):
+    if request.GET.get('q', ''):
+        products = Product.objects.filter(type=request.GET.get('q').replace('andsign', '&'))
+    else:
+        products = Product.objects.all()
+    context = {'products': products}
+    return render(request, 'product-list.html', context)
 
 
 def product_detail(request, **kwargs):
@@ -28,3 +31,18 @@ class ProductCreateView(CreateView):
     def form_valid(self, form):
         form.instance.myuser = self.request.user
         return super().form_valid(form)
+
+
+def product_delete(request, **kwargs):
+    product_id = kwargs['pk']
+    if request.method == 'POST':
+        Product.objects.filter(id=product_id).delete()
+
+        return redirect('product-list')
+
+    else:
+        that_one_product_in_my_function_based_view = Product.objects.get(id=product_id)
+        context = {'that_one_product': that_one_product_in_my_function_based_view}
+        return render(request, 'product-delete.html', context)
+
+

@@ -37,6 +37,8 @@
     </table>
 
     <br>
+    <a href="{% url 'product-delete' pk=that_one_product.id %}">Delete the product</a>
+    <br>
     <a href="{% url 'review_create' that_one_product.id %}">Write Reviews</a>
     <br>
     <a href="{% url 'reviews_product' that_one_product.id %}">Show Reviews</a>
