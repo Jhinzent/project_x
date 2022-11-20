@@ -10,7 +10,7 @@ from django.views import generic
 from django.views.generic import UpdateView
 from django.views.generic.base import TemplateView
 from .forms import MySignUpForm, MyUserEditForm
-from .models import MyUser
+from .models import MyUser, Comment
 
 
 class MySignUp(generic.CreateView):
@@ -38,6 +38,18 @@ class MyUserListView(generic.ListView):
 def myuser_detail(request, **kwargs):
     myuser_id = kwargs['pk']
     myuser = MyUser.objects.get(id=myuser_id)
+    # Add comment
+    if request.method == 'POST':
+        form = CommentForm(request.POST)
+        form.instance.user = request.user
+        form.instance.computergame = computergame
+        # form.instance.comment = comment
+        if form.is_valid():
+            form.save()
+        else:
+            print(form.errors)
+
+    comments = Comment.objects.filter(computergame=computergame)
     context = {'that_one_user': myuser}
     return render(request, 'myuser_detail.html', context)
 
@@ -55,3 +67,13 @@ class MyUserEditView(UpdateView):
         context['myuser_id'] = myuser_id
         return context
 
+
+def vote(request, pk: str, up_or_down: str):
+    comment = Comment.objects.get(id=int(pk))
+
+    print('comment: ', comment)
+    myuser = request.user
+    author_id = comment.author_id
+
+    comment.vote(myuser, up_or_down)
+    return redirect('myuser-detail', pk=author_id)
