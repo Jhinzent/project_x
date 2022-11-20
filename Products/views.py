@@ -46,3 +46,18 @@ def product_delete(request, **kwargs):
         return render(request, 'product-delete.html', context)
 
 
+def product_edit(request, pk):
+    product = Product.objects.get(id=pk)
+    if product.myuser == request.user:
+        form = ProductForm(instance=product)
+    else:
+        return redirect('product-detail', pk)
+
+    if request.method == 'POST':
+        form = ProductForm(request.POST, instance=product)
+        if form.is_valid():
+            form.save()
+            return redirect('product-detail', pk)
+
+    context = {'form': form}
+    return render(request, 'product-edit.html', context)
