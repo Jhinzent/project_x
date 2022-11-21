@@ -33,4 +33,4 @@ RUN useradd -m myuser
 USER myuser
 
 # run gunicorn
-CMD gunicorn memorymarket.wsgi:application --bind 0.0.0.0:$PORT
+CMD gunicorn memory_market.wsgi:application --bind 0.0.0.0:$PORT
