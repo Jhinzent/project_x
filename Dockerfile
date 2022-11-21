@@ -8,10 +8,11 @@ ENV PYTHONUNBUFFERED 1
 ENV PYTHONDONTWRITEBYTECODE 1
 
 # install psycopg2
-RUN #apk update \
+RUN pip install psycopg2
+#apk update \
     #&& apk add --virtual build-essential gcc python3-dev musl-dev \
     #&& apk add postgresql-dev \
-    pip install psycopg2
+
 
 # create root directory for our project in the container
 RUN mkdir /memory_market
