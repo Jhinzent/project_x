@@ -49,11 +49,10 @@
     font-size: small;
 }
 
-/* #usernameLoginInput{
-    background-image:url("../img/userIcon.jpg");
-    background-repeat: no-repeat;
-    background-position: left center;
-    background-size: 30px;
+/*usernameLoginInput{
+    #background-repeat: no-repeat;
+    #background-position: left center;
+    #background-size: 30px;
 } */
 
 #usernameLoginLabel,

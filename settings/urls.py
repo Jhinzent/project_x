@@ -37,7 +37,7 @@ urlpatterns = [
     path('', home_view, name='home'),
     path('useradmin/', include('Useradmin.urls')),
     path('useradmin/', include('django.contrib.auth.urls')),
-    path('__reload__/', include('django_browser_reload.urls')),
+    #path('__reload__/', include('django_browser_reload.urls')),
     path('products/', include('Products.urls')),
 ]
 
