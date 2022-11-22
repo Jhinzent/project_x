@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'bootstrap5',
     'fontawesomefree',
     'django_browser_reload',
+    'django_filters',
     'Products.apps.ProductsConfig'
 ]
 
