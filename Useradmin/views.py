@@ -9,9 +9,9 @@ from django.urls import reverse_lazy
 from django.views import generic
 from django.views.generic import UpdateView
 from django.views.generic.base import TemplateView
-from .forms import MySignUpForm, MyUserEditForm
-from .models import MyUser
 from .filters import MyUserFilter
+from .forms import MySignUpForm, MyUserEditForm, CommentForm
+from .models import MyUser, Comment
 
 
 class MySignUp(generic.CreateView):
@@ -43,7 +43,23 @@ def MyUserListView(request):
 def myuser_detail(request, **kwargs):
     myuser_id = kwargs['pk']
     myuser = MyUser.objects.get(id=myuser_id)
-    context = {'that_one_user': myuser}
+    author = request.user
+
+    # Add comment
+    if request.method == 'POST':
+        form = CommentForm(request.POST)
+        form.instance.author = author
+        form.instance.userprofile = myuser
+        if form.is_valid() and form.instance.author != form.instance.userprofile:
+            form.save()
+        else:
+            print(form.errors)
+
+    comments = Comment.objects.filter(userprofile=myuser)
+    context = {'that_one_user': myuser,
+               'comments': comments,
+               'comment_form': CommentForm,
+               'author': author}
     return render(request, 'myuser_detail.html', context)
 
 
@@ -60,3 +76,14 @@ class MyUserEditView(UpdateView):
         context['myuser_id'] = myuser_id
         return context
 
+
+def vote(request, pk: str, up_or_down: str):
+    comment = Comment.objects.get(id=int(pk))
+
+    author = request.user
+    userprofile_id = comment.userprofile.id
+
+    if author != comment.userprofile:
+        comment.vote(author, up_or_down)
+
+    return redirect('myuser-detail', pk=userprofile_id)

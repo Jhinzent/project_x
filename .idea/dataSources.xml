@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourceManagerImpl" format="xml" multifile-model="true">
+<<<<<<< HEAD
     <data-source source="LOCAL" name="db" uuid="77953354-ce39-4aaf-8743-f2e23c323575">
+=======
+    <data-source source="LOCAL" name="database" uuid="48e762f6-0275-4a6a-9088-ff67f065d220">
+>>>>>>> Review
       <driver-ref>sqlite.xerial</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>org.sqlite.JDBC</jdbc-driver>
