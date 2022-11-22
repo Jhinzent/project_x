@@ -11,6 +11,7 @@ from django.views.generic import UpdateView
 from django.views.generic.base import TemplateView
 from .forms import MySignUpForm, MyUserEditForm
 from .models import MyUser
+from .filters import MyUserFilter
 
 
 class MySignUp(generic.CreateView):
@@ -29,10 +30,14 @@ class MyLoginView(LoginView):
         return HttpResponseRedirect(self.get_success_url())
 
 
-class MyUserListView(generic.ListView):
-    model = MyUser
-    context_object_name = 'all_myusers'
+def MyUserListView(request):
+    users = MyUser.objects.all()
     template_name = 'myuser_list.html'
+    myFilter = MyUserFilter(request.GET, queryset=users)
+    users = myFilter.qs
+
+    context = {'users': users, 'filter': myFilter}
+    return render(request, template_name, context)
 
 
 def myuser_detail(request, **kwargs):

@@ -43,7 +43,8 @@ INSTALLED_APPS = [
     'django_browser_reload',
     'Products.apps.ProductsConfig',
     'Reviews.apps.ReviewsConfig',
-    'Votes.apps.VotesConfig'
+    'Votes.apps.VotesConfig',
+    'django_filters',
 ]
 
 MIDDLEWARE = [
