@@ -29,12 +29,13 @@
   <div class="container-fluid flex-nowrap">
     <div class="d-flex flex-nowrap flex-grow-0 w-100" id="navbarSupportedContent">
         <a class="navbar-brand logo" href="{% url 'home' %}"><span>Logo</span></a>
-        <form class="d-flex flex-nowrap pe-4" role="search">
-          <div class="input-group flex-nowrap">
-            <input class="form-control form-rounded" type="search" placeholder="Search" aria-label="Search"
-              aria-describedby="button-addon2">
-            <button class="btn bg-white form-rounded" type="button" id="button-addon2"><i
-                class="fa-solid fa-magnifying-glass"></i></button>
+        <form class="d-flex flex-nowrap pe-4" role="search" method="post" action="{% url "product-list" %}">
+            {% csrf_token %}
+          <div class="input-group flex-nowrap" >
+              <input class="form-control form-rounded" type="text" placeholder="Search" aria-label="Search"
+                aria-describedby="button-addon2" name="searched">
+              <button class="btn bg-white form-rounded" type="submit" id="button-addon2"><i
+                class="fa-solid fa-magnifying-glass" name="suchbutton"></i></button>
           </div>
         </form>
         <ul class="navbar-nav flex-row flex-nowrap float-end mb-2 mb-lg-0">

@@ -7,8 +7,12 @@ from Products.models import Product
 
 
 def productListView(request):
-    if request.GET.get('q', ''):
-        products = Product.objects.filter(type=request.GET.get('q').replace('andsign', '&'))
+    if request.method == "POST":
+        search = request.POST["searched"]
+        print("hier" + search)
+        products = Product.objects.filter(title__contains=search)
+    elif request.GET.get('q', ''):
+        products = Product.objects.filter(type = request.GET.get('q').replace('andsign', '&'))
     else:
         products = Product.objects.all()
     context = {'products': products}
