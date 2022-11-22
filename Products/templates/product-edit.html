@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Product edit{% endblock %}
+
+{% block logged_in_content %}
+    {% block content %}
+        <h1 id="caption">Edit your product </h1>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+                <br>
+                <p>Titel: {{ form.title }}</p>
+                <p>Kategorie: {{ form.type }}</p>
+                <p>Beschreibung: {{ form.description }}</p>
+                <p>Preis: {{ form.price }}</p>
+                <p>Bild: {{ form.product_picture }}</p>
+                <br>
+                <button type="submit">Edit</button>
+        </form>
+    {% endblock %}
+{% endblock %}
+
+{% block not_logged_in_content %}
+    <p>You must log in to add products</p>
+    <a href="{% url 'login' %}">Login</a>
+{% endblock %}

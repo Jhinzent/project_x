@@ -7,8 +7,11 @@
 <h2>Add product</h2>
     <form method="POST" enctype="multipart/form-data">
         {% csrf_token %}
-        <!-- {{ form.as_table }} -->
-        {{ form.as_p }}
+            <p>Titel: {{ form.title }}</p>
+            <p>Kategorie: {{ form.type }}</p>
+            <p>Beschreibung: {{ form.description }}</p>
+            <p>Preis: {{ form.price }}</p>
+            <p>Bild: {{ form.product_picture }}</p>
         <button type="submit">Add product</button>
     </form>
 {% endblock %}
