@@ -39,4 +39,32 @@
         <a href="{% url 'logout' %}">Logout</a><br>
         <a href="{% url 'myuser-edit' user.id %}">edit</a>
     {% endif %}
+    <br><br>
+    {% for comment in comments %}
+        <b style="color: darkgreen">{{ comment.author.username }} on {{ comment.timestamp }}</b><br>
+        {{ comment.text }}<br><br>
+
+        <span style="color: darkgreen">{{ comment.get_upvotes_count }}</span>
+        <a href="{% url 'myuser-comment-vote' comment.id 'up' %}" style="text-decoration: none">
+            <img src="{% static 'Useradmin/arrow_up.png' %}" height="20" width="20">
+        </a>
+        <span style="color: darkred">{{ comment.get_downvotes_count }}</span>
+        <a href="{% url 'myuser-comment-vote' comment.id 'down' %}" style="text-decoration: none">
+            <img src="{% static 'Useradmin/arrow_down.png' %}" height="20" width="20">
+        </a>
+        <br><br>
+    {% endfor %}
+    <br>
+
+    {% if author != that_one_user %}
+
+        <b style="color: crimson">Wie gefällt dir {{ that_one_user }} ?</b><br>
+        <form method="POST">
+            {% csrf_token %}
+            {{ comment_form.as_p }}
+            <button type="submit">Add comment</button>
+        </form>
+
+    {% endif %}
+
 {% endblock %}

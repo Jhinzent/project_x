@@ -30,5 +30,6 @@ class CommentForm(forms.ModelForm):
         fields = ['text']
         widgets = {
             'author': forms.HiddenInput(),
-            'computergame': forms.HiddenInput(),
+            'userprofile': forms.HiddenInput(),
         }
+

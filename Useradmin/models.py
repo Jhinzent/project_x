@@ -20,8 +20,8 @@ class MyUser(AbstractUser):
 class Comment(models.Model):
     text = models.TextField(max_length=500)
     timestamp = models.DateTimeField(auto_now_add=True)
-    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
-    # userprofile = models.ForeignKey(MyUser, on_delete=models.CASCADE)
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='%(class)s_author')
+    userprofile = models.ForeignKey(MyUser, on_delete=models.CASCADE)
 
     class Meta:
         ordering = ['timestamp']
@@ -55,18 +55,19 @@ class Comment(models.Model):
         if up_or_down == 'down':
             U_or_D = 'D'
 
-        if Vote.objects.filter(author=myuser, comment=self, up_or_down=U_or_D).exists():
-            Vote.objects.filter(author=myuser, comment=self, up_or_down=U_or_D).delete()
+        if Vote.objects.filter(author=myuser, comment=self, up_or_down=U_or_D, userprofile=self.userprofile).exists():
+            Vote.objects.filter(author=myuser, comment=self, up_or_down=U_or_D, userprofile=self.userprofile).delete()
         else:
             U_or_D2 = 'D'
             if up_or_down == 'down':
                 U_or_D2 = 'U'
-            Vote.objects.filter(author=myuser, comment=self, up_or_down=U_or_D2).delete()
+            Vote.objects.filter(author=myuser, comment=self, up_or_down=U_or_D2, userprofile=self.userprofile).delete()
             print('username', myuser.username)
             print('comment id', self.id)
             vote = Vote.objects.create(up_or_down=U_or_D,
                                    author=myuser,
                                    comment=self,
+                                   userprofile=self.userprofile
                                    )
         print('voting successfully finished')
 
@@ -88,8 +89,8 @@ class Vote(models.Model):
                                   )
 
     timestamp = models.DateTimeField(auto_now_add=True)
-    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
-    # userprofile = models.ForeignKey(MyUser, on_delete=models.CASCADE)
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='%(class)s_author')
+    userprofile = models.ForeignKey(MyUser, on_delete=models.CASCADE)
     comment = models.ForeignKey(Comment, on_delete=models.CASCADE)
 
     def getUpDown(self):
