@@ -41,9 +41,7 @@ INSTALLED_APPS = [
     'bootstrap5',
     'fontawesomefree',
     'django_browser_reload',
-    'Products.apps.ProductsConfig',
-    'Reviews.apps.ReviewsConfig',
-    'Votes.apps.VotesConfig'
+    'Products.apps.ProductsConfig'
 ]
 
 MIDDLEWARE = [
