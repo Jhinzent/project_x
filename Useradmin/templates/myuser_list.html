@@ -1,17 +1,80 @@
-{% extends 'home.html' %}
+{% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Users list{% endblock %}
 
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/useradmin/user-list.css' %}" type="text/css">
+{% endblock %}
+
 {% block content %}
 <h2>Users list</h2>
-<ul>
-    {% for myuser in all_myusers %}
-        <a href={% url 'myuser-detail' myuser.id %}>{{ myuser.username }} / {{ myuser.first_name }} {{ myuser.last_name }}</a>
-        <br>
-        {% if myuser.profile_picture %}
-            <img src="{{ myuser.profile_picture.url }}" height="150" width="150"><br>
-        {% endif %}
-        <br>
-    {% endfor %}
-</ul>
+<div class=" search card card-body">
+    <form class="flex-nowrap" method="get">
+        {{ filter.form }}
+        <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+</div>
+
+<table class="table">
+    <thead class="thead-dark">
+        <tr>
+            <th scope="col">Username</th>
+            <th scope="col">Vorname</th>
+            <th scope="col">Nachname</th>
+            <th scope="col">Email</th>
+            <th scope="col">Punkte</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for myuser in users %}
+            <tr class="rows">
+                <th scope="row"><a href="{% url 'myuser-detail' myuser.id %}">{{ myuser.username }}</a></th>
+                <th><a href="{% url 'myuser-detail' myuser.id %}">{{ myuser.first_name }}</a></th>
+                <th><a href="{% url 'myuser-detail' myuser.id %}">{{ myuser.last_name }}</a></th>
+                <th><a href="{% url 'myuser-detail' myuser.id %}">{{ myuser.email }}</a></th>
+                <th><a href="{% url 'myuser-detail' myuser.id %}">{{ myuser.points }}</a></th>
+                <th><button id="editBtn" class="btn"><i class="fa-solid fa-pen-to-square fa-sm"></i></button></th>
+                <th><button id="banBtn" class="btn" data-bs-toggle="modal" data-bs-target="#banModal"><i class="fa-solid fa-ban fa-sm"></i></button></th>
+                <th><button id="deleteBtn" class="btn" data-bs-toggle="modal" data-bs-target="#deleteModal"><i class="fa-solid fa-trash fa-sm"></i></button></th>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="modal fade" id="banModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Sperren</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Diesen User sperren?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Schließen</button>
+        <button type="button" class="btn btn-danger">Sperren</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="deleteModalLabel">Löschen</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Diesen User löschen?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Schließen</button>
+        <button type="button" class="btn btn-danger">Löschen</button>
+      </div>
+    </div>
+  </div>
+</div>
 {% endblock %}

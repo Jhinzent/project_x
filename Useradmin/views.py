@@ -9,6 +9,7 @@ from django.urls import reverse_lazy
 from django.views import generic
 from django.views.generic import UpdateView
 from django.views.generic.base import TemplateView
+from .filters import MyUserFilter
 from .forms import MySignUpForm, MyUserEditForm, CommentForm
 from .models import MyUser, Comment
 
@@ -29,10 +30,14 @@ class MyLoginView(LoginView):
         return HttpResponseRedirect(self.get_success_url())
 
 
-class MyUserListView(generic.ListView):
-    model = MyUser
-    context_object_name = 'all_myusers'
+def MyUserListView(request):
+    users = MyUser.objects.all()
     template_name = 'myuser_list.html'
+    myFilter = MyUserFilter(request.GET, queryset=users)
+    users = myFilter.qs
+
+    context = {'users': users, 'filter': myFilter}
+    return render(request, template_name, context)
 
 
 def myuser_detail(request, **kwargs):
