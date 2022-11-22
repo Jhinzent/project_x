@@ -29,9 +29,25 @@
 
 #usernameLoginInput,
 #passwordLoginInput,
-#loginButton{
+#loginButton,
+#signupBody{
     display: table;
     margin: 0 auto;
+}
+
+#signupBody{
+    margin-top: 15%;
+}
+
+#signupBody>h4{
+    color: rgb(85, 85, 85);
+}
+
+#signupBody>a{
+    display: table;
+    margin: 0 auto;
+
+    font-size:medium;
 }
 
 #usernameLoginInput,
