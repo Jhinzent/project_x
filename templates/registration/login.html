@@ -5,7 +5,7 @@
 {% bootstrap_javascript %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/login.css' %}" type="text/css">
+<link rel="stylesheet" href="{% static '/css/login.css' %}" type="text/css">
 {% endblock %}
 
 {% block title %}Login{% endblock %}
@@ -23,7 +23,7 @@
         <button id="loginButton" type="submit">Login</button><br>
         </form>
         <div id="signupBody">
-            <h4>Don't have an account yet?</h3>
+            <h3>Don't have an account yet?</h3>
             <a href="{% url 'signup' %}">Signup here</a>
         </div>
     </div>
