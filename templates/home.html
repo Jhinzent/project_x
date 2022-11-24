@@ -69,7 +69,9 @@
     <div>
         <a href="#">
             <div class="crop">
-            <img src="{{ product.product_picture.url }}" width="150" height="150">
+            {% if that_one_product.product_picture %}
+                <img src="{{ product.product_picture.url }}" width="150" height="150">
+            {% endif %}
             </div>
             <div class="ps-1">
                 <span>{{ product.price }}</span>
