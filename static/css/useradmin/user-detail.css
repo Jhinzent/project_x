@@ -51,10 +51,39 @@
     margin-bottom: 5%;
 }
 
-#commentHeader{
+#commentHeader,
+#postCommentHeader{
     padding: 1%;
     border-bottom: 2px solid;
     border-color: #7b7b7b;
+}
+
+#postCommentHeader{
+    font-size:large;
+}
+
+#commentForm{
+    display: grid;
+    margin: 0 auto;
+    padding: 2%;
+}
+
+#comment{
+    border: 1px solid;
+    border-color: #9c9c9c;
+    border-radius: 2px;
+    margin-bottom: 2%;
+    padding: 2%;
+}
+
+#commentForm textarea{
+    border-radius: 7px;
+    border-color: #dadada;
+    margin-bottom: 2%;
+}
+
+textarea {
+    padding: 10px;
 }
 
 #placeholderComments{
