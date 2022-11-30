@@ -8,7 +8,7 @@ from django.contrib.auth.models import AbstractUser
 class MyUser(AbstractUser):
     date_of_birth = models.DateField()
     points = models.IntegerField(default=20)
-    profile_picture = models.ImageField(upload_to='profile_pictures/', blank=True, null=True)
+    profile_picture = models.ImageField(upload_to='profile_pictures/', default='profile_pictures/standard.png')
 
     def execute_after_login(self):
         self.save()
@@ -65,10 +65,10 @@ class Comment(models.Model):
             print('username', myuser.username)
             print('comment id', self.id)
             vote = Vote.objects.create(up_or_down=U_or_D,
-                                   author=myuser,
-                                   comment=self,
-                                   userprofile=self.userprofile
-                                   )
+                                       author=myuser,
+                                       comment=self,
+                                       userprofile=self.userprofile
+                                       )
         print('voting successfully finished')
 
     def __str__(self):
