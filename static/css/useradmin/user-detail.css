@@ -1,0 +1,146 @@
+/* Background */
+
+#content{
+    border-radius: 5px;
+    height: 80vh;
+    width: 60vw;
+    margin: 0 auto;
+    margin-top: 20px;
+    padding: 2.5%;
+    background-color: rgba(224, 224, 224, 0.664);
+    display: flex;
+}
+
+#background{
+    background-image: url("/static/img/background.png");
+    height: 100vh;
+    width: 99.2vw;
+    padding: 20px;
+}
+
+#wrapperEditAndComments{
+    width: 50%;
+}
+
+/* Containers */
+
+#personalDataContainer{
+    background-color: rgb(255, 255, 255);
+    border-radius: 7px;
+    width: 50%;
+    padding: 3.5%;
+    height: max-content;
+}
+
+#editLogoutContent{
+    background-color: rgb(255, 255, 255);
+    border-radius: 7px;
+    padding: 3.5%;
+    height: max-content;
+}
+
+/* View Comments */
+
+#commentContent{
+    background-color: rgb(255, 255, 255);
+    border-radius: 7px;
+    padding: 3.5%;
+    height: max-content;
+    min-height: 30%;
+
+    margin-bottom: 5%;
+}
+
+#commentHeader,
+#postCommentHeader{
+    padding: 1%;
+    border-bottom: 2px solid;
+    border-color: #7b7b7b;
+}
+
+#postCommentHeader{
+    font-size:large;
+}
+
+#commentForm{
+    display: grid;
+    margin: 0 auto;
+    padding: 2%;
+}
+
+#comment{
+    border: 1px solid;
+    border-color: #9c9c9c;
+    border-radius: 2px;
+    margin-bottom: 2%;
+    padding: 2%;
+}
+
+#commentForm textarea{
+    border-radius: 7px;
+    border-color: #dadada;
+    margin-bottom: 2%;
+}
+
+textarea {
+    padding: 10px;
+}
+
+#placeholderComments{
+    text-align: center;
+    color: rgb(134, 134, 134);
+    font-weight: lighter;
+}
+
+/* Logout and Edit Profile */
+
+#editLogoutContent a{
+    display: grid;
+    margin: auto 0px 5%;
+    text-decoration: none;
+}
+
+.button{
+    background-color: #c6f5ff;
+    border: none;
+    border-radius: 5px;
+    padding: 2%;
+    font-weight:500;
+}
+
+/* My Profile */
+
+#title{
+    margin-bottom: 7%;
+}
+
+#personalDataContainer{
+    margin-right: 3%;
+}
+
+#profile_picture{
+    object-fit: cover;
+    width: 200px;
+    height: 200px;
+    border-style: solid;
+    border-radius: 5px;
+    border-width: 2px;
+  
+    margin-bottom: 5%;
+  }
+
+.rightRow{
+    margin-left: 20%;
+    width: 100%;
+}
+
+td {
+    padding-top: 2%;
+}
+
+.line{
+    display: inline-block;
+    width:500%;
+    overflow:hidden;
+    border-top: 2px solid rgb(169, 169, 169);
+}

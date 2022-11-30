@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-2hdt3#v_%9mw_)_f8c&x!ra-28eu@)z+!p+#=rh)#$ky@p)0w^
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ['memorymarket.eu.pythonanywhere.com', 'localhost', '127.0.0.1']
 
 
 # Application definition
@@ -86,6 +86,18 @@ DATABASES = {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
     }
+
+    #'default': {
+    #    'ENGINE': 'django.db.backends.mysql',
+    #    'NAME': 'memorymarket$default',
+    #    'USER': 'memorymarket',
+    #    'PASSWORD': 'nY126FI4XZCj',
+    #    'HOST': 'memorymarket.mysql.eu.pythonanywhere-services.com',
+    #    'OPTIONS': {
+    #        'init_command': "SET sql_mode='STRICT_ALL_TABLES'",
+    #        'charset': 'utf8'
+    #        }
+    #}
 }
 
 
@@ -143,3 +155,6 @@ MEDIA_ROOT = BASE_DIR / 'media'
 MEDIA_URL = '/media/'
 
 AUTH_USER_MODEL = 'Useradmin.MyUser'
+
+CSRF_COOKIE_SECURE = True
+SESSION_COOKIE_SECURE = True
