@@ -68,9 +68,11 @@
     {% for product in random_products %}
     <div>
         <a href="#">
+            {% if product.product_picture %}
             <div class="crop">
             <img src="{{ product.product_picture.url }}" width="150" height="150">
             </div>
+            {% endif %}
             <div class="ps-1">
                 <span>{{ product.price }}</span>
             </div>
