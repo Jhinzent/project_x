@@ -11,21 +11,30 @@
 {% block title %}Login{% endblock %}
 
 {% block content %}
-<div id="loginBackground">
-    <div id="loginContent">
-        <h2 id="loginHeading">Login</h2>
-        <form method="post" id="loginForm">
-        {% csrf_token %}
-        <label for="username" id="usernameLoginLabel">Username:</label><br>
-        <input type="text" id="usernameLoginInput" name="username" placeholder="Type your username"> <br>
-        <label for="password" id="passwordLoginLabel">Password:</label><br>
-        <input type="password" id="passwordLoginInput" name="password" placeholder="Type your password"> <br>
-        <button id="loginButton" type="submit">Login</button><br>
-        </form>
-        <div id="signupBody">
-            <h3>Don't have an account yet?</h3>
-            <a href="{% url 'signup' %}">Signup here</a>
+    {% if user.is_authenticated %}
+        {% block logged_in_content %}
+            <meta http-equiv='refresh' content='0; URL={% url 'myuser-detail' pk=user.id %}'>
+        {% endblock %}
+
+    {% else %}
+        {% block not_logged_in_content %}
+        <div id="loginBackground">
+            <div id="loginContent">
+                <h2 id="loginHeading">Login</h2>
+                <form method="post" id="loginForm">
+                {% csrf_token %}
+                <label for="username" id="usernameLoginLabel">Username:</label><br>
+                <input type="text" id="usernameLoginInput" name="username" placeholder="Type your username"> <br>
+                <label for="password" id="passwordLoginLabel">Password:</label><br>
+                <input type="password" id="passwordLoginInput" name="password" placeholder="Type your password"> <br>
+                <button id="loginButton" type="submit">Login</button><br>
+                </form>
+                <div id="signupBody">
+                    <h3>Don't have an account yet?</h3>
+                    <a href="{% url 'signup' %}">Signup here</a>
+                </div>
+            </div>
         </div>
-    </div>
-</div>
+        {% endblock %}
+    {% endif %}
 {% endblock %}
