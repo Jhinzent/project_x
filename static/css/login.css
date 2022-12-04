@@ -1,6 +1,7 @@
 #loginContent{
     border-radius: 5px;
     width: 25%;
+    min-width: 300px;
     max-height: 100%;
     margin: 0 auto;
     margin-top: 20px;
@@ -73,7 +74,7 @@
 #usernameLoginLabel,
 #passwordLoginLabel{
     font-size:small;
-    margin-left: 20%;
+    margin-left: 10%;
     margin-bottom: 5px;
 }
 

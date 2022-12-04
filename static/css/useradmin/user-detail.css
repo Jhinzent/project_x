@@ -131,12 +131,17 @@ textarea {
     width: 100%;
 }
 
-td {
-    padding-top: 2%;
-}
+table {
+    border-collapse: collapse;
+    width: 80%;
+  }
 
-.line{
-    display: inline-block;
-    min-width: 300%;
-    border-top: 2px solid rgb(169, 169, 169);
+tr { 
+    border: solid;
+    border-width: 1px 0;
+    border-color: #5b5b5b;
+  }
+
+td{
+    padding: 8px;
 }
