@@ -19,6 +19,7 @@
 </head>
 
 <body>
+{% block add-button %}{% endblock %}
 {% if user.is_authenticated %}
     <div id="currency">
         <div><i class="fa-solid fa-coins fa-xl mx-2"></i></div>
@@ -28,11 +29,11 @@
     <nav class="mainnav navbar navbar-dark bg-dark flex-nowrap pb-0">
   <div class="container-fluid flex-nowrap">
     <div class="d-flex flex-nowrap flex-grow-0 w-100" id="navbarSupportedContent">
-        <a class="navbar-brand logo" href="{% url 'home' %}"><span>Logo</span></a>
+        <a class="navbar-brand logo" href="{% url 'home' %}"><img id="logo" src="{% static '/img/home/logo.png' %}"></a>
         <form class="d-flex flex-nowrap pe-4" role="search" method="post" action="{% url "product-list" %}">
             {% csrf_token %}
           <div class="input-group flex-nowrap" >
-              <input class="form-control form-rounded" type="text" placeholder="Search" aria-label="Search"
+              <input class="form-control form-rounded shadow-none" type="text" placeholder="Search" aria-label="Search"
                 aria-describedby="button-addon2" name="searched">
               <button class="btn bg-white form-rounded" type="submit" id="button-addon2"><i
                 class="fa-solid fa-magnifying-glass" name="suchbutton"></i></button>
