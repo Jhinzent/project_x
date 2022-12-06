@@ -1,22 +1,49 @@
-{% extends 'home.html' %}
-
+{% extends 'base.html' %}
 {% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static '/css/useradmin/user-edit.css' %}" type="text/css">
+{% endblock %}
 
 {% block title %}Profile edit{% endblock %}
 
-{% block logged_in_content %}
-<h2>Profile edit</h2>
-        <form method="POST" enctype="multipart/form-data">
+{% block content %}
+<div id="background">
+    <div id="content">
+        <div id="contentContainer">
+            <h2>Profile edit</h2>
+            <form method="POST" enctype="multipart/form-data">
             {% csrf_token %}
-            <br>
-            <p>Username: {{ form.username }}</p>
-            <p>First Name: {{ form.first_name }}</p>
-            <p>Last Name: {{ form.last_name }}</p>
-            <p>Birth date: {{ form.date_of_birth }}</p>
-            <p>E-Mail: {{ form.email }}</p>
-            <p>Profile Picture: {{ form.profile_picture }}</p>
-            <br>
+            <div id="formContent">
+                <table>
+                    <tr>
+                        <td><b>Username:</b></td>
+                        <td><div class="rightRow">{{ form.username }}</div></td>
+                    </tr>
+                    <tr>
+                        <td><b>First Name:</b></td>
+                        <td><div class="rightRow">{{ form.first_name }}</div></td>
+                    </tr>
+                    <tr>
+                        <td><b>Last Name:</b></td>
+                        <td><div class="rightRow">{{ form.last_name }}</div></td>
+                    </tr>
+                    <tr>
+                        <td><b>Birth date:</b></td>
+                        <td><div class="rightRow">{{ form.date_of_birth }}</div></td>
+                    </tr>
+                    <tr>
+                        <td><b>E-Mail:</b></td>
+                        <td><div class="rightRow">{{ form.email }}</div></td>
+                    </tr>
+                </table>
+                <div id="picContainer">
+                    <p>Profile Picture: {{ form.profile_picture }}</p>
+                </div>
+            </div>
             <button type="submit">Edit</button>
-        </form>
+            </form>
+        </div>
+    </div>
+</div>
 {% endblock %}
-

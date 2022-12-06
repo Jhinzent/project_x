@@ -19,7 +19,7 @@
             {% if product.product_picture %}
                 <img id="product_picture" src="{{ product.product_picture.url }}" width="150" height="150">
             {% endif %}
-            <a href={% url 'product-detail' product.id %}>{{ product.title }} / {{ product.get_type_display }}</a>
+            <a href={% url 'product-detail' product.id %}>{{ product.title }} / {{ product.get_type_display }} / {{ product.price }}</a>
             <br><br>
         {% endfor %}
     </ul>

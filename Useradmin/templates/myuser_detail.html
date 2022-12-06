@@ -1,4 +1,4 @@
-{% extends 'home.html' %}
+{% extends 'base.html' %}
 {% load static %}
 
 {% block title %}User detail{% endblock %}
@@ -29,27 +29,22 @@
                         <td><b>Username:</b></td>
                         <td><div class="rightRow">{{ that_one_user.username }}</div></td>
                     </tr>
-                    <tr><td><span class='line'></span></td></tr>
                     <tr>
                         <td><b>First Name:</b></td>
                         <td><div class="rightRow">{{ that_one_user.first_name }}</div></td>
                     </tr>
-                    <tr><td><span class='line'></span></td></tr>
                     <tr>
                         <td><b>Last Name:</b></td>
                         <td><div class="rightRow">{{ that_one_user.last_name }}</div></td>
                     </tr>
-                    <tr><td><span class='line'></span></td></tr>
                     <tr>
                         <td><b>Birth date:</b></td>
                         <td><div class="rightRow">{{ that_one_user.date_of_birth }}</div></td>
                     </tr>
-                    <tr><td><span class='line'></span></td></tr>
                     <tr>
                         <td><b>Points:</b></td>
                         <td><div class="rightRow">{{ that_one_user.points }}</div></td>
                     </tr>
-                    <tr><td><span class='line'></span></td></tr>
                     <tr>
                         <td><b>Email:</b></td>
                         <td><div class="rightRow">{{ that_one_user.email }}</div></td>
