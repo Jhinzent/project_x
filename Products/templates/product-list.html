@@ -1,5 +1,9 @@
-{% extends 'home.html' %}
+{% extends 'base.html' %}
 {% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static '/css/products/product-list.css' %}" type="text/css">
+{% endblock %}
 
 {% block title %}Products list{% endblock %}
 
@@ -13,17 +17,74 @@
 
 {% block content %}
     <h2>Products list</h2><br>
-    <a href={% url 'product-create' %}>Add a new product</a><br><br>
-    <ul>
-        {% for product in products %}
+    <div class="list-group">
+        {% for product in page_obj %}
+            <a href="{% url 'product-detail' product.id %}" class="list-group-item list-group-item-action" aria-current="true">
             {% if product.product_picture %}
                 <img id="product_picture" src="{{ product.product_picture.url }}" width="150" height="150">
             {% endif %}
-            <a href={% url 'product-detail' product.id %}>{{ product.title }} / {{ product.get_type_display }} / {{ product.price }}</a>
-            <br><br>
+                <div>
+                    <p>{{ product.title }} / {{ product.get_type_display }} / {{ product.price }}</p>
+                </div>
+            </a>
         {% endfor %}
-    </ul>
+    </div>
 
+    {% if page_obj.has_previous %}
+        {% if search %}
+            <a href="?searched={{ search }}&page={{ page_obj.previous_page_number }}">« Previous page</a>
+        {% else %}
+            <a href="?page={{ page_obj.previous_page_number }}">« Previous page</a>
+        {% endif %}
+  {% if page_obj.number > 3 %}
+            {% if search %}
+            <a href="?searched={{ search }}&page=1">1</a>
+        {% else %}
+            <a href="?page=1">1</a>
+        {% endif %}
+    {% if page_obj.number > 4 %}
+      <span>...</span>
+    {% endif %}
+  {% endif %}
+{% endif %}
+
+{% for num in page_obj.paginator.page_range %}
+  {% if page_obj.number == num %}
+            {% if search %}
+            <a href="?searched={{ search }}&page={{ num }}">{{ num }}</a>
+        {% else %}
+            <a href="?page={{ num }}">{{ num }}</a>
+        {% endif %}
+  {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+            {% if search %}
+            <a href="?searched={{ search }}&page={{ num }}">{{ num }}</a>
+        {% else %}
+            <a href="?page={{ num }}">{{ num }}</a>
+        {% endif %}
+  {% endif %}
+{% endfor %}
+
+{% if page_obj.has_next %}
+  {% if page_obj.number < page_obj.paginator.num_pages|add:'-3' %}
+    <span>...</span>
+            {% if search %}
+            <a href="?searched={{ search }}&page={{ page_obj.paginator.num_pages }}">{{ page_obj.paginator.num_pages }}</a>
+        {% else %}
+            <a href="?page={{ page_obj.paginator.num_pages }}">{{ page_obj.paginator.num_pages }}</a>
+        {% endif %}
+  {% elif page_obj.number < page_obj.paginator.num_pages|add:'-2' %}
+    {% if search %}
+            <a href="?searched={{ search }}&page={{ page_obj.paginator.num_pages }}">{{ page_obj.paginator.num_pages }}</a>
+        {% else %}
+            <a href="?page={{ page_obj.paginator.num_pages }}">{{ page_obj.paginator.num_pages }}</a>
+        {% endif %}
+  {% endif %}
+    {% if search %}
+            <a href="?searched={{ search }}&page={{ page_obj.next_page_number }}">Next Page »</a>
+        {% else %}
+            <a href="?page={{ page_obj.next_page_number }}">Next Page »</a>
+        {% endif %}
+{% endif %}
 
 
 {% endblock %}
