@@ -1,15 +1,20 @@
 {% extends 'base.html' %}
 
 {% load static %}
+{% block css %}
+    <link rel="stylesheet" href="{% static '/css/products/product-edit.css' %}" type="text/css">
+{% endblock %}
 
 {% block title %}Product edit{% endblock %}
 
 {% block logged_in_content %}
     {% block content %}
-        <h1 id="caption">Edit your product </h1>
-
-        <form method="POST" enctype="multipart/form-data">
-            {% csrf_token %}
+    <div id="background">
+        <div id="content">
+            <div id="contentContainer">
+                <h1 id="caption">Edit your product </h1>
+                <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
                 <br>
                 <p>Titel: {{ form.title }}</p>
                 <p>Kategorie: {{ form.type }}</p>
@@ -18,7 +23,10 @@
                 <p>Bild: {{ form.product_picture }}</p>
                 <br>
                 <button type="submit">Edit</button>
-        </form>
+                </form>
+            </div>
+        </div>
+    </div>  
     {% endblock %}
 {% endblock %}
 
