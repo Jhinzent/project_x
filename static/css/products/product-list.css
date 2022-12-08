@@ -1,0 +1,9 @@
+.list-group {
+    width: 60%;
+    margin: 2% 0 0 10%;
+}
+
+.list-group > a {
+    display: flex;
+    flex-direction: row;
+}

@@ -1,22 +1,42 @@
 from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
+from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.views.generic import ListView, CreateView, UpdateView
 from .forms import ProductForm
 
 from Products.models import Product
 
 
-def productListView(request):
-    if request.method == "POST":
-        search = request.POST["searched"]
-        print("hier" + search)
-        products = Product.objects.filter(title__contains=search)
-    elif request.GET.get('q', ''):
-        products = Product.objects.filter(type = request.GET.get('q').replace('andsign', '&'))
+def productListView(request, **kwargs):
+    category = None
+    search = None
+    try:
+        category = kwargs['category']
+    except KeyError:
+        print()
+
+    if(category):
+        products = Product.objects.filter(type = category.replace('andsign', '&'))
     else:
-        products = Product.objects.all()
-    context = {'products': products}
-    return render(request, 'product-list.html', context)
+        if request.GET.get('searched'):
+            search = request.GET.get('searched')
+            print("hier" + search)
+            products = Product.objects.filter(title__contains=search)
+        else:
+            products = Product.objects.all()
+
+    page_num = request.GET.get('page', 1)
+    print(page_num);
+    paginator = Paginator(products, 3)
+
+    try:
+        page_obj = paginator.page(page_num)
+    except PageNotAnInteger:
+        page_obj = paginator.page(1)
+    except EmptyPage:
+        page_obj = paginator.page(paginator.num_pages)
+
+    return render(request, 'product-list.html', {'page_obj': page_obj, 'search': search})
 
 
 def product_detail(request, **kwargs):
