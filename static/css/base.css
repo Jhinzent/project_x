@@ -32,7 +32,7 @@ navbar-nav. i,
 
 nav form {
     width: 51.8vw;
-    margin: 0 7vw 0 5.5vw;
+    margin: 0 7vw 0 7vw;
 }
 
 nav ul {
@@ -40,7 +40,7 @@ nav ul {
 }
 
 .logo {
-    margin: 0 0 0 9vw;
+    margin: 0 0 0 6vw;
     width: fit-content;
     height: fit-content;
     padding: 0;
@@ -81,7 +81,7 @@ nav ul {
 }
 
 #logo {
-    width: 9vw;
+    width: 11vw;
     height: 6vh;
     object-fit: cover;
 }
