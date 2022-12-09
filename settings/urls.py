@@ -20,7 +20,9 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 from Products.models import Product
-from django.views.generic.base import TemplateView
+from django.contrib.staticfiles.storage import staticfiles_storage
+from django.views.generic.base import RedirectView
+
 
 def home_view(request):
     items = list(Product.objects.all())
@@ -39,6 +41,7 @@ urlpatterns = [
     path('useradmin/', include('django.contrib.auth.urls')),
     path('__reload__/', include('django_browser_reload.urls')),
     path('products/', include('Products.urls')),
+    path('favicon.ico', RedirectView.as_view(url=staticfiles_storage.url("favicon.ico"))),
 ]
 
 if settings.DEBUG:
