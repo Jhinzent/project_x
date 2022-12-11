@@ -2,12 +2,24 @@
 
 {% block title %}Delete product{% endblock %}
 
+{% load static %}
+{% block css %}
+    <link rel="stylesheet" href="{% static '/css/products/product-delete.css' %}" type="text/css">
+{% endblock %}
+
 {% block content %}
-<h2>Delete product</h2>
-    <form method="post">
-        {% csrf_token %}
-        <p>Are you sure you want to delete  "{{ that_one_product.title }}"?</p>
-        <button type="submit">Delete this product </button>
-    </form>
+
+<div id="background">
+    <div id="content">
+        <div id="contentContainer">
+            <h2>Delete product</h2>
+            <form method="post">
+            {% csrf_token %}
+            <p>Are you sure you want to delete  "{{ that_one_product.title }}"?</p>
+            <button type="submit">Delete this product </button>
+            </form>
+        </div>
+    </div>
+</div>  
 
 {% endblock %}

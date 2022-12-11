@@ -3,20 +3,32 @@
 
 {% block title %}Add product{% endblock %}
 
+<<<<<<< HEAD
+{% block css %}
+    <link rel="stylesheet" href="{% static '/css/products/product-create.css' %}" type="text/css">
+{% endblock %}
+
+{% block content %}
+<div id="background">
+    <div id="content">
+        <div id="contentContainer">
+            <h2>Add product</h2>
+            <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+=======
 {% block content %}
 <h2>Add product</h2>
     <form method="POST" enctype="multipart/form-data">
         {% csrf_token %}
+>>>>>>> main
             <p>Titel: {{ form.title }}</p>
             <p>Kategorie: {{ form.type }}</p>
             <p>Beschreibung: {{ form.description }}</p>
             <p>Preis: {{ form.price }}</p>
             <p>Bild: {{ form.product_picture }}</p>
         <button type="submit">Add product</button>
-    </form>
-{% endblock %}
-
-{% block not_logged_in_content %}
-    <p>You must log in to add products</p>
-    <a href="{% url 'login' %}">Login</a>
+        </form>
+        </div>
+    </div>
+</div>  
 {% endblock %}

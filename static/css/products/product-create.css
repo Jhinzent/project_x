@@ -1,0 +1,25 @@
+/* Background */
+
+#content{
+    border-radius: 5px;
+    height: 100%;
+    width: 800px;
+    margin: 0 auto;
+    margin-top: 20px;
+    padding: 1.5%;
+    background-color: rgba(224, 224, 224, 0.664);
+    display: flex;
+}
+
+#background{
+    background-image: url("/static/img/background.png");
+    padding: 20px;
+}
+
+#contentContainer{
+    background-color: rgb(255, 255, 255);
+    border-radius: 7px;
+    padding: 2.5%;
+    min-width:max-content;
+    width: 100%;
+}
