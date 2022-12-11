@@ -27,7 +27,7 @@ def productListView(request, **kwargs):
 
     page_num = request.GET.get('page', 1)
     print(page_num);
-    paginator = Paginator(products, 3)
+    paginator = Paginator(products, 8)
 
     try:
         page_obj = paginator.page(page_num)
