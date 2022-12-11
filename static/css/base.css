@@ -32,15 +32,19 @@ navbar-nav. i,
 
 nav form {
     width: 51.8vw;
-    margin: 0 7vw 0 7vw;
+    margin: 0 7vw 0 6vw;
 }
 
 nav ul {
     margin: 0 3vw 0 0;
 }
 
+.navbar {
+    background-color: #212121 !important;
+}
+
 .logo {
-    margin: 0 0 0 6vw;
+    margin: 0 0 0 6.5vw;
     width: fit-content;
     height: fit-content;
     padding: 0;
@@ -53,7 +57,7 @@ nav ul {
 }
 
 .dropbtn {
-  background-color: #212529;
+  background-color: #212121;
   width: 100%;
   height: 100%;
   color: #7ce3ef;
@@ -80,9 +84,14 @@ nav ul {
   display: block;
 }
 
+.mainnav input,
+.mainnav button {
+    height: 2.8rem;
+}
+
 #logo {
-    width: 11vw;
-    height: 6vh;
+    width: 10rem;
+    height: 2.8rem;
     object-fit: cover;
 }
 
@@ -98,8 +107,8 @@ nav ul {
 .add-product-button {
     z-index: 2;
     position: fixed;
-    bottom: 60px;
-    right: 60px;
+    bottom: 5rem;
+    right: 5rem;
     display: block;
     text-decoration: none;
     width: 70px;
@@ -109,7 +118,7 @@ nav ul {
     border-radius: 70px;
     font-size: 2rem;
     color: white;
-    background-color: #212529;
+    background-color: #212121;
     transition: transform .1s;
 }
 
@@ -129,7 +138,7 @@ nav ul {
     font-size: 1rem;
     text-decoration: none;
     font-weight: bold;
-    color: #212529;
+    color: #212121;
     width: 65px;
     height: 4.5vh;
     line-height: 4.5vh;
@@ -199,7 +208,7 @@ nav ul {
     top: 67px;
     right: 0;
     z-index: 2;
-    background-color: #212529;
+    background-color: #212121;
 }
 
 #currency div:first-of-type {

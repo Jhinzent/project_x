@@ -1,9 +1,78 @@
-.list-group {
-    width: 60%;
-    margin: 2% 0 0 10%;
+h2 {
+    margin: 1.5% 0 0 0;
 }
 
-.list-group > a {
+.list-group {
+    width: 65vw;
+    margin: 2% 0 0 0;
+}
+
+.list-group > div {
     display: flex;
     flex-direction: row;
+}
+
+.list-group-item {
+    cursor: pointer;
+    height: 27vh;
+}
+
+.list-group-item img {
+    margin: auto 0;
+}
+
+.list-group-item:hover {
+    background-color: #f7f7f7;
+}
+
+.list-group-item > div {
+    margin: 0 0 0 1.5rem;
+    position: relative;
+}
+
+.p-title {
+    font-family: 'Tahoma', sans-serif;
+    margin: 0;
+    font-size: 1.3rem;
+    line-height: 1.2;
+    font-weight: 400;
+}
+
+.p-user {
+    font-size: 0.9rem;
+    color: grey;
+}
+
+.p-user > a {
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.p-user > a:hover {
+    text-decoration: underline;
+}
+
+.p-price {
+    font-size: 1.4rem;
+    margin: 1.6rem 0 0 0;
+    font-weight: bold;
+}
+
+.page-dots {
+    margin: 0 0.6rem;
+    padding: 11px 0 0 0;
+}
+
+.pagination {
+    margin: 0;
+}
+
+#list-body {
+    width: fit-content;
+    margin: 0 0 0 7%;
+}
+
+#pagination {
+    width: fit-content;
+    margin: 2% auto 0 auto;
 }
