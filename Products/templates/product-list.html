@@ -17,7 +17,7 @@
 
 {% block content %}
     <div id="list-body">
-    <h2>Products list</h2>
+    <h2>Ergebnisse</h2>
     <div class="list-group">
         {% for product in page_obj %}
             <div onclick="window.location='{% url 'product-detail' product.id %}'" tabindex="1" class="list-group-item" aria-current="true">
