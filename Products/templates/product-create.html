@@ -3,17 +3,44 @@
 
 {% block title %}Add product{% endblock %}
 
+{% load static %}
+{% block css %}
+    <link rel="stylesheet" href="{% static '/css/products/product-create.css' %}" type="text/css">
+{% endblock %}
+
 {% block content %}
-<h2>Add product</h2>
-    <form method="POST" enctype="multipart/form-data">
-        {% csrf_token %}
-            <p>Titel: {{ form.title }}</p>
-            <p>Kategorie: {{ form.type }}</p>
-            <p>Beschreibung: {{ form.description }}</p>
-            <p>Preis: {{ form.price }}</p>
-            <p>Bild: {{ form.product_picture }}</p>
-        <button type="submit">Add product</button>
-        </form>
+<div id="background">
+    <div id="content">
+        <div id="contentContainer">
+            <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <h2 id="pageHeader">Add product</h2>
+            <div id="tableDiv">
+                <table>
+                    <tr>
+                        <td>Titel:</td>
+                        <td class="rightRow">{{ form.title }}</td>
+                    </tr>
+                    <tr>
+                        <td>Kategorie:</td>
+                        <td class="rightRow">{{ form.type }}</td>
+                    </tr>
+                    <tr>
+                        <td>Preis:</td>
+                        <td class="rightRow">{{ form.price }}</td>
+                    </tr>
+                    <tr>
+                        <td>Bild:</td>
+                        <td class="rightRow">{{ form.product_picture }}</td>
+                    </tr>
+                </table>
+            </div>
+            <div id="descContainer">
+                <p>Füge eine Beschreibung hinzu:</p>
+                {{ form.description }}
+            </div>
+            <button id="submitButton" type="submit">Add product </button>
+            </form>
         </div>
     </div>
 </div>  

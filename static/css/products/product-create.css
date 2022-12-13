@@ -3,7 +3,7 @@
 #content{
     border-radius: 5px;
     height: 100%;
-    width: 800px;
+    width: 550px;
     margin: 0 auto;
     margin-top: 20px;
     padding: 1.5%;
@@ -22,4 +22,70 @@
     padding: 2.5%;
     min-width:max-content;
     width: 100%;
+}
+
+/* table */
+
+.rightRow input,
+.rightRow select{
+    width: 100%;
+}
+
+table {
+    border-collapse: collapse;
+  }
+
+tr { 
+    border: solid;
+    border-width: 1px 0px;
+    border-color: #5b5b5b;
+  }
+
+td{
+    padding: 35px 25px 35px 25px;
+}
+
+/* Headers */
+
+#pageHeader{
+    text-align: center;
+    margin: 20px 0px 45px 0px;
+}
+
+#descContainer p{
+    text-align: center;
+}
+
+/* Inner Container */
+
+#tableDiv{
+    background-color: #f8f8f8;
+    border-radius: 5px;
+
+    width: 75%;
+
+    margin: 0 auto;
+}
+
+#descContainer{
+    width: 75%;
+    margin: 0 auto;
+    margin-top: 20px;
+}
+
+#descContainer textarea{
+    width: 100%;
+    margin: 0 auto;
+}
+
+#submitButton{
+    display: table;
+    margin: 0 auto;
+    width: 65%;
+
+    padding: 5px;
+    border-color: rgb(0, 147, 147);
+
+    margin-top: 35px;
+    margin-bottom: 50px;
 }
