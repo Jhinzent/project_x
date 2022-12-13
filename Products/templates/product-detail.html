@@ -3,52 +3,80 @@
 
 {% block title %}Product detail{% endblock %}
 
+{% load static %}
+{% block css %}
+    <link rel="stylesheet" href="{% static '/css/products/product-detail.css' %}" type="text/css">
+{% endblock %}
+
 {% block add-button %}
     {% if user.is_authenticated %}
     <a class="add-product-button" href="{% url 'product-create' %}">+</a>
     {% else %}
     <a class="add-product-button" href="{% url 'login' %}">+</a>
     {% endif %}
+
 {% endblock %}
 
 {% block content %}
-<h2>Product detail</h2>
-
-    {% if that_one_product.product_picture %}
-        <img id="product_picture" src="{{ that_one_product.product_picture.url }}" width="200" height="200"><br><br>
-    {% endif %}
-    <table>
-    <tr>
-        <td><b>Titel:</b></td>
-        <td>{{ that_one_product.title }}<br></td>
-    </tr>
-    <tr>
-        <td><b>Kategorie:</b></td>
-        <td>{{ that_one_product.get_type_display }}<br></td>
-    </tr>
-    <tr>
-        <td><b>Beschreibung:</b></td>
-        <td>{{ that_one_product.description }}<br></td>
-    </tr>
-    <tr>
-        <td><b>Preis:</b></td>
-        <td>{{ that_one_product.price }}<br></td>
-    </tr>
-    <tr>
-        <td><b>Date published:</b></td>
-        <td>{{ that_one_product.date_published }}<br></td>
-    </tr>
-    <tr>
-        <td><b>Entered by:</b></td>
-        <td><a href={% url 'myuser-detail' that_one_product.myuser.id %}>{{ that_one_product.myuser }}</a><br></td>
-    </tr>
-    </table>
-
-    <br>
-    {% if that_one_product.myuser.id == user.id or user.is_superuser and user.is_staff %}
-        <a href="{% url 'product-delete' pk=that_one_product.id %}">Delete the product</a><br><br>
-        <a href="{% url 'product-edit' pk=that_one_product.id %}">Edit the product</a><br><br>
-    {% endif %}
-    <br><br>
-    <a href="{% url 'product-list' %}">Back to all products</a>
+<div id="background">
+    <div id="content">
+        <div id="contentContainerTop">
+            <div id="detailContainer">
+                <h2>Product detail</h2>
+                <table>
+                    <tr>
+                        <td><b>Titel:</b></td>
+                        <td>{{ that_one_product.title }}</td>
+                    </tr>
+                    <tr>
+                        <td><b>Kategorie:</b></td>
+                        <td>{{ that_one_product.get_type_display }}</td>
+                    </tr>
+                    <tr>
+                        <td><b>Preis:</b></td>
+                        <td>{{ that_one_product.price }}</td>
+                    </tr>
+                    <tr>
+                        <td><b>Date published:</b></td>
+                        <td>{{ that_one_product.date_published }}</td>
+                    </tr>
+                    <tr>
+                        <td><b>Entered by:</b></td>
+                        <td><a id="userHREF" href={% url 'myuser-detail' that_one_product.myuser.id %}>{{ that_one_product.myuser }}</a><br></td>
+                    </tr>
+                    </table>
+            </div>
+            <div id="picAndLinksContainer">
+                <div id="picContainer">
+                    {% if that_one_product.product_picture %}
+                    <img id="product_picture" src="{{ that_one_product.product_picture.url }}" width="200" height="200"><br><br>
+                    {% endif %}
+                </div>
+                <div id="linksContainer">
+                    {% if that_one_product.myuser.id == user.id or user.is_superuser and user.is_staff %}
+                    <a href="{% url 'product-delete' pk=that_one_product.id %}">Delete the product</a><br><br>
+                    <a href="{% url 'product-edit' pk=that_one_product.id %}">Edit the product</a><br><br>
+                    {% endif %}
+                    <a href="{% url 'product-list' %}">Back to all products</a>
+                </div>
+            </div>
+        </div>
+        <div id="contentContainerBottom">
+            <div id="buttonContainer">
+                <div id="buttonContainerInner">
+                    <h3 id="buttonHeader">[PLACEHOLDER]</h3>
+                    <button class="extraButtons">Add to Cart</button>
+                    <button class="extraButtons">Add to Favorites</button>
+                    
+                </div>
+            </div>
+            <div id="descrContainer">
+                <div id="descrContainerInner">
+                    <h3>Beschreibung</h2>
+                    {{ that_one_product.description }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>  
 {% endblock %}

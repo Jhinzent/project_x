@@ -124,12 +124,14 @@ textarea {
     border-width: 2px;
   
     margin-bottom: 5%;
-  }
+}
 
 .rightRow{
     margin-left: 20%;
     width: 100%;
 }
+
+/* Info Table */
 
 table {
     border-collapse: collapse;

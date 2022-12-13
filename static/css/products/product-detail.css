@@ -1,0 +1,168 @@
+/* Background */
+
+#background{
+    background-image: url("/static/img/background.png");
+    padding: 20px;
+}
+
+#content{
+    border-radius: 5px;
+    height: 100%;
+    width: 50%;
+    margin: 0 auto;
+    margin-top: 0.1%;
+    padding: 1.5%;
+    background-color: rgba(224, 224, 224, 0.664);
+}
+
+#contentContainerTop,
+#descrContainer{
+    background-color: rgb(255, 255, 255);
+    border-radius: 7px;
+    padding: 5%;
+
+    width: 100%;
+    min-width:max-content;
+    display: flex;
+}
+
+#contentContainerBottom{
+    display: flex;
+    margin-top: 2%;
+}
+
+/* Inner Containers */
+
+#topContent{
+    display: flex;
+}
+
+#picAndLinksContainer,
+#descrContainerInner{
+    margin-left: auto; 
+    margin-right: 0;
+
+    padding: 2.5%;
+
+    border-style: solid;
+    border-width: 2px;
+    border-color: rgb(0, 147, 147);
+    border-radius: 10px;
+
+    background-color: rgb(246, 246, 246);
+}
+
+#linksContainer a{
+    border-radius: 7px;
+
+    padding: 3.5%;
+
+    background-color: #848484;
+
+    color: white;
+    text-decoration: none;
+}
+
+#linksContainer{
+    border-top-style: solid;
+    border-width: 2px;
+
+    padding: 17% 0% 0% 0%;
+}
+
+#descrContainerInner {
+    word-wrap: break-word;
+    width:400px; 
+}
+
+#descrContainer,
+#buttonContainer{
+    width: 50%;
+}
+
+#buttonContainer{
+    margin-right: 2%;
+
+    background-color: rgb(255, 255, 255);
+    border-radius: 7px;
+    padding: 5%;
+
+    width: 100%;
+}
+
+/* Product Picture */
+
+#product_picture{
+    object-fit: cover;
+
+    width: 200px;
+    height: 200px;
+
+    border-radius: 8px;
+
+
+    background-color: white;
+}
+
+/* Info Table */
+
+table {
+    border-collapse: collapse;
+    max-width: 100%;
+    table-layout: fixed;
+  }
+
+tr{
+    border: solid;
+    border-width: 1px 0;
+    border-color: #5b5b5b;
+  }
+
+td{
+    padding:5% 0% 5% 0%;
+    margin-bottom: 5%;
+}
+
+tr,td{
+    width: 200px;
+    overflow: hidden;
+}
+
+/* */
+
+h2{
+    margin-bottom: 10%;
+}
+
+#userHREF{
+    border-radius: 7px;
+
+    background-color: rgb(234, 234, 234);
+
+    padding: 2%;
+
+    text-decoration: none;
+    color: rgb(0, 0, 0);
+}
+
+.extraButtons{
+    width: 100%;
+
+    padding: 5% 0% 5% 0px;
+    margin-top: 10%;
+
+    border-color: rgb(0, 147, 147);
+    border-radius: 4%;
+
+    font-weight: bolder;
+}
+
+#buttonHeader{
+    background-color: rgb(234, 234, 234);
+    border-radius: 5px;
+
+    text-align: center;
+
+    padding: 6%;
+    margin-bottom: 15%;
+}
