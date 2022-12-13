@@ -2,6 +2,7 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
 from traitlets import Integer
 
+from Shoppingcart.forms import PaymentForm
 from Shoppingcart.models import ShoppingCart, ShoppingCartItem
 
 
@@ -31,43 +32,44 @@ def show_shopping_cart(request):
                 shopping_cart_is_empty = False
                 shopping_cart_items = ShoppingCartItem.objects.filter(shopping_cart=shopping_cart)
                 total = shopping_cart.get_total()
+                balance = myuser.points - total
+
 
         context = {'shopping_cart_is_empty': shopping_cart_is_empty,
                    'shopping_cart_items': shopping_cart_items,
-                   'total': total}
+                   'total': total,
+                   'balance': balance}
 
         return render(request, 'shopping-cart.html', context)
 
 
 @login_required(login_url='/useradmin/login')
 def pay(request):
-    show_shopping_is_empty = True
-    paid = False
-    form = None
+    myuser = request.user
+    shopping_carts = ShoppingCart.objects.filter(myuser=myuser)
+    shopping_cart = shopping_carts.first()
+    total = shopping_cart.get_total()
+    balance = myuser.points
+    shopping_cart_is_empty = True
 
     if request.method == 'POST':
-        myuser = request.user
-        form = PaymentForm(request.POST)
-        form.instance.myuser = myuser
-        if form.is_valid():
-            form.save()
-            paid = True
-
-            # Empty the shopping cart
-            ShoppingCart.objects.get(myuser=myuser).delete()
-        else:
-            print(form.errors)
+        myuser.points = balance - total
+        shopping_cart.get_points()
+        # Empty the shopping cart
+        ShoppingCart.objects.get(myuser=myuser).delete()
+        context = {''}
 
     else:
-        shopping_carts = ShoppingCart.objects.filter(myuser=request.user)
-        if shopping_carts:
-            shopping_cart = shopping_carts.first()
+        if shopping_cart:
+            # shopping_cart = shopping_cart.first()
             shopping_cart_is_empty = False
-            form = PaymentForm(initial={'amount': shopping_cart.get_total()})
+            # form = PaymentForm(initial={'amount': shopping_cart.get_total()})
 
     context = {'shopping_cart_is_empty': shopping_cart_is_empty,
-               'payment_form': form,
-               'paid': paid,
+               'total': total,
+               'balance': balance,
+               'difference': balance - total,
+               'paid': False,
                }
     return render(request, 'pay.html', context)
 

@@ -28,6 +28,10 @@ class MyUser(AbstractUser):
     def __str__(self):
         return self.first_name + ' ' + self.last_name
 
+    def set_points(self, newPoints):
+        self.points += newPoints
+        return self.points
+
 
 class Comment(models.Model):
     text = models.TextField(max_length=500)

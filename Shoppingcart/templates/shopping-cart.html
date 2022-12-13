@@ -21,7 +21,12 @@
         <form method="POST">
             {% csrf_token %}
             <button type="submit" name="empty">Empty the shopping cart</button><br>
-            <button type="submit" name="pay">Pay with credit card</button>
+            {% if balance > 0 %}
+                <button type="submit" name="pay">Pay with credit card</button>
+            {% else %}
+                <br>
+                You need more points in order to purchase these products
+            {% endif %}
         </form>
     {% endif %}
 

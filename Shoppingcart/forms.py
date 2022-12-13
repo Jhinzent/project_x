@@ -1,5 +1,5 @@
 from django import forms
-from Shoppingcart.models import Payment
+from .models import Payment
 
 
 class PaymentForm(forms.ModelForm):
@@ -12,5 +12,5 @@ class PaymentForm(forms.ModelForm):
         model = Payment
         fields = ['credit_card_number', 'expiry_date', 'amount']
         widgets = {
-            'myuser': forms.HiddenInput()
+            'myuser': forms.HiddenInput(),
         }

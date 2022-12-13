@@ -66,3 +66,6 @@ class Product(models.Model):
 
     def __repr__(self):
         return self.title + ' / ' + self.type + ' / ' + self.price
+
+    def set_points(self):
+        self.myuser.points += self.price
