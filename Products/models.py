@@ -44,7 +44,7 @@ class Product(models.Model):
     type = models.CharField(max_length=28,
                             choices=PRODUCT_TYPE
                             )
-    product_picture = models.ImageField(upload_to='product_pictures')
+    product_picture = models.ImageField(upload_to='product_pictures', default='profile_pictures/standard.png')
     description = models.TextField(max_length=500)
     price = models.PositiveIntegerField(default=0)
     date_published = models.DateField(blank=True,

@@ -48,7 +48,20 @@
     {% if that_one_product.myuser.id == user.id or user.is_superuser and user.is_staff %}
         <a href="{% url 'product-delete' pk=that_one_product.id %}">Delete the product</a><br><br>
         <a href="{% url 'product-edit' pk=that_one_product.id %}">Edit the product</a><br><br>
+    {% else %}
+        {% if user.is_authenticated %}
+        <br>
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" name="addShoppingCart">Add to shopping cart</button>
+        </form>
+        {% else %}
+        <br><a href="{% url 'login' %}">Login</a> to add to shopping cart
+        <br>
+        {% endif %}
     {% endif %}
     <br><br>
+
+    <br>
     <a href="{% url 'product-list' %}">Back to all products</a>
 {% endblock %}

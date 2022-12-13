@@ -1,0 +1,30 @@
+{% extends 'home.html' %}
+{% load static %}
+
+{% block title %}Shopping Cart{% endblock %}
+
+{% block content %}
+<h2>Shopping cart</h2>
+    {% if shopping_cart_is_empty %}
+        Your shopping cart is empty.<br>
+    {% else %}
+        {% for item in shopping_cart_items %}
+            <img id="product_picture" src="{{ item.product_picture.url }}" width="200" height="200"><br><br>
+            {{ item.product_name }}
+            {{ item.price }} points x {{ item.quantity }}<br>
+            <br>
+        {% endfor %}
+
+        Total amount: {{ total }} points
+
+        <br><br>
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" name="empty">Empty the shopping cart</button><br>
+            <button type="submit" name="pay">Pay with credit card</button>
+        </form>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'product-list' %}">Keep shopping the products</a>
+{% endblock %}

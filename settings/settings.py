@@ -42,7 +42,8 @@ INSTALLED_APPS = [
     'fontawesomefree',
     'django_browser_reload',
     'django_filters',
-    'Products.apps.ProductsConfig'
+    'Products.apps.ProductsConfig',
+    'Shoppingcart.apps.ShoppingcartConfig'
 ]
 
 MIDDLEWARE = [

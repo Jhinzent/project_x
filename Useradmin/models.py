@@ -4,11 +4,23 @@ from django.conf import settings
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 
+from Shoppingcart.models import ShoppingCart
+
 
 class MyUser(AbstractUser):
     date_of_birth = models.DateField()
     points = models.IntegerField(default=20)
     profile_picture = models.ImageField(upload_to='profile_pictures/', default='profile_pictures/standard.png')
+
+    def count_shopping_cart_items(self):
+        count = 0
+        if self.is_authenticated:
+            shopping_carts = ShoppingCart.objects.filter(myuser=self)
+            if shopping_carts:
+                shopping_cart = shopping_carts.first()
+                count = shopping_cart.get_number_of_items()
+
+        return count
 
     def execute_after_login(self):
         self.save()
