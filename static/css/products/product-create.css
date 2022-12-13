@@ -3,7 +3,7 @@
 #content{
     border-radius: 5px;
     height: 100%;
-    width: 550px;
+    width: 700px;
     margin: 0 auto;
     margin-top: 20px;
     padding: 1.5%;
@@ -81,7 +81,7 @@ td{
 #submitButton{
     display: table;
     margin: 0 auto;
-    width: 65%;
+    width: 60%;
 
     padding: 5px;
     border-color: rgb(0, 147, 147);

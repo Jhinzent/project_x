@@ -16,7 +16,7 @@
             <form method="post">
             {% csrf_token %}
             <p>Are you sure you want to delete  "{{ that_one_product.title }}"?</p>
-            <button type="submit">Delete this product </button>
+            <button id="deleteButton" type="submit">Delete this product </button>
             </form>
         </div>
     </div>

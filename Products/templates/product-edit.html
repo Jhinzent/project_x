@@ -2,32 +2,47 @@
 
 {% load static %}
 {% block css %}
-    <link rel="stylesheet" href="{% static '/css/products/product-edit.css' %}" type="text/css">
+    <link rel="stylesheet" href="{% static '/css/products/product-create.css' %}" type="text/css">
 {% endblock %}
 
 {% block title %}Product edit{% endblock %}
 
-{% block logged_in_content %}
-    {% block content %}
+{% block content %}
     <div id="background">
         <div id="content">
             <div id="contentContainer">
-                <h1 id="caption">Edit your product </h1>
                 <form method="POST" enctype="multipart/form-data">
-                {% csrf_token %}
-                <br>
-                <p>Titel: {{ form.title }}</p>
-                <p>Kategorie: {{ form.type }}</p>
-                <p>Beschreibung: {{ form.description }}</p>
-                <p>Preis: {{ form.price }}</p>
-                <p>Bild: {{ form.product_picture }}</p>
-                <br>
-                <button type="submit">Edit</button>
+                    {% csrf_token %}
+                    <h2 id="pageHeader">Edit product</h2>
+                    <div id="tableDiv">
+                        <table>
+                            <tr>
+                                <td>Titel:</td>
+                                <td class="rightRow">{{ form.title }}</td>
+                            </tr>
+                            <tr>
+                                <td>Kategorie:</td>
+                                <td class="rightRow">{{ form.type }}</td>
+                            </tr>
+                            <tr>
+                                <td>Preis:</td>
+                                <td class="rightRow">{{ form.price }}</td>
+                            </tr>
+                            <tr>
+                                <td>Bild:</td>
+                                <td class="rightRow">{{ form.product_picture }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div id="descContainer">
+                        <p>Füge eine Beschreibung hinzu:</p>
+                        {{ form.description }}
+                    </div>
+                    <button id="submitButton" type="submit">Edit product </button>
                 </form>
             </div>
         </div>
     </div>  
-    {% endblock %}
 {% endblock %}
 
 {% block not_logged_in_content %}
