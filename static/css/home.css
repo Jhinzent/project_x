@@ -48,6 +48,46 @@ a {
     color: black;
 }
 
+#admin-buttons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 15rem;
+    width: fit-content;
+    margin: 3rem auto 3rem auto;
+}
+
+#admin-buttons > div {
+    margin: 0 auto 0 auto;
+    height: 10vh;
+    width: 15vw;
+    border-radius: 1.6rem;
+    border: 0.1rem solid #212121;
+}
+
+#admin-buttons a {
+    font-family: Trebuchet MS, sans-serif;
+    display: block;
+    text-align: center;
+    line-height: 10vh;
+    height: 100%;
+    width: 100%;
+    background-color: #212121;
+    color: #7ce3ef;
+    border-radius: 1.2rem;
+    font-weight: bold;
+    transition: transform .2s, border-radius .2s;
+}
+
+#admin-buttons > div:hover > a {
+    transform: scale(0.97);
+    border-radius: 1.5rem;
+}
+
+#admin-buttons > div:hover {
+    padding: 0.1rem;
+}
+
 #carousel {
     background-color: rgba(224, 224, 224, 0.75)
 }

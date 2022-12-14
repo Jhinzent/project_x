@@ -19,16 +19,15 @@
 {% endblock %}
 
 {% block content %}
-    <h3 class="mt-5 mb-4"></h3>
     {% if user.is_authenticated %}
-        {% block logged_in_content %}
-            <H1>Memory Market</H1>
-            <p>Hi {{ user.username }}!</p>
-            <p><a href="{% url 'myuser-list' %}">Show me the users</a></p>
-            <a href="{% url 'logout' %}">Logout</a></p>
-            <a href="{% url 'product-list' %}">To all products</a></p>
-            <a href="{% url 'myuser-detail' user.id %}">My Profile</a></p>
-        {% endblock %}
+    <div id="admin-buttons">
+        <div>
+            <a href="{% url 'myuser-list' %}">Alle User</a>
+        </div>
+        <div>
+            <a href="{% url 'product-list' %}">Alle Produkte</a>
+        </div>
+    </div>
     {% endif %}
 
 <div id="carousel">
