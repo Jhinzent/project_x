@@ -11,9 +11,11 @@
         Your shopping cart is empty. There is nothing to pay for.<br><br>
     {% else %}
         <form method="POST">
+            {% csrf_token %}
             <p>Total: {{ total }}</p>
             <p>Balance: {{ balance }}</p>
             <p>Difference: {{ difference }}</p>
+
             <button type="submit" name="Pay">Pay</button>
         </form>
         <br>

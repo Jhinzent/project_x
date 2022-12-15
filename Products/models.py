@@ -2,6 +2,7 @@ from datetime import date
 from django.db import models
 from django.conf import settings
 from django.utils import timezone
+from Shoppingcart.models import ShoppingCart
 
 
 class Product(models.Model):
@@ -55,6 +56,8 @@ class Product(models.Model):
                                related_name='product_created_by',
                                related_query_name='product_created_by',
                                )
+    """is_purchased = models.BooleanField(default=False)
+    shoppingcart = models.ForeignKey(ShoppingCart, on_delete=models.DO_NOTHING, default="noshoppingcart")"""
 
     class Meta:
         ordering = ['date_published']
@@ -67,5 +70,11 @@ class Product(models.Model):
     def __repr__(self):
         return self.title + ' / ' + self.type + ' / ' + self.price
 
-    def set_points(self):
+    """"def set_points(self):
         self.myuser.points += self.price
+
+    def make_purchased(self):
+        self.is_purchased = True
+
+    def set_shoppingcard(self, shoppingcart):
+        self.shoppingcart = shoppingcart"""

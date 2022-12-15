@@ -4,11 +4,13 @@ from django.db import models
 from django.utils import timezone
 
 
+
 class ShoppingCart(models.Model):
     timestamp = models.DateTimeField(default=timezone.now)
     myuser = models.ForeignKey(settings.AUTH_USER_MODEL,
                                on_delete=models.CASCADE,
                                )
+
 
     def add_item(myuser, product):
         # Get existing shopping cart, or create a new one if none exists
@@ -23,19 +25,21 @@ class ShoppingCart(models.Model):
         product_name = product.title + " / " + product.type + " / "
         price = product.price
         product_picture = product.product_picture
-        created_by = product.myuser
         ShoppingCartItem.objects.create(product_id=product_id,
                                         product_name=product_name,
                                         price=price,
                                         quantity=1,
                                         shopping_cart=shopping_cart,
                                         product_picture=product_picture,
-                                        created_by=created_by,
                                         )
 
     def get_number_of_items(self):
         shopping_cart_items = ShoppingCartItem.objects.filter(shopping_cart=self)
         return len(shopping_cart_items)
+
+    """def get_number_of_items2(self):
+        shopping_cart_items = ShoppingCart.objects.get(self).product_set.all()
+        return len(shopping_cart_items)"""
 
     def get_total(self):
         total = 0  # Default without Decimal() would be type float
@@ -43,6 +47,13 @@ class ShoppingCart(models.Model):
         for item in shopping_cart_items:
             total += item.price * item.quantity
         return total
+
+    """def get_total2(self):
+        total = 0  # Default without Decimal() would be type float
+        shopping_cart_items = ShoppingCart.objects.get(self).product_set.all()
+        for item in shopping_cart_items:
+            total += item.price * item.quantity
+        return total"""
 
 
 class ShoppingCartItem(models.Model):
@@ -54,7 +65,6 @@ class ShoppingCartItem(models.Model):
     shopping_cart = models.ForeignKey(ShoppingCart,
                                       on_delete=models.CASCADE,
                                       )
-    created_by = models.IntegerField()
 
 
 class Payment(models.Model):

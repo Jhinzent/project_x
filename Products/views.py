@@ -17,8 +17,8 @@ def productListView(request, **kwargs):
     except KeyError:
         print()
 
-    if(category):
-        products = Product.objects.filter(type = category.replace('andsign', '&'))
+    if (category):
+        products = Product.objects.filter(type=category.replace('andsign', '&'))
     else:
         if request.GET.get('searched'):
             search = request.GET.get('searched')
@@ -108,3 +108,21 @@ def add_item(request, pk):
             return redirect('product-detail', pk)
 
     return redirect('product-detail', pk)
+
+
+"""def add_item2(request, pk):
+    myuser = request.user
+    if request.method == "POST":
+        if "addShoppingCart" in request.POST:
+            shopping_carts = ShoppingCart.objects.filter(myuser=myuser)
+            if shopping_carts:
+                shopping_cart = shopping_carts.first()
+            else:
+                shopping_cart = ShoppingCart.objects.create(myuser=myuser)
+            product = Product.objects.get(id=pk)
+            product.set_shoppingcard(shoppingcart=shopping_cart)
+            print(request.user)
+            print(product)
+            return redirect('product-detail', pk)
+
+    return redirect('product-detail', pk)"""

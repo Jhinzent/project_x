@@ -14,15 +14,12 @@
             {{ item.price }} points x {{ item.quantity }}<br>
             <br>
         {% endfor %}
-
-        Total amount: {{ total }} points
-
         <br><br>
         <form method="POST">
             {% csrf_token %}
             <button type="submit" name="empty">Empty the shopping cart</button><br>
             {% if balance > 0 %}
-                <button type="submit" name="pay">Pay with credit card</button>
+                <button type="submit" name="pay">Pay with credits</button>
             {% else %}
                 <br>
                 You need more points in order to purchase these products
