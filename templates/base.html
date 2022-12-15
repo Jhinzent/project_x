@@ -66,7 +66,7 @@
       <ul id="category-ul" class="navbar-nav d-flex justify-content-evenly flex-row flex-nowrap w-75 mx-auto float-end mb-2 mb-lg-0">
           <li class="nav-item">
               <div class="dropdown">
-          <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button class="dropbtn">Kleidung & Accessoires</button></a>
+          <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button onclick="location.href='{% url 'product-list' %}Kleidung andsign Accessoires'" class="dropbtn">Kleidung & Accessoires</button></a>
               <div class="dropdown-content">
                   <a href="{% url 'product-list' %}Beauty andsign Gesundheit">Beauty & Gesundheit</a>
                   <a href="{% url 'product-list' %}Uhren andsign Schmuck">Uhren & Schmuck</a>
@@ -76,7 +76,7 @@
           <li class="divider-container"><div class="divider"></div></li>
           <li class="nav-item">
               <div class="dropdown">
-          <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button class="dropbtn">Sammeln & Seltenes</button></a>
+          <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button onclick="location.href='{% url 'product-list' %}Sammeln andsign Seltenes'" class="dropbtn">Sammeln & Seltenes</button></a>
               <div class="dropdown-content">
                   <a href="{% url 'product-list' %}Briefmarken">Briefmarken</a>
                   <a href="{% url 'product-list' %}Münzen">Münzen</a>
@@ -86,7 +86,7 @@
           <li><div class="divider"></div></li>
           <li class="nav-item">
               <div class="dropdown">
-          <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button class="dropbtn">Elektronik</button></a>
+          <a class="nav-link" href="{% url 'product-list' %}Elektronik" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button onclick="location.href='{% url 'product-list' %}Elektronik'" class="dropbtn">Elektronik</button></a>
               <div class="dropdown-content">
                   <a href="{% url 'product-list' %}Computer, Tablets andsign Netzwerk">Computer, Tablets & Netzwerk</a>
                   <a href="{% url 'product-list' %}Filme andsign Serien">Filme & Serien</a>
@@ -101,7 +101,7 @@
           <li><div class="divider"></div></li>
           <li class="nav-item">
               <div class="dropdown">
-          <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button class="dropbtn">Haus & Garten</button></a>
+          <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button onclick="location.href='{% url 'product-list' %}Haus andsign Garten'" class="dropbtn">Haus & Garten</button></a>
               <div class="dropdown-content">
                   <a href="{% url 'product-list' %}Garten andsign Terasse">Garten & Terasse</a>
                   <a href="{% url 'product-list' %}Haushaltsgeräte">Haushaltsgeräte</a>
@@ -113,7 +113,7 @@
           <li><div class="divider"></div></li>
           <li class="nav-item">
               <div class="dropdown">
-          <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button class="dropbtn">Business & Industrie</button></a>
+          <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button onclick="location.href='{% url 'product-list' %}Business andsign Industrie'" class="dropbtn">Business & Industrie</button></a>
               <div class="dropdown-content">
                   <a href="{% url 'product-list' %}Büro andsign Schreibwaren">Büro & Schreibwaren</a>
                   <a href="{% url 'product-list' %}Heimwerk">Heimwerk</a>
@@ -123,7 +123,7 @@
           <li><div class="divider"></div></li>
           <li class="nav-item">
               <div class="dropdown">
-          <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button class="dropbtn">Sonstiges</button></a>
+          <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button onclick="location.href='{% url 'product-list' %}Sonstiges'" class="dropbtn">Sonstiges</button></a>
               <div class="dropdown-content">
                   <a href="{% url 'product-list' %}Baby">Baby</a>
                   <a href="{% url 'product-list' %}Fahrzeug">Fahrzeug</a>
@@ -141,9 +141,7 @@
     </div>
   </div>
 </nav>
-<div class="wrap">
     {% block content %}Base Block{% endblock %}
-</div>
 <footer>
 <div class="footer">
 <div class="row">
