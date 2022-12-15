@@ -44,7 +44,7 @@ class Product(models.Model):
     type = models.CharField(max_length=28,
                             choices=PRODUCT_TYPE
                             )
-    product_picture = models.ImageField(upload_to='product_pictures')
+    product_picture = models.ImageField(upload_to='product_pictures', default='profile_pictures/standard.png')
     description = models.TextField(max_length=500)
     price = models.PositiveIntegerField(default=0)
     date_published = models.DateField(blank=True,
@@ -52,8 +52,6 @@ class Product(models.Model):
                                       )
     myuser = models.ForeignKey(settings.AUTH_USER_MODEL,
                                on_delete=models.CASCADE,
-                               related_name='product_created_by',
-                               related_query_name='product_created_by',
                                )
 
     class Meta:
@@ -66,3 +64,6 @@ class Product(models.Model):
 
     def __repr__(self):
         return self.title + ' / ' + self.type + ' / ' + self.price
+
+    def set_points(self):
+        self.myuser.points += self.price

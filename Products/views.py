@@ -2,6 +2,8 @@ from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.views.generic import ListView, CreateView, UpdateView
+
+from Shoppingcart.models import ShoppingCart
 from .forms import ProductForm
 
 from Products.models import Product
@@ -40,10 +42,19 @@ def productListView(request, **kwargs):
 
 
 def product_detail(request, **kwargs):
-    product_id = kwargs['pk']
-    product = Product.objects.get(id=product_id)
-    context = {'that_one_product': product}
-    return render(request, 'product-detail.html', context)
+    if request.method == "POST":
+        if "addShoppingCart" in request.POST:
+            product = Product.objects.get(id=kwargs['pk'])
+            ShoppingCart.add_item(request.user, product)
+            print(request.user)
+            print(product)
+            return redirect('product-detail', kwargs['pk'])
+
+    else:
+        product_id = kwargs['pk']
+        product = Product.objects.get(id=product_id)
+        context = {'that_one_product': product}
+        return render(request, 'product-detail.html', context)
 
 
 class ProductCreateView(CreateView):
@@ -85,3 +96,15 @@ def product_edit(request, pk):
 
     context = {'form': form}
     return render(request, 'product-edit.html', context)
+
+
+def add_item(request, pk):
+    if request.method == "POST":
+        if "addShoppingCart" in request.POST:
+            product = Product.objects.get(id=pk)
+            ShoppingCart.add_item(request.user, product)
+            print(request.user)
+            print(product)
+            return redirect('product-detail', pk)
+
+    return redirect('product-detail', pk)
