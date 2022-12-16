@@ -71,20 +71,27 @@ class Comment(models.Model):
         if up_or_down == 'down':
             U_or_D = 'D'
 
-        if Vote.objects.filter(author=myuser, comment=self, up_or_down=U_or_D, userprofile=self.userprofile).exists():
-            Vote.objects.filter(author=myuser, comment=self, up_or_down=U_or_D, userprofile=self.userprofile).delete()
+        if Vote.objects.filter(author=myuser, comment=self, userprofile=self.userprofile).exists():
+            print('nothing needed')
+            # Vote.objects.filter(author=myuser, comment=self, up_or_down=U_or_D, userprofile=self.userprofile).delete()
         else:
-            U_or_D2 = 'D'
-            if up_or_down == 'down':
-                U_or_D2 = 'U'
-            Vote.objects.filter(author=myuser, comment=self, up_or_down=U_or_D2, userprofile=self.userprofile).delete()
+            #U_or_D2 = 'D'
+            #if up_or_down == 'down':
+            #    U_or_D2 = 'U'
+            #Vote.objects.filter(author=myuser, comment=self, up_or_down=U_or_D2, userprofile=self.userprofile).delete()
             print('username', myuser.username)
             print('comment id', self.id)
+            print('userprofile points:', self.userprofile.points)
+            if U_or_D == 'U':
+                self.userprofile.points += 1
+                self.userprofile.save()
+                print('userprofile points new:', self.userprofile.points)
             vote = Vote.objects.create(up_or_down=U_or_D,
                                        author=myuser,
                                        comment=self,
                                        userprofile=self.userprofile
                                        )
+
         print('voting successfully finished')
 
     def __str__(self):

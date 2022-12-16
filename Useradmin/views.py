@@ -82,8 +82,12 @@ def vote(request, pk: str, up_or_down: str):
 
     author = request.user
     userprofile_id = comment.userprofile.id
+    author_comment = comment.author
 
-    if author != comment.userprofile:
+    print('Author: ', author)
+    print('Userprofile: ', comment.userprofile)
+    print('okokok: ', author_comment)
+    if author != comment.userprofile and author != author_comment:
         comment.vote(author, up_or_down)
 
     return redirect('myuser-detail', pk=userprofile_id)
