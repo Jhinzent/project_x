@@ -4,17 +4,33 @@ from django.conf import settings
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 
+from Shoppingcart.models import ShoppingCart
+
 
 class MyUser(AbstractUser):
     date_of_birth = models.DateField()
-    points = models.IntegerField(default=20)
+    points = models.IntegerField(default=100)
     profile_picture = models.ImageField(upload_to='profile_pictures/', default='profile_pictures/standard.png')
+
+    def count_shopping_cart_items(self):
+        count = 0
+        if self.is_authenticated:
+            shopping_carts = ShoppingCart.objects.filter(myuser=self)
+            if shopping_carts:
+                shopping_cart = shopping_carts.first()
+                count = shopping_cart.get_number_of_items()
+
+        return count
 
     def execute_after_login(self):
         self.save()
 
     def __str__(self):
         return self.first_name + ' ' + self.last_name
+
+    def set_points(self, newPoints):
+        self.points += newPoints
+        return self.points
 
 
 class Comment(models.Model):
@@ -55,20 +71,27 @@ class Comment(models.Model):
         if up_or_down == 'down':
             U_or_D = 'D'
 
-        if Vote.objects.filter(author=myuser, comment=self, up_or_down=U_or_D, userprofile=self.userprofile).exists():
-            Vote.objects.filter(author=myuser, comment=self, up_or_down=U_or_D, userprofile=self.userprofile).delete()
+        if Vote.objects.filter(author=myuser, comment=self, userprofile=self.userprofile).exists():
+            print('nothing needed')
+            # Vote.objects.filter(author=myuser, comment=self, up_or_down=U_or_D, userprofile=self.userprofile).delete()
         else:
-            U_or_D2 = 'D'
-            if up_or_down == 'down':
-                U_or_D2 = 'U'
-            Vote.objects.filter(author=myuser, comment=self, up_or_down=U_or_D2, userprofile=self.userprofile).delete()
+            #U_or_D2 = 'D'
+            #if up_or_down == 'down':
+            #    U_or_D2 = 'U'
+            #Vote.objects.filter(author=myuser, comment=self, up_or_down=U_or_D2, userprofile=self.userprofile).delete()
             print('username', myuser.username)
             print('comment id', self.id)
+            print('userprofile points:', self.userprofile.points)
+            if U_or_D == 'U':
+                self.userprofile.points += 1
+                self.userprofile.save()
+                print('userprofile points new:', self.userprofile.points)
             vote = Vote.objects.create(up_or_down=U_or_D,
                                        author=myuser,
                                        comment=self,
                                        userprofile=self.userprofile
                                        )
+
         print('voting successfully finished')
 
     def __str__(self):

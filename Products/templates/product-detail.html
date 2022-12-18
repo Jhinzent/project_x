@@ -62,21 +62,26 @@
             </div>
         </div>
         <div id="contentContainerBottom">
+            {% if that_one_product.myuser.id == user.id or user.is_superuser and user.is_staff %}
+            {% elif user.is_authenticated %}
             <div id="buttonContainer">
                 <div id="buttonContainerInner">
                     <h3 id="buttonHeader">[PLACEHOLDER]</h3>
-                    <button class="extraButtons">Add to Cart</button>
+                    <form method="POST">
+                        {% csrf_token %}
+                        <button class="extraButtons" name="addShoppingCart">Add to Cart</button>
+                    </form>
                     <button class="extraButtons">Add to Favorites</button>
-                    
                 </div>
             </div>
+            {% endif %}
             <div id="descrContainer">
                 <div id="descrContainerInner">
-                    <h3>Beschreibung</h2>
+                    <h3>Beschreibung</h3>
                     {{ that_one_product.description }}
                 </div>
             </div>
         </div>
     </div>
-</div>  
+</div>
 {% endblock %}

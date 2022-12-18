@@ -1,0 +1,22 @@
+{% extends 'home.html' %}
+{% load static %}
+
+{% block title %}Payment{% endblock %}
+
+{% block content %}
+<h2>Payment</h2>
+    {% if paid %}
+        Thank you for your payment.<br><br>
+    {% elif shopping_cart_is_empty %}
+        Your shopping cart is empty. There is nothing to pay for.<br><br>
+    {% else %}
+        <form method="POST">
+            <p>Total: {{ total }}</p>
+            <p>Balance: {{ balance }}</p>
+            <p>Difference: {{ difference }}</p>
+            <button type="submit" name="Pay">Pay</button>
+        </form>
+        <br>
+        <a href="{% url 'product-list' %}">Keep shopping the products</a>
+    {% endif %}
+{% endblock %}
