@@ -91,29 +91,133 @@
 
 <h2 id="category-head">Kategorien</h2>
 <div id="categories">
-    <div>
-        <a href="#">Kleidung & Accessoires</a>
+    <div id="beauty">
+        <a href="{% url 'product-list' %}Beauty andsign Gesundheit">
+            <div>
+                <span>Beauty & Gesundheit</span>
+                <img style="margin: 1.1rem 0 0 0.4rem;" width="29" height="29" src="{% static '/img/home/category-icons/creme2.png' %}">
+            </div>
+        </a>
     </div>
-    <div>
-        <a href="#">Beauty & Gesundheit</a>
+    <div id="buecher">
+        <a href="{% url 'product-list' %}Bücher andsign Zeitschriften">
+            <div>
+                <span>Bücher & Zeitschriften</span>
+                <img style="margin: 1.1rem 0 0 0.4rem" width="26" height="26" src="{% static '/img/home/category-icons/buch.png' %}">
+            </div>
+        </a>
     </div>
-    <div>
-        <a href="#">Uhren & Schmuck</a>
+    <div id="business">
+        <a href="{% url 'product-list' %}Business andsign Industrie">
+            <div>
+                <span>Business & Industrie</span>
+                <img style="margin: 1.05rem 0 0 0.4rem" width="26.5" height="26.5" src="{% static '/img/home/category-icons/briefcase.png' %}">
+            </div>
+        </a>
     </div>
-    <div>
-        <a href="#">Sammeln & Seltenes</a>
+    <div id="elektronik">
+        <a href="{% url 'product-list' %}Elektronik">
+            <div>
+                <span>Elektronik</span>
+                <img style="margin: 1.19rem 0 0 0.4rem" width="27" height="27" src="{% static '/img/home/category-icons/elektronik.png' %}">
+            </div>
+        </a>
     </div>
-    <div>
-        <a href="#">Briefmarken</a>
+    <div id="fahrzeug">
+        <a href="{% url 'product-list' %}Fahrzeug">
+            <div>
+                <span>Fahrzeug</span>
+                <img style="margin: 1.1rem 0 0 0.4rem" width="33" height="33" src="{% static '/img/home/category-icons/auto.png' %}">
+            </div>
+        </a>
     </div>
-    <div>
-        <a href="#">Münzen</a>
+    <div id="filme">
+        <a href="{% url 'product-list' %}Filme andsign Serien">
+            <div>
+                <span>Filme & Serien</span>
+                <img style="margin: 1.1rem 0 0 0.2rem" width="26.5" height="26.5" src="{% static '/img/home/category-icons/popcorn.png' %}">
+            </div>
+        </a>
     </div>
-    <div>
-        <a href="#">Elektronik</a>
+    <div id="handy">
+        <a href="{% url 'product-list' %}Handy andsign Kommunikation">
+            <div>
+                <span>Handy & Kommunikation</span>
+                <img style="margin: 1.2rem 0 0 0.1rem" width="26" height="26" src="{% static '/img/home/category-icons/handy.png' %}">
+            </div>
+        </a>
     </div>
-    <div>
-        <a href="#">Computer, Tablets & Netwerk</a>
+    <div id="haus">
+        <a href="{% url 'product-list' %}Haus andsign Garten">
+            <div>
+                <span>Haus & Garten</span>
+                <img style="margin: 1.1rem 0 0 0.4rem" width="26" height="26" src="{% static '/img/home/category-icons/haus.png' %}">
+            </div>
+        </a>
+    </div>
+    <div id="kleidung">
+        <a href="{% url 'product-list' %}Kleidung andsign Accessoires">
+            <div>
+                <span>Kleidung & Accessiores</span>
+                <img style="margin: 1rem 0 0 0.4rem" width="29" height="29" src="{% static '/img/home/category-icons/kleidung.png' %}">
+            </div>
+        </a>
+    </div>
+    <div id="musik">
+        <a href="{% url 'product-list' %}Musik">
+            <div>
+                <span>Musik</span>
+                <img style="margin: 1.25rem 0 0 0.3rem" width="25.5" height="25.5" src="{% static '/img/home/category-icons/musik.png' %}">
+            </div>
+        </a>
+    </div>
+    <div id="videospiele">
+        <a href="{% url 'product-list' %}PC- andsign Videospiele">
+            <div>
+                <span>PC- & Videospiele</span>
+                <img style="margin: 1.05rem 0 0 0.4rem" width="27.5" height="27.5" src="{% static '/img/home/category-icons/controller.png' %}">
+            </div>
+        </a>
+    </div>
+    <div id="reisen">
+        <a href="{% url 'product-list' %}Reisen">
+            <div>
+                <span>Reisen</span>
+                <img style="margin: 1rem 0 0 0.2rem" width="30" height="30" src="{% static '/img/home/category-icons/koffer.png' %}">
+            </div>
+        </a>
+    </div>
+    <div id="sammeln">
+        <a href="{% url 'product-list' %}Sammeln andsign Seltenes">
+            <div>
+                <span>Sammeln & Seltenes</span>
+                <img style="margin: 1.2rem 0 0 0.3rem" width="27.5" height="27.5" src="{% static '/img/home/category-icons/sammeln.png' %}">
+            </div>
+        </a>
+    </div>
+    <div id="sonstiges">
+        <a href="{% url 'product-list' %}Sonstiges">
+            <div>
+                <span>Sonstiges</span>
+                <img style="margin: 1.35rem 0 0 0.4rem" width="22" height="22" src="{% static '/img/home/category-icons/other.png' %}">
+            </div>
+        </a>
+    </div>
+    <div id="spielzeug">
+        <a href="{% url 'product-list' %}Spielzeug">
+            <div>
+                <span>Spielzeug</span>
+                <img style="margin: 1.25rem 0 0 0.5rem" width="27.5" height="27.5" src="{% static '/img/home/category-icons/spielzeug.png' %}">
+            </div>
+        </a>
+    </div>
+    <div id="sport">
+        <a href="{% url 'product-list' %}Sport">
+            <div>
+                <span>Sport</span>
+                <img style="margin: 1.33rem 0 0 0.5rem" width="23" height="23" src="{% static '/img/home/category-icons/sport.png' %}">
+            </div>
+        </a>
     </div>
 </div>
 {% endblock %}
