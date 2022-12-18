@@ -92,27 +92,155 @@ a {
     display: flex;
     flex-flow: row wrap;
     justify-content: space-evenly;
-    row-gap: 2vh;
-    width: 80%;
+    row-gap: 3vh;
+    width: 65%;
     margin: 0 auto 0 auto;
 }
 
 #categories > div {
-    width: 250px;
-    height: 55px;
+    width: 220px;
+    height: 65px;
 }
 
 #categories a {
     display: block;
     font-size: 1rem;
-    background-color: #212121;
-    border-radius: 0.7rem;
-    line-height: 55px;
+    background: #212121;
+    border-radius: 0.2rem;
+    line-height: 65px;
     color: white;
     width: 100%;
     height: 100%;
     text-align: center;
     white-space: nowrap;
+}
+
+#categories span {
+    display: inline-block;
+    font-weight: 600;
+    transition: margin .2s;
+}
+
+#categories a > div {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#categories a img {
+    object-fit: cover;
+    transition: width .2s;
+}
+
+#categories a:hover {
+    background: rgba(71, 123, 214, 0.6);
+}
+
+#categories a:hover img {
+    width: 0px;
+}
+
+#categories a:hover span {
+    margin: 0 0 0 0.5rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 2px rgba(0,0,0,0.5);
+}
+
+#beauty:hover {
+    background-image: url('/static/img/home/category-background/beauty-b.jpg');
+    background-size: cover;
+    background-position-y: 75%;
+}
+
+#business:hover {
+    background-image: url('/static/img/home/category-background/business-b.jpg');
+    background-size: cover;
+    background-position-y: 50%;
+}
+
+#handy:hover {
+    background-image: url('/static/img/home/category-background/handy-b.jpg');
+    background-size: cover;
+    background-position-y: 38%;
+}
+
+#haus:hover {
+    background-image: url('/static/img/home/category-background/haus-b.jpg');
+    background-size: cover;
+    background-position-y: 50%;
+}
+
+#kleidung:hover {
+    background-image: url('/static/img/home/category-background/kleidung-b.jpg');
+    background-size: cover;
+    background-position-y: 40%;
+}
+
+#musik:hover {
+    background-image: url('/static/img/home/category-background/musik-b.jpg');
+    background-size: cover;
+    background-position-y: 75%;
+}
+
+#videospiele:hover {
+    background-image: url('/static/img/home/category-background/videospiele-b.jpg');
+    background-size: cover;
+    background-position-y: 40%;
+}
+
+#reisen:hover {
+    background-image: url('/static/img/home/category-background/reisen-b.jpg');
+    background-size: cover;
+    background-position-y: 53%;
+}
+
+#sammeln:hover {
+    background-image: url('/static/img/home/category-background/sammeln-b.jpg');
+    background-size: cover;
+    background-position-y: 95%;
+}
+
+#sonstiges:hover {
+    background-image: url('/static/img/home/category-background/sonstiges-b.jpg');
+    background-size: cover;
+    background-position-y: 1%;
+}
+
+#spielzeug:hover {
+    background-image: url('/static/img/home/category-background/spielzeug-b.jpg');
+    background-size: cover;
+    background-position-y: 65%;
+}
+
+#sport:hover {
+    background-image: url('/static/img/home/category-background/sport-b.jpg');
+    background-size: cover;
+    background-position-y: 50%;
+}
+
+#elektronik:hover {
+    background-image: url('/static/img/home/category-background/elektronik-b.jpg');
+    background-size: cover;
+    background-position-y: 37%;
+}
+
+#fahrzeug:hover {
+    background-image: url('/static/img/home/category-background/fahrzeug-b.jpg');
+    background-size: cover;
+    background-position-y: 55%;
+}
+
+#buecher:hover {
+    background-image: url('/static/img/home/category-background/bücher-b.jpg');
+    background-size: cover;
+    background-position-y: 55%;
+}
+
+#filme:hover {
+    background-image: url('/static/img/home/category-background/filme-b.jpg');
+    background-size: cover;
+    background-position-y: 55%;
 }
 
 #category-head {
