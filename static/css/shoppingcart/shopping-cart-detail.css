@@ -1,0 +1,171 @@
+/* Background */
+
+#background{
+    background-image: url("/static/img/background.png");
+    padding: 20px;
+}
+
+#content{
+    border-radius: 5px;
+    width: 80%;
+    margin: 0 auto;
+    margin-top: 0.1%;
+    padding: 1.5%;
+    background-color: rgba(224, 224, 224, 0.664);
+}
+
+#contentContainer{
+    background-color: rgb(255, 255, 255);
+    border-radius: 7px;
+    padding: 2.5%;
+    min-width:max-content;
+    width: 100%;
+}
+
+#cartTopContainer{
+    background-color: rgb(250, 250, 250);
+}
+
+/* Table */
+
+#cartTable{
+    width: 100%;
+}
+
+#tableHeader{
+    background-color: rgb(204, 204, 204);
+    width: 100%;
+}
+
+#tableHeader th,
+#tableData td{
+    padding: 14px;
+}
+
+#tableData td{
+    outline: 2px solid rgb(204, 204, 204);
+    outline-offset: -2px;
+}
+
+.centerContent{
+    display: table-cell;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.centerHeader{
+    text-align: center;
+}
+
+/* Name and Picture Cell*/
+
+#product_picture{
+    height: 150px;
+    width: 150px;
+}
+
+/* Bottom Part */
+#emptyAndTotal{
+    margin-top: 15px;
+}
+
+#productName{
+    display: inline;
+    margin-left: 50px;
+
+    background-color: rgb(241, 241, 241);
+    border-radius: 10px;
+    padding: 8px;
+
+    font-weight: 500;
+}
+
+#totalTable{
+    float: right;
+}
+
+#totalTable td{
+    padding: 10px;
+    border-style: solid;
+    border-width: 3px;
+    border-color: rgb(204, 204, 204);
+    background-color:rgb(250, 250, 250);
+}
+
+#emptyCart,
+#payButton{
+    padding: 10px;
+    border-style: solid;
+    border-width: 3px;
+    border-color: rgb(80, 205, 209);
+    background-color:rgb(250, 250, 250);
+}
+
+#payButton,
+#cannotPayDiv{
+    float: right;
+    margin-top: 15px;
+
+    height: 50px;
+}
+
+#payButtonFake{
+    margin-left: auto; 
+    margin-right: 0;
+
+    padding: 10px;
+    border-style: solid;
+    border-width: 3px;
+    border-color: rgb(204, 204, 204);
+    background-color:rgb(250, 250, 250);
+
+    font-size: medium;
+    color: rgb(105, 105, 105);
+    text-decoration: none;
+}
+
+#cannotPayDiv{
+    display: flex;
+}
+
+#cannotPayText{
+    padding: 7px;
+    margin-right: 10px;
+
+    height: 100%;
+
+    letter-spacing: 0.01em;
+
+    border: 3px solid rgb(80, 205, 209);
+    border-radius: 8px;
+}
+
+#keepShoppingDiv {
+    padding: 10px;
+    margin-top: 15px;
+
+    width: 150px;
+
+    border-style: solid;
+    border-width: 3px 0px 0px 0px;
+    border-color: rgb(211, 211, 211);
+    background-color:rgba(80, 205, 209, 0.068);
+}
+
+#keepShoppingLabel{
+    text-decoration: none;
+    color: black;
+
+    width: 20%;
+
+    font-size:medium;
+}
+
+/* */
+
+#emptyCartLabel{
+    height: 80px;
+    padding: 30px;
+
+    background-color:rgb(211, 211, 211);
+}

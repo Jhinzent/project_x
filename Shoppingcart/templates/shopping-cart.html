@@ -3,33 +3,69 @@
 
 {% block title %}Shopping Cart{% endblock %}
 
+{% load static %}
+{% block css %}
+    <link rel="stylesheet" href="{% static '/css/shoppingcart/shopping-cart-detail.css' %}" type="text/css">
+{% endblock %}
+
 {% block content %}
-<h2>Shopping cart</h2>
-    {% if shopping_cart_is_empty %}
-        Your shopping cart is empty.<br>
-    {% else %}
-        {% for item in shopping_cart_items %}
-            <img id="product_picture" src="{{ item.product_picture.url }}" width="200" height="200"><br><br>
-            {{ item.product_name }}
-            {{ item.price }} points x {{ item.quantity }}<br>
-            <br>
-        {% endfor %}
-
-        Total amount: {{ total }} points
-
-        <br><br>
-        <form method="POST">
-            {% csrf_token %}
-            <button type="submit" name="empty">Empty the shopping cart</button><br>
-            {% if balance > 0 %}
-                <button type="submit" name="pay">Pay with credit card</button>
-            {% else %}
-                <br>
-                You need more points in order to purchase these products
-            {% endif %}
-        </form>
-    {% endif %}
-
-    <br>
-    <a href="{% url 'product-list' %}">Keep shopping the products</a>
+<div id="background">
+    <div id="content">
+        <div id="contentContainer">
+            <h2>Shopping cart</h2>
+            <div id="cartTopContainer">
+                {% if shopping_cart_is_empty %}
+                <div id="emptyCartLabel">
+                    <b>Your shopping cart is empty.</b>
+                </div>
+                {% else %}
+                <table id="cartTable">
+                    <tr id="tableHeader">
+                        <th>Product</th>
+                        <th class="centerHeader">Price</th>
+                        <th class="centerHeader">Quantity</th>
+                        <th class="centerHeader">Subtotal</th>
+                    </tr>
+                    {% for item in shopping_cart_items %}
+                    <tr id="tableData">
+                        <td id="productNameCell">
+                            <img id="product_picture" src="{{ item.product_picture.url }}">
+                            <div id="productName">{{ item.product_name }}</div>
+                        </td>
+                        <td class="centerContent">{{ item.price }}</td>
+                        <td class="centerContent">{{ item.quantity }}</td>
+                        <td class="centerContent">{{ item.price }} points x {{ item.quantity }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+            <div>
+                <form method="POST">
+                {% csrf_token %}
+                    <div id="emptyAndTotal">
+                        <table id="totalTable">
+                            <tr>
+                                <td><b>Total amount</b></td>
+                                <td><b>{{ total }} points</b></td>
+                            </tr>
+                        </table>
+                        <button type="submit" name="empty" id="emptyCart"><b>Empty the shopping cart</b></button>
+                    </div>
+                    {% if balance > 0 %}
+                        <button type="submit" name="pay" id="payButton"><b>Pay with Points</b></button>
+                    {% else %}
+                        <div id="cannotPayDiv">
+                            <p id="cannotPayText">You need more points in order to purchase these products</p>
+                            <a href="#" onclick="return false;" id="payButtonFake"><b>Pay with Points</b></a>
+                        </div>
+                    {% endif %}
+                </form>
+                {% endif %}
+                <div id="keepShoppingDiv">
+                    <a href="{% url 'product-list' %}" id="keepShoppingLabel"><b>Keep Shopping</b></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}
