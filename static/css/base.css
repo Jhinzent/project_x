@@ -104,11 +104,33 @@ nav ul {
     margin: 0.6rem 0 0.6rem 0;
 }
 
+#warenkorb {
+    margin: 0 0 0 0.33rem;
+    position: relative;
+}
+
+#warenkorb span {
+    position: absolute;
+    display: block;
+    text-align: center;
+    line-height: 15px;
+    width: 16px;
+    height: 16px;
+    background: red;
+    border-radius: 70px;
+    color: white;
+    top: 2px;
+    right: 0;
+    margin-right: -10px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
 .add-product-button {
     z-index: 2;
     position: fixed;
-    bottom: 5rem;
-    right: 5rem;
+    bottom: 11vh;
+    right: 6.5vw;
     display: block;
     text-decoration: none;
     width: 70px;

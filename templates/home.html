@@ -12,14 +12,14 @@
 
 {% block add-button %}
     {% if user.is_authenticated %}
-    <a class="add-product-button" href="{% url 'product-create' %}">+</a>
+    <a class="add-product-button" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Neues Produkt" href="{% url 'product-create' %}">+</a>
     {% else %}
-    <a class="add-product-button" href="{% url 'login' %}">+</a>
+    <a class="add-product-button" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Neues Produkt" href="{% url 'login' %}">+</a>
     {% endif %}
 {% endblock %}
 
 {% block content %}
-    {% if user.is_authenticated %}
+    {% if user.is_superuser %}
     <div id="admin-buttons">
         <div>
             <a href="{% url 'myuser-list' %}">Alle User</a>
@@ -39,22 +39,28 @@
   </div>
   <div class="carousel-inner">
     <div class="carousel-item active">
+        <a href="{% url 'product-list' %}Sport">
       <img src="{% static '/img/home/sport.jpg' %}" class="d-block w-100" alt="sport">
         <div class="carousel-caption d-none d-md-block">
-        <h4>Kategorie</h4>
+        <h4>Sport</h4>
       </div>
+        </a>
     </div>
     <div class="carousel-item">
+        <a href="{% url 'product-list' %}Möbel andsign Wohnen">
       <img src="{% static '/img/home/moebel.jpg' %}" class="d-block w-100" alt="möbel">
         <div class="carousel-caption d-none d-md-block">
-        <h4>Kategorie</h4>
+        <h4>Möbel & Wohnen</h4>
       </div>
+        </a>
     </div>
     <div class="carousel-item">
+        <a href="{% url 'product-list' %}Keidung andsign Accessoires">
       <img src="{% static '/img/home/kleidung.jpg' %}" class="d-block w-100" alt="kleidung">
         <div class="carousel-caption d-none d-md-block">
-        <h4>Kategorie</h4>
+        <h4>Kleidung & Accessoires</h4>
       </div>
+        </a>
     </div>
   </div>
   <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
@@ -79,7 +85,7 @@
             </div>
             {% endif %}
             <div class="ps-1">
-                <span>{{ product.price }}</span>
+                <i class="fa-solid fa-coins me-2"></i><span>{{ product.price }}</span>
             </div>
         </a>
     </div>

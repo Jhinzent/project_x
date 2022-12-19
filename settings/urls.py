@@ -24,8 +24,8 @@ from django.views.generic.base import TemplateView
 
 def home_view(request):
     items = list(Product.objects.all())
-    if(len(items) >= 8):
-        random_products = random.sample(items, 8)
+    if(len(items) >= 10):
+        random_products = random.sample(items, 10)
 
     else:
         random_products = random.sample(items, len(items))
