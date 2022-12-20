@@ -20,6 +20,7 @@
     <h2>Ergebnisse</h2>
     <div class="list-group">
         {% for product in page_obj %}
+            {% if not product.is_sold %}
             <div onclick="window.location='{% url 'product-detail' product.id %}'" tabindex="1" class="list-group-item" aria-current="true">
             {% if product.product_picture %}
                 <img id="product_picture" src="{{ product.product_picture.url }}" width="150" height="150">
@@ -30,6 +31,7 @@
                     <p class="p-price"><i class="fa-solid fa-coins fa-lg me-2"></i>{{ product.price }}</p>
                 </div>
             </div>
+            {% endif %}
         {% endfor %}
     </div>
 

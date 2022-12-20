@@ -1,0 +1,25 @@
+{% extends 'home.html' %}
+
+{% block title %}Delete item from shopping cart{% endblock %}
+
+{% load static %}
+{% block css %}
+    <link rel="stylesheet" href="{% static '/css/products/product-delete.css' %}" type="text/css">
+{% endblock %}
+
+{% block content %}
+
+<div id="background">
+    <div id="content">
+        <div id="contentContainer">
+            <h2>Delete item from shopping cart</h2>
+            <form method="post">
+            {% csrf_token %}
+            <p>Are you sure you want to delete  "{{ that_one_item.product.title }}"?</p>
+            <button id="deleteButton" type="submit">Delete this product </button>
+            </form>
+        </div>
+    </div>
+</div>  
+
+{% endblock %}

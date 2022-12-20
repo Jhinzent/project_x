@@ -29,12 +29,12 @@
                     {% for item in shopping_cart_items %}
                     <tr id="tableData">
                         <td id="productNameCell">
-                            <img id="product_picture" src="{{ item.product_picture.url }}">
-                            <div id="productName">{{ item.product_name }}</div>
+                            <img id="product_picture" src="{{ item.product.product_picture.url }}">
+                            <div id="productName">{{ item.product.title }} / {{ item.product.get_type_display }}</div>
                         </td>
-                        <td class="centerContent">{{ item.price }}</td>
+                        <td class="centerContent">{{ item.product.price }}</td>
                         <td class="centerContent">{{ item.quantity }}</td>
-                        <td class="centerContent">{{ item.price }} points x {{ item.quantity }}</td>
+                        <td class="centerContent">{{ item.product.price }} points x {{ item.quantity }}</td>
                     </tr>
                     {% endfor %}
                 </table>

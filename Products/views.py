@@ -18,7 +18,7 @@ def productListView(request, **kwargs):
         print()
 
     if(category):
-        products = Product.objects.filter(type = category.replace('andsign', '&'))
+        products = Product.objects.filter(type=category.replace('andsign', '&'))
     else:
         if request.GET.get('searched'):
             search = request.GET.get('searched')
