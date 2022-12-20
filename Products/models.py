@@ -66,4 +66,8 @@ class Product(models.Model):
         return self.title + ' / ' + self.type + ' / ' + self.price
 
     def set_points(self):
+        print("so viele points hat der verkäufer ", self.myuser.points)
+        print("so viel kostet das produkt", self.price)
         self.myuser.points += self.price
+        self.myuser.save()
+        print("so viele points hat der verkäufer jetzt ", self.myuser.points)

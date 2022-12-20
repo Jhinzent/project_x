@@ -29,8 +29,12 @@ class MyUser(AbstractUser):
         return self.first_name + ' ' + self.last_name
 
     def set_points(self, newPoints):
+        self.points -= newPoints
+        self.save()
+
+    def set_points2(self, newPoints):
         self.points += newPoints
-        return self.points
+        self.save()
 
 
 class Comment(models.Model):
