@@ -123,6 +123,7 @@ a {
 
 #categories a > div {
     display: flex;
+    position: relative;
     flex-flow: row nowrap;
     justify-content: center;
     overflow: hidden;
@@ -147,97 +148,161 @@ a {
     text-shadow: 2px 2px 2px rgba(0,0,0,0.5);
 }
 
-#beauty:hover {
+#beauty {
+    width: 220px;
+    height: 65px;
+    position: absolute;
+    z-index: -5;
     background-image: url('/static/img/home/category-background/beauty-b.jpg');
     background-size: cover;
     background-position-y: 75%;
 }
 
-#business:hover {
+#business {
+    width: 220px;
+    height: 65px;
+    position: absolute;
+    z-index: -5;
     background-image: url('/static/img/home/category-background/business-b.jpg');
     background-size: cover;
     background-position-y: 50%;
 }
 
-#handy:hover {
+#handy {
+    width: 220px;
+    height: 65px;
+    position: absolute;
+    z-index: -5;
     background-image: url('/static/img/home/category-background/handy-b.jpg');
     background-size: cover;
     background-position-y: 38%;
 }
 
-#haus:hover {
+#haus {
+    width: 220px;
+    height: 65px;
+    position: absolute;
+    z-index: -5;
     background-image: url('/static/img/home/category-background/haus-b.jpg');
     background-size: cover;
     background-position-y: 50%;
 }
 
-#kleidung:hover {
+#kleidung {
+    width: 220px;
+    height: 65px;
+    position: absolute;
+    z-index: -5;
     background-image: url('/static/img/home/category-background/kleidung-b.jpg');
     background-size: cover;
     background-position-y: 40%;
 }
 
-#musik:hover {
+#musik {
+    width: 220px;
+    height: 65px;
+    position: absolute;
+    z-index: -5;
     background-image: url('/static/img/home/category-background/musik-b.jpg');
     background-size: cover;
     background-position-y: 75%;
 }
 
-#videospiele:hover {
+#videospiele {
+    width: 220px;
+    height: 65px;
+    position: absolute;
+    z-index: -5;
     background-image: url('/static/img/home/category-background/videospiele-b.jpg');
     background-size: cover;
     background-position-y: 40%;
 }
 
-#reisen:hover {
+#reisen {
+    width: 220px;
+    height: 65px;
+    position: absolute;
+    z-index: -5;
     background-image: url('/static/img/home/category-background/reisen-b.jpg');
     background-size: cover;
     background-position-y: 53%;
 }
 
-#sammeln:hover {
+#sammeln {
+    width: 220px;
+    height: 65px;
+    position: absolute;
+    z-index: -5;
     background-image: url('/static/img/home/category-background/sammeln-b.jpg');
     background-size: cover;
     background-position-y: 95%;
 }
 
-#sonstiges:hover {
+#sonstiges {
+    width: 220px;
+    height: 65px;
+    position: absolute;
+    z-index: -5;
     background-image: url('/static/img/home/category-background/sonstiges-b.jpg');
     background-size: cover;
     background-position-y: 1%;
 }
 
-#spielzeug:hover {
+#spielzeug {
+    width: 220px;
+    height: 65px;
+    position: absolute;
+    z-index: -5;
     background-image: url('/static/img/home/category-background/spielzeug-b.jpg');
     background-size: cover;
     background-position-y: 65%;
 }
 
-#sport:hover {
+#sport {
+    width: 220px;
+    height: 65px;
+    position: absolute;
+    z-index: -5;
     background-image: url('/static/img/home/category-background/sport-b.jpg');
     background-size: cover;
     background-position-y: 50%;
 }
 
-#elektronik:hover {
+#elektronik {
+    width: 220px;
+    height: 65px;
+    position: absolute;
+    z-index: -5;
     background-image: url('/static/img/home/category-background/elektronik-b.jpg');
     background-size: cover;
     background-position-y: 37%;
 }
 
-#fahrzeug:hover {
+#fahrzeug {
+    width: 220px;
+    height: 65px;
+    position: absolute;
+    z-index: -5;
     background-image: url('/static/img/home/category-background/fahrzeug-b.jpg');
     background-size: cover;
     background-position-y: 55%;
 }
 
-#buecher:hover {
+#buecher {
+    width: 220px;
+    height: 65px;
+    position: absolute;
+    z-index: -5;
     background-image: url('/static/img/home/category-background/bücher-b.jpg');
     background-size: cover;
     background-position-y: 55%;
 }
 
-#filme:hover {
+#filme {
+    width: 220px;
+    height: 65px;
+    position: absolute;
+    z-index: -5;
     background-image: url('/static/img/home/category-background/filme-b.jpg');
     background-size: cover;
     background-position-y: 55%;
