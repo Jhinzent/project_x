@@ -44,12 +44,13 @@ class Product(models.Model):
     type = models.CharField(max_length=28,
                             choices=PRODUCT_TYPE
                             )
-    product_picture = models.ImageField(upload_to='product_pictures', default='profile_pictures/standard.png')
+    product_picture = models.ImageField(upload_to='product_pictures', default='product_pictures/furniture.png')
     description = models.TextField(max_length=500)
     price = models.PositiveIntegerField(default=0)
     date_published = models.DateField(blank=True,
                                       default=timezone.now
                                       )
+    is_sold = models.BooleanField(default=False)
     myuser = models.ForeignKey(settings.AUTH_USER_MODEL,
                                on_delete=models.CASCADE,
                                )
@@ -66,4 +67,12 @@ class Product(models.Model):
         return self.title + ' / ' + self.type + ' / ' + self.price
 
     def set_points(self):
+        print("so viele points hat der verkäufer ", self.myuser.points)
+        print("so viel kostet das produkt", self.price)
         self.myuser.points += self.price
+        self.myuser.save()
+        print("so viele points hat der verkäufer jetzt ", self.myuser.points)
+
+    def set_is_sold(self):
+        self.is_sold = True
+        self.save()

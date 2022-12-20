@@ -9,10 +9,14 @@
         Your shopping cart is empty.<br>
     {% else %}
         {% for item in shopping_cart_items %}
-            <img id="product_picture" src="{{ item.product_picture.url }}" width="200" height="200"><br><br>
-            {{ item.product_name }}
-            {{ item.price }} points x {{ item.quantity }}<br>
+            <img id="product_picture" src="{{ item.product.product_picture.url }}" width="200" height="200"><br><br>
+            {{ item.product.title }} / {{ item.product.get_type_display }}<br>
+            {{ item.product.price }} points x {{ item.quantity }}<br>
             <br>
+            <form method="POST">
+                {% csrf_token %}
+                <a href="{% url 'item-delete' pk=item.id %}">Delete the item from shopping cart</a><br><br>
+            </form>
         {% endfor %}
 
         Total amount: {{ total }} points
