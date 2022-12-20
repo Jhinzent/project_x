@@ -1,22 +1,48 @@
-{% extends 'home.html' %}
-{% load static %}
+{% extends 'base.html' %}
 
 {% block title %}Payment{% endblock %}
 
+{% load static %}
+{% block css %}
+    <link rel="stylesheet" href="{% static '/css/shoppingcart/shopping-cart-pay.css' %}" type="text/css">
+{% endblock %}
+
 {% block content %}
-<h2>Payment</h2>
-    {% if paid %}
-        Thank you for your payment.<br><br>
-    {% elif shopping_cart_is_empty %}
-        Your shopping cart is empty. There is nothing to pay for.<br><br>
-    {% else %}
-        <form method="POST">
-            <p>Total: {{ total }}</p>
-            <p>Balance: {{ balance }}</p>
-            <p>Difference: {{ difference }}</p>
-            <button type="submit" name="Pay">Pay</button>
-        </form>
-        <br>
-        <a href="{% url 'product-list' %}">Keep shopping the products</a>
-    {% endif %}
+<div id="background">
+    <div id="content">
+        <div id="contentContainer">
+            <div id="centerDiv">
+                <h2 id="payHeader">Payment</h2>
+                {% if paid %}
+                Thank you for your payment.<br><br>
+                {% elif shopping_cart_is_empty %}
+                    Your shopping cart is empty. There is nothing to pay for.<br><br>
+                {% else %}
+                <form method="POST">
+                    <table id="payTable">
+                        <tr>
+                            <td><b>Total:</b></td>
+                            <td>{{ total }}</td>
+                        </tr>
+                        <tr>
+                            <td><b>Balance:</b></td>
+                            <td>{{ balance }}</td>
+                        </tr>
+                        <tr>
+                            <td><b>New Balance:</b></td>
+                            <td>{{ difference }}</td>
+                        </tr>
+                    </table>
+                    <button type="submit" name="Pay" id="payButton">Pay</button>
+                </form>
+                <a href="{% url 'product-list' %}" id="keepShoppingLabel">
+                    <div id="keepShoppingDiv">
+                        <b id="keepShoppingText">Keep Shopping</b>
+                    </div>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

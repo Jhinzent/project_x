@@ -3,7 +3,8 @@
 #content{
     border-radius: 5px;
     height: 100%;
-    width: 800px;
+    width: 50%;
+    min-width: 500px;
     margin: 0 auto;
     margin-top: 20px;
     padding: 1.5%;

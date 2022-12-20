@@ -9,6 +9,7 @@
     border-radius: 5px;
     height: 100%;
     width: 50%;
+    min-width: 700px;
     margin: 0 auto;
     margin-top: 0.1%;
     padding: 1.5%;
