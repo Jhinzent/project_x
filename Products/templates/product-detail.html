@@ -63,7 +63,7 @@
         </div>
         <div id="contentContainerBottom">
             {% if that_one_product.myuser.id == user.id or user.is_superuser and user.is_staff %}
-            {% elif user.is_authenticated %}
+            {% elif user.is_authenticated and not that_one_product.is_sold %}
             <div id="buttonContainer">
                 <div id="buttonContainerInner">
                     <h3 id="buttonHeader">[PLACEHOLDER]</h3>

@@ -7,6 +7,7 @@ from Shoppingcart.models import ShoppingCart, ShoppingCartItem
 
 
 def show_shopping_cart(request):
+    balance = 0
     if request.method == 'POST':
         if 'empty' in request.POST:
             ShoppingCart.objects.get(myuser=request.user).delete()
@@ -34,13 +35,12 @@ def show_shopping_cart(request):
                 total = shopping_cart.get_total()
                 balance = myuser.points - total
 
+            context = {'shopping_cart_is_empty': shopping_cart_is_empty,
+                        'shopping_cart_items': shopping_cart_items,
+                        'total': total,
+                        'balance': balance}
 
-        context = {'shopping_cart_is_empty': shopping_cart_is_empty,
-                   'shopping_cart_items': shopping_cart_items,
-                   'total': total,
-                   'balance': balance}
-
-        return render(request, 'shopping-cart.html', context)
+            return render(request, 'shopping-cart.html', context)
 
 
 @login_required(login_url='/useradmin/login')
@@ -61,9 +61,13 @@ def pay(request):
         for x in shopping_cart_items:
             print("was genau ist das ")
             x.product.set_points()
+            x.product.set_is_sold()
+            ShoppingCartItem.objects.filter(product=x.product).delete()
         # shopping_cart.get_points()
         # Empty the shopping cart
+
         ShoppingCart.objects.get(myuser=myuser).delete()
+
         context = {''}
 
     else:
@@ -79,4 +83,3 @@ def pay(request):
                'paid': False,
                }
     return render(request, 'pay.html', context)
-

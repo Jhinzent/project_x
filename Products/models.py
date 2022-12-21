@@ -50,6 +50,7 @@ class Product(models.Model):
     date_published = models.DateField(blank=True,
                                       default=timezone.now
                                       )
+    is_sold = models.BooleanField(default=False)
     myuser = models.ForeignKey(settings.AUTH_USER_MODEL,
                                on_delete=models.CASCADE,
                                )
@@ -71,3 +72,7 @@ class Product(models.Model):
         self.myuser.points += self.price
         self.myuser.save()
         print("so viele points hat der verkäufer jetzt ", self.myuser.points)
+
+    def set_is_sold(self):
+        self.is_sold = True
+        self.save()

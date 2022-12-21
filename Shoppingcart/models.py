@@ -18,6 +18,11 @@ class ShoppingCart(models.Model):
         # print("das ist mein shoppingcart", shopping_carts)
         if shopping_carts:
             shopping_cart = shopping_carts.first()
+            shopping_cart_items = ShoppingCartItem.objects.filter(shopping_cart=shopping_cart)
+            for x in shopping_cart_items:
+                if x.product == product:
+                    print("das ist schon im warenkorb")
+                    return
         else:
             shopping_cart = ShoppingCart.objects.create(myuser=myuser)
 
