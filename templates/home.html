@@ -19,16 +19,18 @@
 {% endblock %}
 
 {% block content %}
-    {% if user.is_superuser %}
+
     <div id="admin-buttons">
+        {% if user.is_superuser %}
         <div>
             <a href="{% url 'myuser-list' %}">Alle User</a>
         </div>
+        {% endif %}
         <div>
             <a href="{% url 'product-list' %}">Alle Produkte</a>
         </div>
     </div>
-    {% endif %}
+
 
 <div id="carousel">
     <div id="carouselExampleControls" class="carousel slide mx-auto mt-4 w-50" data-bs-ride="carousel">
