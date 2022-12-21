@@ -78,7 +78,7 @@
 <div class="product-slider">
     {% for product in random_products %}
     <div>
-        <a href="#">
+        <a href="{% url 'product-detail' product.id %}">
             {% if product.product_picture %}
             <div class="crop">
                 <img src="{{ product.product_picture.url }}" width="150" height="150">
