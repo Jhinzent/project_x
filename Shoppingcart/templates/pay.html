@@ -15,9 +15,15 @@
             <div id="centerDiv">
                 <h2 id="payHeader">Payment</h2>
                 {% if paid %}
-                Thank you for your payment.<br><br>
+                    Thank you for your payment.<br><br>
+                    <a href="{% url 'home' %}">
+                        <button class="button"> Back to Homepage</button>
+                    </a>
                 {% elif shopping_cart_is_empty %}
                     Your shopping cart is empty. There is nothing to pay for.<br><br>
+                    <a href="{% url 'home' %}">
+                        <button class="button"> Back to Homepage</button>
+                    </a>
                 {% else %}
                 <form method="POST">
                 {% csrf_token %}

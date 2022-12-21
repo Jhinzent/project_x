@@ -3,7 +3,6 @@
 
 {% block title %}Shopping Cart{% endblock %}
 
-<<<<<<< HEAD
 {% load static %}
 {% block css %}
     <link rel="stylesheet" href="{% static '/css/shoppingcart/shopping-cart-detail.css' %}" type="text/css">
@@ -34,13 +33,12 @@
                             <div id="productName">{{ item.product.title }} / {{ item.product.get_type_display }}</div>
                         </td>
                         <td class="centerContent">{{ item.product.price }}</td>
-                        <td class="centerContent">{{ item.quantity }}</td>
-                        <td class="centerContent">{{ item.product.price }} points x {{ item.quantity }}</td>
-                    </tr>
-                        <form method="POST">
+                        <td class="centerContent"><form method="POST">
                         {% csrf_token %}
                             <a href="{% url 'item-delete' pk=item.id %}">Delete the item from shopping cart</a><br><br>
-                         </form>
+                         </form></td>
+                        <td class="centerContent">{{ item.product.price }} points</td>
+                    </tr>
                     {% endfor %}
                 </table>
             </div>

@@ -18,6 +18,7 @@ def delete_item(request, **kwargs):
         return render(request, 'shopping-cart-item-delete.html', context)
 
 
+@login_required(login_url='/useradmin/login')
 def show_shopping_cart(request):
     balance = 0
     if request.method == 'POST':
@@ -61,12 +62,13 @@ def pay(request):
     shopping_carts = ShoppingCart.objects.filter(myuser=myuser)
     shopping_cart = shopping_carts.first()
     shopping_cart_items = ShoppingCartItem.objects.filter(shopping_cart=shopping_cart)
-    # for x in shopping_carts:
-    #     print("Bin ich hier richtig: ", x)
-    # print("Ich hoffe, das ist richtig", shopping_carts)
-    total = shopping_cart.get_total()
+    if shopping_cart:
+        total = shopping_cart.get_total()
+    else:
+        total = 0
     balance = myuser.points
     shopping_cart_is_empty = True
+    paid= False
 
     if request.method == 'POST':
         myuser.set_points(total)
@@ -74,10 +76,11 @@ def pay(request):
             print("was genau ist das ")
             x.product.set_points()
             x.product.set_is_sold()
+            x.product.set_is_sold_by(myuser.id)
             ShoppingCartItem.objects.filter(product=x.product).delete()
         # shopping_cart.get_points()
         # Empty the shopping cart
-
+        paid = True
         ShoppingCart.objects.get(myuser=myuser).delete()
 
         context = {''}
@@ -92,6 +95,6 @@ def pay(request):
                'total': total,
                'balance': balance,
                'difference': balance - total,
-               'paid': False,
+               'paid': paid,
                }
     return render(request, 'pay.html', context)

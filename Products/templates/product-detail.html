@@ -53,7 +53,7 @@
                     {% endif %}
                 </div>
                 <div id="linksContainer">
-                    {% if that_one_product.myuser.id == user.id or user.is_superuser and user.is_staff %}
+                    {% if that_one_product.myuser.id == user.id and not that_one_product.is_sold or user.is_superuser and user.is_staff %}
                     <a href="{% url 'product-delete' pk=that_one_product.id %}">Delete the product</a><br><br>
                     <a href="{% url 'product-edit' pk=that_one_product.id %}">Edit the product</a><br><br>
                     {% endif %}
@@ -66,12 +66,18 @@
             {% elif user.is_authenticated and not that_one_product.is_sold %}
             <div id="buttonContainer">
                 <div id="buttonContainerInner">
-                    <h3 id="buttonHeader">[PLACEHOLDER]</h3>
-                    <form method="POST">
-                        {% csrf_token %}
-                        <button class="extraButtons" name="addShoppingCart">Add to Cart</button>
-                    </form>
-                    <button class="extraButtons">Add to Favorites</button>
+                    {% if that_one_product.price <= user.points and expected_total <= user.points and not already_in_cart %}
+                        <form method="POST">
+                            {% csrf_token %}
+                            <button class="extraButtons" name="addShoppingCart">Add to Cart</button>
+                        </form>
+                    {% elif already_in_cart %}
+                        <button class="extraButtons" name="alreadyInShoppingCart">Already in your cart</button>
+                    {% elif that_one_product.price > user.points %}
+                        <button class="extraButtons" name="notAddShoppingCart">Not enough points to add to cart</button>
+                    {% elif expected_total > user.points %}
+                        <button class="extraButtons" name="notShoppingCart">Not enough points. Need to remove some in cart in order to add</button>
+                    {% endif %}
                 </div>
             </div>
             {% endif %}

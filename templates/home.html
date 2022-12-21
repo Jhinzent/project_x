@@ -19,16 +19,20 @@
 {% endblock %}
 
 {% block content %}
-    {% if user.is_superuser %}
+
     <div id="admin-buttons">
+        {% if user.is_superuser %}
         <div>
             <a href="{% url 'myuser-list' %}">Alle User</a>
         </div>
+        {% endif %}
+        {% if user.is_authenticated %}
         <div>
             <a href="{% url 'product-list' %}">Alle Produkte</a>
         </div>
+        {% endif %}
     </div>
-    {% endif %}
+
 
 <div id="carousel">
     <div id="carouselExampleControls" class="carousel slide mx-auto mt-4 w-50" data-bs-ride="carousel">
@@ -77,18 +81,20 @@
 <h3 class="mt-5 mb-4">Vorgestellte Produkte</h3>
 <div class="product-slider">
     {% for product in random_products %}
-    <div>
-        <a href="{% url 'product-detail' product.id %}">
-            {% if product.product_picture %}
-            <div class="crop">
-                <img src="{{ product.product_picture.url }}" width="150" height="150">
+        {% if not product.is_sold %}
+            <div>
+             <a href="{% url 'product-detail' product.id %}">
+                 {% if product.product_picture %}
+                    <div class="crop">
+                        <img src="{{ product.product_picture.url }}" width="150" height="150">
+                     </div>
+                 {% endif %}
+                 <div class="ps-1">
+                     <i class="fa-solid fa-coins me-2"></i><span>{{ product.price }}</span>
+                 </div>
+             </a>
             </div>
-            {% endif %}
-            <div class="ps-1">
-                <i class="fa-solid fa-coins me-2"></i><span>{{ product.price }}</span>
-            </div>
-        </a>
-    </div>
+        {% endif %}
     {% endfor %}
 </div>
     </div>

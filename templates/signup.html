@@ -24,26 +24,28 @@
                 <form method="post" id="signupForm" enctype="multipart/form-data">
                     {% csrf_token %}
                     <div id="signupInputDiv">
-                        <label for="id_username">Username:</label>
+                        <div class='error'>{{form.errors.username}}</div>
+                        <label for="id_username">Username *</label>
                         {{ form.username }}
                         <i class="fa-solid fa-circle-info" id="usernameInfoIcon"></i>
                         <div id="usernameInfoDiv" class="infoDiv">
                             <p>Required. 150 Characters or fewer.</p>
                             <p>Allowed Characters: Letters, Digits, @ / ./ + - /_</p>
                         </div> <br><br>
-                        <label for="id_username">First Name:</label>
+                        <label for="id_username">First Name</label>
                         {{ form.first_name }}<br><br>
-                        <label for="id_username">Last Name:</label>
+                        <label for="id_username">Last Name</label>
                         {{ form.last_name }}<br><br>
-                        <label for="id_username">E-Mail:</label>
+                        <div class='error'>{{form.errors.email}}</div>
+                        <label for="id_username">E-Mail *</label>
                         {{ form.email }}<br><br>
-                        <label for="id_username">Date of Birth:</label>
+                        <label for="id_username">Date of Birth *</label>
                         {{ form.date_of_birth }}
                         <i class="fa-solid fa-circle-info" id="dateOfBirthInfoIcon"></i>
                         <div id="dateOfBirthInfoDiv" class="infoDiv">
                             <p>Format: YYYY-MM-DD</p>
                         </div> <br><br>
-                        <label for="id_username">Password:</label>
+                        <label for="id_username">Password *</label>
                         {{ form.password1 }}
                         <i class="fa-solid fa-circle-info" id="passwordInfoIcon"></i>
                         <div id="passwordInfoDiv" class="infoDiv">
@@ -52,9 +54,9 @@
                             <p>Must not contain only numbers.</p>
                             <p>Must contain at least 8 characters.</p>
                         </div> <br><br>
-                        <label for="id_username">Confirm Password:</label>
+                        <label for="id_username">Confirm Password *</label>
                         {{ form.password2 }}<br><br>
-                        <label for="profilepic" id="signupProfilePicLabel">Profile Picture:</label><br>
+                        <label for="profilepic" id="signupProfilePicLabel">Profile Picture</label><br>
                         {{ form.profile_picture }}
                     </div>
                     <button id="signupButton" type="submit">Sign Up</button>
