@@ -2,8 +2,20 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
 from traitlets import Integer
 
-from Shoppingcart.forms import PaymentForm
 from Shoppingcart.models import ShoppingCart, ShoppingCartItem
+
+
+def delete_item(request, **kwargs):
+    item_id = kwargs['pk']
+    if request.method == 'POST':
+        ShoppingCartItem.objects.filter(id=item_id).delete()
+
+        return redirect('shopping-cart-show')
+
+    else:
+        that_one_item_in_my_function_based_view = ShoppingCartItem.objects.get(id=item_id)
+        context = {'that_one_item': that_one_item_in_my_function_based_view}
+        return render(request, 'shopping-cart-item-delete.html', context)
 
 
 def show_shopping_cart(request):

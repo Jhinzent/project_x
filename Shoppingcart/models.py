@@ -74,13 +74,3 @@ class ShoppingCartItem(models.Model):
                                       on_delete=models.CASCADE,
                                       )
 
-
-class Payment(models.Model):
-    credit_card_number = models.CharField(max_length=19)
-    expiry_date = models.CharField(max_length=7)
-    amount = models.DecimalField(decimal_places=2, max_digits=10)
-    timestamp = models.DateTimeField(default=timezone.now)
-    myuser = models.ForeignKey(settings.AUTH_USER_MODEL,
-                               on_delete=models.CASCADE,
-                               )
-

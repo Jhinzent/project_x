@@ -13,6 +13,10 @@
             {{ item.product.title }} / {{ item.product.get_type_display }}<br>
             {{ item.product.price }} points x {{ item.quantity }}<br>
             <br>
+            <form method="POST">
+                {% csrf_token %}
+                <a href="{% url 'item-delete' pk=item.id %}">Delete the item from shopping cart</a><br><br>
+            </form>
         {% endfor %}
 
         Total amount: {{ total }} points
