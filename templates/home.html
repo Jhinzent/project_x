@@ -26,9 +26,11 @@
             <a href="{% url 'myuser-list' %}">Alle User</a>
         </div>
         {% endif %}
+        {% if user.is_authenticated %}
         <div>
             <a href="{% url 'product-list' %}">Alle Produkte</a>
         </div>
+        {% endif %}
     </div>
 
 

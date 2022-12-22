@@ -95,7 +95,7 @@
                     <button class="button">Logout</button>
                 </a>
                 {% endif %}
-                {% if author != that_one_user %}
+                {% if author != that_one_user and user.is_authenticated %}
                 <h3 id="postCommentHeader">Gib ein Kommentar zum Profil von {{ that_one_user }} ab</h3>
                 <form id="commentForm" method="POST">
                     {% csrf_token %}

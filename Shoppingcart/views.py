@@ -18,6 +18,7 @@ def delete_item(request, **kwargs):
         return render(request, 'shopping-cart-item-delete.html', context)
 
 
+@login_required(login_url='/useradmin/login')
 def show_shopping_cart(request):
     balance = 0
     if request.method == 'POST':

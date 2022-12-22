@@ -77,6 +77,7 @@ class MyUserEditView(UpdateView):
         return context
 
 
+@login_required(login_url='/useradmin/login')
 def vote(request, pk: str, up_or_down: str):
     comment = Comment.objects.get(id=int(pk))
 
