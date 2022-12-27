@@ -51,6 +51,7 @@ class Product(models.Model):
                                       default=timezone.now
                                       )
     is_sold = models.BooleanField(default=False)
+    is_sold_by = models.PositiveIntegerField(default=0)
     myuser = models.ForeignKey(settings.AUTH_USER_MODEL,
                                on_delete=models.CASCADE,
                                )
@@ -75,4 +76,8 @@ class Product(models.Model):
 
     def set_is_sold(self):
         self.is_sold = True
+        self.save()
+
+    def set_is_sold_by(self, shopper):
+        self.is_sold_by = shopper
         self.save()

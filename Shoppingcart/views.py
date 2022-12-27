@@ -62,9 +62,6 @@ def pay(request):
     shopping_carts = ShoppingCart.objects.filter(myuser=myuser)
     shopping_cart = shopping_carts.first()
     shopping_cart_items = ShoppingCartItem.objects.filter(shopping_cart=shopping_cart)
-    # for x in shopping_carts:
-    #     print("Bin ich hier richtig: ", x)
-    # print("Ich hoffe, das ist richtig", shopping_carts)
     total = shopping_cart.get_total()
     balance = myuser.points
     shopping_cart_is_empty = True
@@ -75,6 +72,7 @@ def pay(request):
             print("was genau ist das ")
             x.product.set_points()
             x.product.set_is_sold()
+            x.product.set_is_sold_by(myuser.id)
             ShoppingCartItem.objects.filter(product=x.product).delete()
         # shopping_cart.get_points()
         # Empty the shopping cart
