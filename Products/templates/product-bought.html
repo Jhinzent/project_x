@@ -19,20 +19,27 @@
     <div id="list-body">
     <h2>Bought Products</h2>
     <div class="list-group">
-        {% for product in boughtproduct %}
-            {% if product.is_sold %}
-            <div onclick="window.location='{% url 'product-detail' product.id %}'" tabindex="1" class="list-group-item" aria-current="true">
-            {% if product.product_picture %}
-                <img id="product_picture" src="{{ product.product_picture.url }}" width="150" height="150">
-            {% endif %}
-                <div>
-                    <p class="p-title">{{ product.title }}</p>
-                    <p class="p-user"><a href="{% url 'myuser-detail' product.myuser.id %}"><i class="fa-solid fa-user fa-sm me-1"></i>{{ product.myuser.username }}</a> | {{ product.date_published }}</p>
-                    <p class="p-price"><i class="fa-solid fa-coins fa-lg me-2"></i>{{ product.price }}</p>
-                </div>
+        {% if boughtProductSize == 0 %}
+            <h3>Du hast noch keine Produkte gekauft. Kaufe jetzt Produkte, um sie hier zu sehen!</h3>
+            <div>
+            <a href="{% url 'product-list' %}">Alle Produkte</a>
             </div>
-            {% endif %}
-        {% endfor %}
+        {% else %}
+            {% for product in boughtproduct %}
+                {% if product.is_sold %}
+                <div onclick="window.location='{% url 'product-detail' product.id %}'" tabindex="1" class="list-group-item" aria-current="true">
+                {% if product.product_picture %}
+                    <img id="product_picture" src="{{ product.product_picture.url }}" width="150" height="150">
+                {% endif %}
+                    <div>
+                        <p class="p-title">{{ product.title }}</p>
+                        <p class="p-user"><a href="{% url 'myuser-detail' product.myuser.id %}"><i class="fa-solid fa-user fa-sm me-1"></i>{{ product.myuser.username }}</a> | {{ product.date_published }}</p>
+                        <p class="p-price"><i class="fa-solid fa-coins fa-lg me-2"></i>{{ product.price }}</p>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
     </div>
 
     <nav id="pagination">

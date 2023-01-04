@@ -18,14 +18,14 @@ def productListView(request, **kwargs):
         print()
 
     if(category):
-        products = Product.objects.filter(type=category.replace('andsign', '&'))
+        products = Product.objects.filter(type=category.replace('andsign', '&'), is_sold=False)
     else:
         if request.GET.get('searched'):
             search = request.GET.get('searched')
             print("hier" + search)
-            products = Product.objects.filter(title__contains=search)
+            products = Product.objects.filter(title__contains=search, is_sold=False)
         else:
-            products = Product.objects.all()
+            products = Product.objects.filter(is_sold=False)
 
     page_num = request.GET.get('page', 1)
     print(page_num);
@@ -38,14 +38,24 @@ def productListView(request, **kwargs):
     except EmptyPage:
         page_obj = paginator.page(paginator.num_pages)
 
-    return render(request, 'product-list.html', {'page_obj': page_obj, 'search': search})
+    no_page_obj = True
+    size_page_obj = 0
+    if len(page_obj) > 0:
+        no_page_obj = False
+        size_page_obj = len(products)
+    return render(request, 'product-list.html', {'page_obj': page_obj,
+                                                 'search': search,
+                                                 'no_page_obj': no_page_obj,
+                                                 'size_page_obj': size_page_obj})
 
 
 def productListViewOwn(request):
     search = None
-
+    ownProductSize = 0
     ownProduct = Product.objects.filter(myuser=request.user)
 
+    if len(ownProduct) > 0:
+        ownProductSize = 1
     page_num = request.GET.get('page', 1)
     print(page_num);
     paginator = Paginator(ownProduct, 8)
@@ -57,14 +67,16 @@ def productListViewOwn(request):
     except EmptyPage:
         ownproduct = paginator.page(paginator.num_pages)
 
-    return render(request, 'product-own.html', {'ownproduct': ownproduct, 'search': search})
+    return render(request, 'product-own.html', {'ownproduct': ownproduct, 'search': search, 'ownProductSize': ownProductSize})
 
 
 def productListViewBought(request):
     search = None
-
+    boughtProductSize = 0
     boughtProduct = Product.objects.filter(is_sold_by=request.user.id)
 
+    if len(boughtProduct) > 0:
+        boughtProductSize = 1
     page_num = request.GET.get('page', 1)
     print(page_num);
     paginator = Paginator(boughtProduct, 8)
@@ -76,7 +88,7 @@ def productListViewBought(request):
     except EmptyPage:
         boughtproduct = paginator.page(paginator.num_pages)
 
-    return render(request, 'product-bought.html', {'boughtproduct': boughtproduct, 'search': search})
+    return render(request, 'product-bought.html', {'boughtproduct': boughtproduct, 'search': search, 'boughtProductSize': boughtProductSize})
 
 
 def product_detail(request, **kwargs):
