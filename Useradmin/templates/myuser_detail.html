@@ -94,6 +94,12 @@
                 <a href="{% url 'logout' %}">
                     <button class="button">Logout</button>
                 </a>
+                <a href="{% url 'product-own' %}">
+                    <button class="button">Own Products</button>
+                </a>
+                <a href="{% url 'product-bought' %}">
+                    <button class="button">Bought Products</button>
+                </a>
                 {% endif %}
                 {% if author != that_one_user and user.is_authenticated %}
                 <h3 id="postCommentHeader">Gib ein Kommentar zum Profil von {{ that_one_user }} ab</h3>

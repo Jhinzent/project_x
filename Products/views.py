@@ -40,6 +40,42 @@ def productListView(request, **kwargs):
 
     return render(request, 'product-list.html', {'page_obj': page_obj, 'search': search})
 
+def productListViewOwn(request):
+    search = None
+
+    ownProduct = Product.objects.filter(myuser=request.user)
+
+    page_num = request.GET.get('page', 1)
+    print(page_num);
+    paginator = Paginator(ownProduct, 8)
+
+    try:
+        ownproduct = paginator.page(page_num)
+    except PageNotAnInteger:
+        ownproduct = paginator.page(1)
+    except EmptyPage:
+        ownproduct = paginator.page(paginator.num_pages)
+
+    return render(request, 'product-own.html', {'ownproduct': ownproduct, 'search': search})
+
+def productListViewBought(request):
+    search = None
+
+    boughtProduct = Product.objects.filter(is_sold_by=request.user.id)
+
+    page_num = request.GET.get('page', 1)
+    print(page_num);
+    paginator = Paginator(boughtProduct, 8)
+
+    try:
+        boughtproduct = paginator.page(page_num)
+    except PageNotAnInteger:
+        boughtproduct = paginator.page(1)
+    except EmptyPage:
+        boughtproduct = paginator.page(paginator.num_pages)
+
+    return render(request, 'product-bought.html', {'boughtproduct': boughtproduct, 'search': search})
+
 
 def product_detail(request, **kwargs):
     if request.method == "POST":

@@ -62,9 +62,13 @@ def pay(request):
     shopping_carts = ShoppingCart.objects.filter(myuser=myuser)
     shopping_cart = shopping_carts.first()
     shopping_cart_items = ShoppingCartItem.objects.filter(shopping_cart=shopping_cart)
-    total = shopping_cart.get_total()
+    if shopping_cart:
+        total = shopping_cart.get_total()
+    else:
+        total = 0
     balance = myuser.points
     shopping_cart_is_empty = True
+    paid= False
 
     if request.method == 'POST':
         myuser.set_points(total)
@@ -76,7 +80,7 @@ def pay(request):
             ShoppingCartItem.objects.filter(product=x.product).delete()
         # shopping_cart.get_points()
         # Empty the shopping cart
-
+        paid = True
         ShoppingCart.objects.get(myuser=myuser).delete()
 
         context = {''}
@@ -91,6 +95,6 @@ def pay(request):
                'total': total,
                'balance': balance,
                'difference': balance - total,
-               'paid': False,
+               'paid': paid,
                }
     return render(request, 'pay.html', context)

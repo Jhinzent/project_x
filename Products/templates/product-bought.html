@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static '/css/products/product-list.css' %}" type="text/css">
+{% endblock %}
+
+{% block title %}Products list{% endblock %}
+
+{% block add-button %}
+    {% if user.is_authenticated %}
+    <a class="add-product-button" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Neues Produkt" href="{% url 'product-create' %}">+</a>
+    {% else %}
+    <a class="add-product-button" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Neues Produkt" href="{% url 'login' %}">+</a>
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+    <div id="list-body">
+    <h2>Bought Products</h2>
+    <div class="list-group">
+        {% for product in boughtproduct %}
+            {% if product.is_sold %}
+            <div onclick="window.location='{% url 'product-detail' product.id %}'" tabindex="1" class="list-group-item" aria-current="true">
+            {% if product.product_picture %}
+                <img id="product_picture" src="{{ product.product_picture.url }}" width="150" height="150">
+            {% endif %}
+                <div>
+                    <p class="p-title">{{ product.title }}</p>
+                    <p class="p-user"><a href="{% url 'myuser-detail' product.myuser.id %}"><i class="fa-solid fa-user fa-sm me-1"></i>{{ product.myuser.username }}</a> | {{ product.date_published }}</p>
+                    <p class="p-price"><i class="fa-solid fa-coins fa-lg me-2"></i>{{ product.price }}</p>
+                </div>
+            </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <nav id="pagination">
+        <ul class="pagination">
+    {% if page_obj.has_previous %}
+        {% if search %}
+            <li class="page-item"><a class="page-link" href="?searched={{ search }}&page={{ page_obj.previous_page_number }}"><span aria-hidden="true">&laquo;</span></a></li>
+        {% else %}
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}"><span aria-hidden="true">&laquo;</span></a></li>
+        {% endif %}
+  {% if page_obj.number > 3 %}
+            {% if search %}
+            <li class="page-item"><a class="page-link" href="?searched={{ search }}&page=1">1</a></li>
+        {% else %}
+            <li class="page-item"><a class="page-link" href="?page=1">1</a></li>
+        {% endif %}
+    {% if page_obj.number > 4 %}
+            <span class="page-dots">...</span>
+    {% endif %}
+  {% endif %}
+{% endif %}
+
+{% for num in page_obj.paginator.page_range %}
+  {% if page_obj.number == num %}
+            {% if search %}
+            <li class="page-item"><a class="page-link" href="?searched={{ search }}&page={{ num }}">{{ num }}</a></li>
+        {% else %}
+            <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+        {% endif %}
+  {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+            {% if search %}
+            <li class="page-item"><a class="page-link" href="?searched={{ search }}&page={{ num }}">{{ num }}</a></li>
+        {% else %}
+            <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+        {% endif %}
+  {% endif %}
+{% endfor %}
+
+{% if page_obj.has_next %}
+  {% if page_obj.number < page_obj.paginator.num_pages|add:'-3' %}
+    <span class="page-dots">...</span>
+            {% if search %}
+            <li class="page-item"><a class="page-link" href="?searched={{ search }}&page={{ page_obj.paginator.num_pages }}">{{ page_obj.paginator.num_pages }}</a></li>
+        {% else %}
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">{{ page_obj.paginator.num_pages }}</a></li>
+        {% endif %}
+  {% elif page_obj.number < page_obj.paginator.num_pages|add:'-2' %}
+    {% if search %}
+            <li class="page-item"><a class="page-link" href="?searched={{ search }}&page={{ page_obj.paginator.num_pages }}">{{ page_obj.paginator.num_pages }}</a></li>
+        {% else %}
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">{{ page_obj.paginator.num_pages }}</a></li>
+        {% endif %}
+  {% endif %}
+    {% if search %}
+            <li class="page-item"><a class="page-link" href="?searched={{ search }}&page={{ page_obj.next_page_number }}"><span aria-hidden="true">&raquo;</span></a></li>
+        {% else %}
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}"><span aria-hidden="true">&raquo;</span></a></li>
+        {% endif %}
+{% endif %}
+            </ul>
+        </nav>
+    </div>
+
+
+{% endblock %}

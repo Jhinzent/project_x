@@ -81,18 +81,20 @@
 <h3 class="mt-5 mb-4">Vorgestellte Produkte</h3>
 <div class="product-slider">
     {% for product in random_products %}
-    <div>
-        <a href="{% url 'product-detail' product.id %}">
-            {% if product.product_picture %}
-            <div class="crop">
-                <img src="{{ product.product_picture.url }}" width="150" height="150">
+        {% if not product.is_sold %}
+            <div>
+             <a href="{% url 'product-detail' product.id %}">
+                 {% if product.product_picture %}
+                    <div class="crop">
+                        <img src="{{ product.product_picture.url }}" width="150" height="150">
+                     </div>
+                 {% endif %}
+                 <div class="ps-1">
+                     <i class="fa-solid fa-coins me-2"></i><span>{{ product.price }}</span>
+                 </div>
+             </a>
             </div>
-            {% endif %}
-            <div class="ps-1">
-                <i class="fa-solid fa-coins me-2"></i><span>{{ product.price }}</span>
-            </div>
-        </a>
-    </div>
+        {% endif %}
     {% endfor %}
 </div>
     </div>
