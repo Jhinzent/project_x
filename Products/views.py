@@ -3,7 +3,7 @@ from django.urls import reverse_lazy
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.views.generic import ListView, CreateView, UpdateView
 
-from Shoppingcart.models import ShoppingCart
+from Shoppingcart.models import ShoppingCart, ShoppingCartItem
 from .forms import ProductForm
 
 from Products.models import Product
@@ -40,6 +40,7 @@ def productListView(request, **kwargs):
 
     return render(request, 'product-list.html', {'page_obj': page_obj, 'search': search})
 
+
 def productListViewOwn(request):
     search = None
 
@@ -57,6 +58,7 @@ def productListViewOwn(request):
         ownproduct = paginator.page(paginator.num_pages)
 
     return render(request, 'product-own.html', {'ownproduct': ownproduct, 'search': search})
+
 
 def productListViewBought(request):
     search = None
@@ -78,18 +80,38 @@ def productListViewBought(request):
 
 
 def product_detail(request, **kwargs):
+
     if request.method == "POST":
         if "addShoppingCart" in request.POST:
             product = Product.objects.get(id=kwargs['pk'])
             ShoppingCart.add_item(request.user, product)
             print(request.user)
             print(product)
-            return redirect('product-detail', kwargs['pk'])
-
+            # return redirect('product-detail', kwargs['pk'])
+            return redirect('product-list')
     else:
         product_id = kwargs['pk']
         product = Product.objects.get(id=product_id)
-        context = {'that_one_product': product}
+        already_in_cart = False
+        context = {'that_one_product': product,
+                   'already_in_cart': already_in_cart,
+                   'expected_total': 0}
+        myuser = request.user
+
+        if myuser.is_authenticated:
+            shopping_carts = ShoppingCart.objects.filter(myuser=myuser)
+            if shopping_carts:
+                shopping_cart = shopping_carts.first()
+                shopping_cart_items = ShoppingCartItem.objects.filter(shopping_cart=shopping_cart)
+                for item in shopping_cart_items:
+                    if item.product == product:
+                        already_in_cart = True
+                expected_total = shopping_cart.get_total() + product.price
+                context = {'expected_total': expected_total,
+                           'that_one_product': product,
+                           'already_in_cart': already_in_cart}
+                return render(request, 'product-detail.html', context)
+
         return render(request, 'product-detail.html', context)
 
 
@@ -125,7 +147,7 @@ def product_edit(request, pk):
         return redirect('product-detail', pk)
 
     if request.method == 'POST':
-        form = ProductForm(request.POST, instance=product)
+        form = ProductForm(request.POST, request.FILES, instance=product)
         if form.is_valid():
             form.save()
             return redirect('product-detail', pk)
@@ -142,5 +164,4 @@ def add_item(request, pk):
             print(request.user)
             print(product)
             return redirect('product-detail', pk)
-
     return redirect('product-detail', pk)
