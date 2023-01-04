@@ -150,12 +150,15 @@ h2{
     width: 100%;
 
     padding: 5% 0% 5% 0px;
-    margin-top: 10%;
 
     border-color: rgb(0, 147, 147);
     border-radius: 4%;
 
     font-weight: bolder;
+}
+
+#bottomButton{
+    margin-top: 10%;
 }
 
 #buttonHeader{
