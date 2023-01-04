@@ -63,18 +63,22 @@ def myuser_detail(request, **kwargs):
     return render(request, 'myuser_detail.html', context)
 
 
-class MyUserEditView(UpdateView):
-    model = MyUser
-    form_class = MyUserEditForm
-    template_name = 'myuser_edit.html'
-    success_url = reverse_lazy('home')
+def myuser_edit(request, pk):
+    myuser = MyUser.objects.get(id=pk)
+    if myuser == request.user:
+        form = MyUserEditForm(instance=myuser)
+    else:
+        return redirect('myuser-detail', pk)
 
-    def get_context_data(self, **kwargs):
-        context = super(MyUserEditView, self).get_context_data(**kwargs)
-        myuser = self.request.user
-        myuser_id = myuser.id
-        context['myuser_id'] = myuser_id
-        return context
+    if request.method == 'POST':
+        form = MyUserEditForm(request.POST, request.FILES, instance=myuser)
+        if form.is_valid():
+            print('ist es valid')
+            form.save()
+            return redirect('myuser-detail', pk)
+
+    context = {'form': form}
+    return render(request, 'myuser_edit.html', context)
 
 
 @login_required(login_url='/useradmin/login')
