@@ -10,11 +10,17 @@
 
 {% block add-button %}
     {% if user.is_authenticated %}
-    <a class="add-product-button" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Neues Produkt" href="{% url 'product-create' %}">+</a>
+    <!-- <a class="add-product-button" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Neues Produkt" href="{% url 'product-create' %}">+</a> -->
+    <a class="add-product-button" href="{% url 'product-create' %}">
+        <b class="add-product-button-text">Add Product</b>
+        <div class="add-product-button-plus">+</div>
+    </a>
     {% else %}
-    <a class="add-product-button" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Neues Produkt" href="{% url 'login' %}">+</a>
+    <a class="add-product-button" href="{% url 'product-create' %}">
+        <b class="add-product-button-text">Add Product</b>
+        <div class="add-product-button-plus">+</div>
+    </a>
     {% endif %}
-
 {% endblock %}
 
 {% block content %}

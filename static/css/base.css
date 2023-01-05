@@ -25,10 +25,10 @@ a {
     font-size: 1.1rem;
 }
 
-navbar-nav. i,
+/* navbar-nav. i,
 .logo span {
     color: #7ce3ef;
-}
+} */
 
 nav form {
     width: 51.8vw;
@@ -131,17 +131,30 @@ nav ul {
     position: fixed;
     bottom: 11vh;
     right: 6.5vw;
-    display: block;
+    display: flex;
     text-decoration: none;
-    width: 70px;
+    width: 210px;
     height: 70px;
     line-height: 65px;
+    text-align: center;
+    border-radius: 70px;
+    background-color: #7ce3ef;
+    transition: transform .1s;
+}
+
+.add-product-button-text {
+    color: black;
+    margin: 0px 10.5px 0px 25px;
+}
+
+.add-product-button-plus {
+    width: 70px;
+    height: 70px;
     text-align: center;
     border-radius: 70px;
     font-size: 2rem;
     color: white;
     background-color: #212121;
-    transition: transform .1s;
 }
 
 .add-product-button:hover {
