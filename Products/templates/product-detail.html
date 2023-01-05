@@ -71,12 +71,19 @@
             {% if that_one_product.myuser.id == user.id or user.is_superuser and user.is_staff %}
             {% elif user.is_authenticated and not that_one_product.is_sold %}
             <div id="buttonContainer">
-                <div>
-                    <form method="POST">
-                        {% csrf_token %}
-                        <button class="extraButtons" name="addShoppingCart">Add to Cart</button>
-                    </form>
-                    <button id="bottomButton" class="extraButtons">Add to Favorites</button>
+                <div id="buttonContainerInner">
+                    {% if that_one_product.price <= user.points and expected_total <= user.points and not already_in_cart %}
+                        <form method="POST">
+                            {% csrf_token %}
+                            <button class="extraButtons" name="addShoppingCart">Add to Cart</button>
+                        </form>
+                    {% elif already_in_cart %}
+                        <button class="extraButtons" name="alreadyInShoppingCart">Already in your cart</button>
+                    {% elif that_one_product.price > user.points %}
+                        <button class="extraButtons" name="notAddShoppingCart">Not enough points to add to cart</button>
+                    {% elif expected_total > user.points %}
+                        <button class="extraButtons" name="notShoppingCart">Not enough points. Need to remove some in cart in order to add</button>
+                    {% endif %}
                 </div>
             </div>
             {% endif %}

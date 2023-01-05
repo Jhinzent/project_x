@@ -57,7 +57,7 @@ class Product(models.Model):
                                )
 
     class Meta:
-        ordering = ['date_published']
+        ordering = ['-date_published']
         verbose_name = 'Product'
         verbose_name_plural = 'Products'
 

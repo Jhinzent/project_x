@@ -26,6 +26,12 @@
     <div id="list-body">
     <h2>Own Products</h2>
     <div class="list-group">
+        {% if ownProductSize == 0 %}
+            <h3>Du hast noch keine Produkte hochgeladen. Lade jetzt Produkte hoch, um sie hier zu sehen!</h3>
+            <div>
+            <a href="{% url 'product-create' %}">Eigenes Produkt hinzufügen</a>
+            </div>
+        {% else %}
         {% for product in ownproduct %}
             {% if product.is_sold %}
             <div onclick="window.location='{% url 'product-detail' product.id %}'" tabindex="1" class="list-group-item" aria-current="true">
@@ -40,6 +46,7 @@
             </div>
             {% endif %}
         {% endfor %}
+        {% endif %}
     </div>
 
     <nav id="pagination">

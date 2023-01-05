@@ -3,7 +3,7 @@ from django.urls import reverse_lazy
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.views.generic import ListView, CreateView, UpdateView
 
-from Shoppingcart.models import ShoppingCart
+from Shoppingcart.models import ShoppingCart, ShoppingCartItem
 from .forms import ProductForm
 
 from Products.models import Product
@@ -18,14 +18,14 @@ def productListView(request, **kwargs):
         print()
 
     if(category):
-        products = Product.objects.filter(type=category.replace('andsign', '&'))
+        products = Product.objects.filter(type=category.replace('andsign', '&'), is_sold=False)
     else:
         if request.GET.get('searched'):
             search = request.GET.get('searched')
             print("hier" + search)
-            products = Product.objects.filter(title__contains=search)
+            products = Product.objects.filter(title__contains=search, is_sold=False)
         else:
-            products = Product.objects.all()
+            products = Product.objects.filter(is_sold=False)
 
     page_num = request.GET.get('page', 1)
     print(page_num);
@@ -38,13 +38,24 @@ def productListView(request, **kwargs):
     except EmptyPage:
         page_obj = paginator.page(paginator.num_pages)
 
-    return render(request, 'product-list.html', {'page_obj': page_obj, 'search': search})
+    no_page_obj = True
+    size_page_obj = 0
+    if len(page_obj) > 0:
+        no_page_obj = False
+        size_page_obj = len(products)
+    return render(request, 'product-list.html', {'page_obj': page_obj,
+                                                 'search': search,
+                                                 'no_page_obj': no_page_obj,
+                                                 'size_page_obj': size_page_obj})
+
 
 def productListViewOwn(request):
     search = None
-
+    ownProductSize = 0
     ownProduct = Product.objects.filter(myuser=request.user)
 
+    if len(ownProduct) > 0:
+        ownProductSize = 1
     page_num = request.GET.get('page', 1)
     print(page_num);
     paginator = Paginator(ownProduct, 8)
@@ -56,13 +67,16 @@ def productListViewOwn(request):
     except EmptyPage:
         ownproduct = paginator.page(paginator.num_pages)
 
-    return render(request, 'product-own.html', {'ownproduct': ownproduct, 'search': search})
+    return render(request, 'product-own.html', {'ownproduct': ownproduct, 'search': search, 'ownProductSize': ownProductSize})
+
 
 def productListViewBought(request):
     search = None
-
+    boughtProductSize = 0
     boughtProduct = Product.objects.filter(is_sold_by=request.user.id)
 
+    if len(boughtProduct) > 0:
+        boughtProductSize = 1
     page_num = request.GET.get('page', 1)
     print(page_num);
     paginator = Paginator(boughtProduct, 8)
@@ -74,22 +88,42 @@ def productListViewBought(request):
     except EmptyPage:
         boughtproduct = paginator.page(paginator.num_pages)
 
-    return render(request, 'product-bought.html', {'boughtproduct': boughtproduct, 'search': search})
+    return render(request, 'product-bought.html', {'boughtproduct': boughtproduct, 'search': search, 'boughtProductSize': boughtProductSize})
 
 
 def product_detail(request, **kwargs):
+
     if request.method == "POST":
         if "addShoppingCart" in request.POST:
             product = Product.objects.get(id=kwargs['pk'])
             ShoppingCart.add_item(request.user, product)
             print(request.user)
             print(product)
-            return redirect('product-detail', kwargs['pk'])
-
+            # return redirect('product-detail', kwargs['pk'])
+            return redirect('product-list')
     else:
         product_id = kwargs['pk']
         product = Product.objects.get(id=product_id)
-        context = {'that_one_product': product}
+        already_in_cart = False
+        context = {'that_one_product': product,
+                   'already_in_cart': already_in_cart,
+                   'expected_total': 0}
+        myuser = request.user
+
+        if myuser.is_authenticated:
+            shopping_carts = ShoppingCart.objects.filter(myuser=myuser)
+            if shopping_carts:
+                shopping_cart = shopping_carts.first()
+                shopping_cart_items = ShoppingCartItem.objects.filter(shopping_cart=shopping_cart)
+                for item in shopping_cart_items:
+                    if item.product == product:
+                        already_in_cart = True
+                expected_total = shopping_cart.get_total() + product.price
+                context = {'expected_total': expected_total,
+                           'that_one_product': product,
+                           'already_in_cart': already_in_cart}
+                return render(request, 'product-detail.html', context)
+
         return render(request, 'product-detail.html', context)
 
 
@@ -125,7 +159,7 @@ def product_edit(request, pk):
         return redirect('product-detail', pk)
 
     if request.method == 'POST':
-        form = ProductForm(request.POST, instance=product)
+        form = ProductForm(request.POST, request.FILES, instance=product)
         if form.is_valid():
             form.save()
             return redirect('product-detail', pk)
@@ -142,5 +176,4 @@ def add_item(request, pk):
             print(request.user)
             print(product)
             return redirect('product-detail', pk)
-
     return redirect('product-detail', pk)
