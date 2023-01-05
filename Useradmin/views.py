@@ -14,10 +14,15 @@ from .forms import MySignUpForm, MyUserEditForm, CommentForm
 from .models import MyUser, Comment
 
 
-class MySignUp(generic.CreateView):
-    form_class = MySignUpForm
-    success_url = reverse_lazy('login')
-    template_name = 'signup.html'
+def signup(request):
+    if request.method == 'POST':
+        form = MySignUpForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('login')
+    else:
+        form = MySignUpForm()
+    return render(request, 'signup.html', {'form': form})
 
 
 class MyLoginView(LoginView):
