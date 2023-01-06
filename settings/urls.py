@@ -15,12 +15,15 @@ Including another URLconf
 """
 from django.conf import settings
 import random
+
+from django.contrib.staticfiles.storage import staticfiles_storage
 from django.shortcuts import render
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 from Products.models import Product
-from django.views.generic.base import TemplateView
+from django.views.generic.base import TemplateView, RedirectView
+
 
 def home_view(request):
     items = list(Product.objects.all())
@@ -40,7 +43,8 @@ urlpatterns = [
     path('__reload__/', include('django_browser_reload.urls')),
     path('products/', include('Products.urls')),
     path('shoppingcart/', include('Shoppingcart.urls')),
-    path('inbox/', include('Chat.urls'))
+    path('inbox/', include('Chat.urls')),
+    path('favicon.ico', RedirectView.as_view(url=staticfiles_storage.url('favicon.ico')))
 ]
 
 if settings.DEBUG:
