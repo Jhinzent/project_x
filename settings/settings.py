@@ -43,7 +43,8 @@ INSTALLED_APPS = [
     'django_browser_reload',
     'django_filters',
     'Products.apps.ProductsConfig',
-    'Shoppingcart.apps.ShoppingcartConfig'
+    'Shoppingcart.apps.ShoppingcartConfig',
+    'Chat.apps.ChatConfig'
 ]
 
 MIDDLEWARE = [
@@ -58,6 +59,8 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'settings.urls'
+
+DJANGO_SETTINGS_MODULE = 'settings.settings'
 
 TEMPLATES = [
     {
