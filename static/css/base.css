@@ -133,7 +133,7 @@ nav ul {
     right: 6.5vw;
     display: flex;
     text-decoration: none;
-    width: 210px;
+    width: 270px;
     height: 70px;
     line-height: 65px;
     text-align: center;
@@ -144,7 +144,7 @@ nav ul {
 
 .add-product-button-text {
     color: black;
-    margin: 0px 10.5px 0px 25px;
+    margin: 0px 11.5px 0px 23px;
 }
 
 .add-product-button-plus {
@@ -174,7 +174,7 @@ nav ul {
     text-decoration: none;
     font-weight: bold;
     color: #212121;
-    width: 65px;
+    width: 85px;
     height: 4.5vh;
     line-height: 4.5vh;
     text-align: center;

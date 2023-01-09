@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}User detail{% endblock %}
+{% block title %}Nutzer Detail{% endblock %}
 
 {% block css %}
     <link rel="stylesheet" href="{% static '/css/useradmin/user-detail.css' %}" type="text/css">
@@ -13,11 +13,11 @@
     <div id="content">
         <div id="personalDataContainer">
             {% if that_one_user.id == user.id %} 
-            <h2 id="title">My Profile</h2>
+            <h2 id="title">Mein Profil</h2>
             {% endif %}
 
             {% if that_one_user.id != user.id %}
-            <h2 id="title">{{ that_one_user.username }}'s account</h2>
+            <h2 id="title">{{ that_one_user.username }}'s profil</h2>
             {% endif %}
 
             {% if that_one_user.profile_picture %}
@@ -26,27 +26,27 @@
             <div>
                 <table>
                     <tr class="tableRow">
-                        <td><b>Username:</b></td>
+                        <td><b>Nutzername:</b></td>
                         <td><div class="rightRow">{{ that_one_user.username }}</div></td>
                     </tr>
                     <tr>
-                        <td><b>First Name:</b></td>
+                        <td><b>Vorname:</b></td>
                         <td><div class="rightRow">{{ that_one_user.first_name }}</div></td>
                     </tr>
                     <tr>
-                        <td><b>Last Name:</b></td>
+                        <td><b>Nachname:</b></td>
                         <td><div class="rightRow">{{ that_one_user.last_name }}</div></td>
                     </tr>
                     <tr>
-                        <td><b>Birth date:</b></td>
+                        <td><b>Geburstdatum:</b></td>
                         <td><div class="rightRow">{{ that_one_user.date_of_birth }}</div></td>
                     </tr>
                     <tr>
-                        <td><b>Points:</b></td>
+                        <td><b>Punkte:</b></td>
                         <td><div class="rightRow">{{ that_one_user.points }}</div></td>
                     </tr>
                     <tr>
-                        <td><b>Email:</b></td>
+                        <td><b>E-Mail:</b></td>
                         <td><div class="rightRow">{{ that_one_user.email }}</div></td>
                     </tr>
                     </table>
@@ -55,24 +55,24 @@
         <div id="wrapperEditAndComments">
             <div id="commentContent">
                 {% if that_one_user.id == user.id %}
-                    <h3 id="commentHeader">Comments on your profile:</h3>
+                    <h3 id="commentHeader">Kommentare auf deinem Profil:</h3>
                     {% if comments.count == 0 %}
                         <br><br>
-                        <p id="placeholderComments">There are currently no comments on your account.</p>
+                        <p id="placeholderComments">Es gibt zurzeit keine Kommentare auf deinem Profil.</p>
                     {% endif %}
                 {% endif %}
 
                 {% if that_one_user.id != user.id %}
-                    <h3 id="commentHeader">Comments on this profile:</h3>
+                    <h3 id="commentHeader">Kommentare auf diesem Profil:</h3>
                     {% if comments.count == 0 %}
                         <br><br>
-                        <p id="placeholderComments">There are currently no comments on this account.</p>
+                        <p id="placeholderComments">Es gibt zurzeit keine Kommentare auf diesem Profil.</p>
                     {% endif %}
                 {% endif %}
 
                 {% for comment in comments %}
                 <div id="comment">
-                    <b style="color: darkgreen">{{ comment.author.username }} on {{ comment.timestamp }}</b><br>
+                    <b style="color: darkgreen">{{ comment.author.username }} an dem {{ comment.timestamp }}</b><br>
                     {{ comment.text }}<br><br>
 
                     <span style="color: darkgreen">{{ comment.get_upvotes_count }}</span>
@@ -89,16 +89,16 @@
             <div id="editLogoutContent">
                 {% if that_one_user.id == user.id %}
                 <a href="{% url 'myuser-edit' user.id %}">
-                    <button class="button">Edit Account</button>
+                    <button class="button">Profil bearbeiten</button>
                 </a>
                 <a href="{% url 'logout' %}">
-                    <button class="button">Logout</button>
+                    <button class="button">Ausloggen</button>
                 </a>
                 <a href="{% url 'product-own' %}">
-                    <button class="button">Own Products</button>
+                    <button class="button">Eigene Produkte</button>
                 </a>
                 <a href="{% url 'product-bought' %}">
-                    <button class="button">Bought Products</button>
+                    <button class="button">Gekaufte Produkte</button>
                 </a>
                 {% endif %}
                 {% if author != that_one_user and user.is_authenticated %}
@@ -106,7 +106,7 @@
                 <form id="commentForm" method="POST">
                     {% csrf_token %}
                     <textarea name="text" cols="45" rows="6" maxlength="500" id="id_text" data-dashlane-rid="f1a8bf994d4e545b"></textarea>
-                    <button class="button" type="submit">submit your comment</button>
+                    <button class="button" type="submit">Kommentar abgeben</button>
                 </form>
                 {% endif %}
             </div>

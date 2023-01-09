@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Shopping Cart{% endblock %}
+{% block title %}Warenkorb{% endblock %}
 
 {% load static %}
 {% block css %}
@@ -12,19 +12,19 @@
 <div id="background">
     <div id="content">
         <div id="contentContainer">
-            <h2>Shopping cart</h2>
+            <h2>Warenkorb</h2>
             <div id="cartTopContainer">
                 {% if shopping_cart_is_empty %}
                 <div id="emptyCartLabel">
-                    <b>Your shopping cart is empty.</b>
+                    <b>Dein Warenkorb ist leer</b>
                 </div>
                 {% else %}
                 <table id="cartTable">
                     <tr id="tableHeader">
-                        <th>Product</th>
-                        <th class="centerHeader">Price</th>
-                        <th class="centerHeader">Quantity</th>
-                        <th class="centerHeader">Subtotal</th>
+                        <th>Produkt</th>
+                        <th class="centerHeader">Preis</th>
+                        <th class="centerHeader">- -</th>
+                        <th class="centerHeader">Zwischensumme</th>
                     </tr>
                     {% for item in shopping_cart_items %}
                     <tr id="tableData">
@@ -35,9 +35,9 @@
                         <td class="centerContent">{{ item.product.price }}</td>
                         <td class="centerContent"><form method="POST">
                         {% csrf_token %}
-                            <a href="{% url 'item-delete' pk=item.id %}">Delete the item from shopping cart</a><br><br>
+                            <a href="{% url 'item-delete' pk=item.id %}">Produkt vom Warenkorb löschen</a><br><br>
                          </form></td>
-                        <td class="centerContent">{{ item.product.price }} points</td>
+                        <td class="centerContent">{{ item.product.price }} Punkte</td>
                     </tr>
                     {% endfor %}
                 </table>
@@ -48,24 +48,24 @@
                     <div id="emptyAndTotal">
                         <table id="totalTable">
                             <tr>
-                                <td><b>Total amount</b></td>
-                                <td><b>{{ total }} points</b></td>
+                                <td><b>Gesamtsumme</b></td>
+                                <td><b>{{ total }} Punkte</b></td>
                             </tr>
                         </table>
-                        <button type="submit" name="empty" id="emptyCart"><b>Empty the shopping cart</b></button>
+                        <button type="submit" name="empty" id="emptyCart"><b>Warenkorb leeren</b></button>
                     </div>
                     {% if balance > 0 %}
-                        <button type="submit" name="pay" id="payButton"><b>Pay with Points</b></button>
+                        <button type="submit" name="pay" id="payButton"><b>Zahlen</b></button>
                     {% else %}
                         <div id="cannotPayDiv">
-                            <p id="cannotPayText">You need more points in order to purchase these products</p>
-                            <a href="#" onclick="return false;" id="payButtonFake"><b>Pay with Points</b></a>
+                            <p id="cannotPayText">Du hast nicht genug Punkte!</p>
+                            <a href="#" onclick="return false;" id="payButtonFake"><b>Zahlen</b></a>
                         </div>
                     {% endif %}
                 </form>
                 {% endif %}
                 <div id="keepShoppingDiv">
-                    <a href="{% url 'product-list' %}" id="keepShoppingLabel"><b>Keep Shopping</b></a>
+                    <a href="{% url 'product-list' %}" id="keepShoppingLabel"><b>Weiter stöbern</b></a>
                 </div>
             </div>
         </div>

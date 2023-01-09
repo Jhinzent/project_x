@@ -5,7 +5,7 @@
     <link rel="stylesheet" href="{% static '/css/products/product-create.css' %}" type="text/css">
 {% endblock %}
 
-{% block title %}Product edit{% endblock %}
+{% block title %}Produkt Bearbeiten{% endblock %}
 
 {% block content %}
     <div id="background">
@@ -13,7 +13,7 @@
             <div id="contentContainer">
                 <form method="POST" enctype="multipart/form-data">
                     {% csrf_token %}
-                    <h2 id="pageHeader">Edit product</h2>
+                    <h2 id="pageHeader">Produkt Bearbeiten</h2>
                     <div id="tableDiv">
                         <table>
                             <tr>
@@ -38,7 +38,7 @@
                         <p>Füge eine Beschreibung hinzu:</p>
                         {{ form.description }}
                     </div>
-                    <button id="submitButton" type="submit">Edit product </button>
+                    <button id="submitButton" type="submit">Produkt Bearbeiten</button>
                 </form>
             </div>
         </div>
@@ -46,6 +46,6 @@
 {% endblock %}
 
 {% block not_logged_in_content %}
-    <p>You must log in to add products</p>
+    <p>Du musst eingeloggt sein um Produkte hinzuzufügen</p>
     <a href="{% url 'login' %}">Login</a>
 {% endblock %}

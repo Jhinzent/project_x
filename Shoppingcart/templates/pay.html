@@ -1,7 +1,7 @@
 {% extends 'home.html' %}
 {% load static %}
 
-{% block title %}Payment{% endblock %}
+{% block title %}Zahlung{% endblock %}
 
 {% load static %}
 {% block css %}
@@ -13,17 +13,17 @@
     <div id="content">
         <div id="contentContainer">
             <div id="centerDiv">
-                <h2 id="payHeader">Payment</h2>
+                <h2 id="payHeader">Zahlung</h2>
                 {% if paid %}
-                    Thank you for your payment.<br><br>
+                    Vielen Dank für deinen Einlauf!<br><br>
                     <a href="{% url 'home' %}">
-                        <button class="button"> Back to Homepage</button>
+                        <button class="button">Zurück zur Startseite</button>
                     </a>
                     <table id="cartTable">
                     <tr id="tableHeader">
                         <th>Product</th>
-                        <th class="centerHeader">Price</th>
-                        <th class="centerHeader">Subtotal</th>
+                        <th class="centerHeader">Preis</th>
+                        <th class="centerHeader">Zwischensumme</th>
                     </tr>
                     {% for item in shopping_cart_items %}
                     <tr id="tableData">
@@ -32,37 +32,37 @@
                             <div id="productName">{{ item.product.title }} / {{ item.product.get_type_display }}</div>
                         </td>
                         <td class="centerContent">{{ item.product.price }}</td>
-                        <td class="centerContent">{{ item.product.price }} points</td>
+                        <td class="centerContent">{{ item.product.price }} Punkte</td>
                     </tr>
                     {% endfor %}
                 </table>
                 {% elif shopping_cart_is_empty %}
-                    Your shopping cart is empty. There is nothing to pay for.<br><br>
+                    Dein Warenkorb ist leer. Nichts zu bezahlen!<br><br>
                     <a href="{% url 'home' %}">
-                        <button class="button"> Back to Homepage</button>
+                        <button class="button">Zurück zur Startseite</button>
                     </a>
                 {% else %}
                 <form method="POST">
                 {% csrf_token %}
                     <table id="payTable">
                         <tr>
-                            <td><b>Total:</b></td>
+                            <td><b>Gesamtsumme:</b></td>
                             <td>{{ total }}</td>
                         </tr>
                         <tr>
-                            <td><b>Balance:</b></td>
+                            <td><b>Punktestand:</b></td>
                             <td>{{ balance }}</td>
                         </tr>
                         <tr>
-                            <td><b>New Balance:</b></td>
+                            <td><b>Neuer Punktestand:</b></td>
                             <td>{{ difference }}</td>
                         </tr>
                     </table>
-                    <button type="submit" name="Pay" id="payButton">Pay</button>
+                    <button type="submit" name="Pay" id="payButton">Zahlen</button>
                 </form>
                 <a href="{% url 'product-list' %}" id="keepShoppingLabel">
                     <div id="keepShoppingDiv">
-                        <b id="keepShoppingText">Keep Shopping</b>
+                        <b id="keepShoppingText">Weiter stöbern</b>
                     </div>
                 </a>
                 {% endif %}
