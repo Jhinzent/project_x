@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Add product{% endblock %}
+{% block title %}Produkt hinzufügen{% endblock %}
 
 {% load static %}
 {% block css %}
@@ -14,7 +14,7 @@
         <div id="contentContainer">
             <form method="POST" enctype="multipart/form-data">
             {% csrf_token %}
-            <h2 id="pageHeader">Add product</h2>
+            <h2 id="pageHeader">Produkt hinzufügen</h2>
             <div id="tableDiv">
                 <table>
                     <tr>
@@ -39,7 +39,7 @@
                 <p>Füge eine Beschreibung hinzu:</p>
                 {{ form.description }}
             </div>
-            <button id="submitButton" type="submit">Add product </button>
+            <button id="submitButton" type="submit">Produkt hinzufügen </button>
             </form>
         </div>
     </div>

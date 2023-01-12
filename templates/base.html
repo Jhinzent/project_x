@@ -14,6 +14,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Play&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static '/css/base.css' %}" type="text/css">
+    <link rel="shortcut icon" href="{% static '/favicon.ico' %}"/>
     {% block css %}CSS{% endblock %}
     <title>{% block title %}Base Titel{% endblock %}</title>
 </head>
@@ -32,7 +33,7 @@
         <a class="navbar-brand logo" href="{% url 'home' %}"><img id="logo" src="{% static '/img/home/logo.png' %}"></a>
         <form class="d-flex flex-nowrap pe-4" role="search" method="get" action="{% url "product-list" %}">
           <div class="input-group flex-nowrap" >
-              <input class="form-control form-rounded shadow-none" type="text" placeholder="Search" aria-label="Search"
+              <input class="form-control form-rounded shadow-none" type="text" placeholder="Suche nach Artikeln..." aria-label="Search"
                 aria-describedby="button-addon2" name="searched">
               <button class="btn bg-white form-rounded" type="submit" id="button-addon2"><i
                 class="fa-solid fa-magnifying-glass" name="suchbutton"></i></button>
@@ -42,11 +43,11 @@
             {% if user.is_authenticated %}
             {% else %}
             <li id="logincontainer" class="nav-item">
-                <a id="loginbtn" class="form-rounded" href="{% url 'login' %}">Login</a>
+                <a id="loginbtn" class="form-rounded" href="{% url 'login' %}">Einloggen</a>
             </li>
             {% endif %}
           <li class="nav-item" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Nachrichten">
-          <a class="nav-link" href="#"><i class="fa-solid fa-message fa-lg mx-2"></i></a>
+          <a class="nav-link" href="{% url 'list-threads' %}"><i class="fa-solid fa-message fa-lg mx-2"></i></a>
         </li>
             {% if user.is_authenticated %}
         <li class="nav-item" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Profil">
@@ -153,11 +154,11 @@
 <div class="footer">
 <div class="row">
 <ul>
-<li><a href="#">Contact us</a></li>
-<li><a href="#">Our Services</a></li>
-<li><a href="#">Privacy Policy</a></li>
-<li><a href="#">Terms & Conditions</a></li>
-<li><a href="#">Career</a></li>
+<li><a href="#">Impressum</a></li>
+<li><a href="#">Unsere Services</a></li>
+<li><a href="#">Datenschutzerklärung</a></li>
+<li><a href="#">MemoryMarket-AGB</a></li>
+<li><a href="#">Karriere</a></li>
 </ul>
 </div>
 <div class="row">

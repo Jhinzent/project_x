@@ -1,6 +1,6 @@
 {% extends 'home.html' %}
 
-{% block title %}Delete product{% endblock %}
+{% block title %}Produkt löschen{% endblock %}
 
 {% load static %}
 {% block css %}
@@ -12,11 +12,11 @@
 <div id="background">
     <div id="content">
         <div id="contentContainer">
-            <h2>Delete product</h2>
+            <h2>Produkt löschen</h2>
             <form method="post">
             {% csrf_token %}
-            <p>Are you sure you want to delete  "{{ that_one_product.title }}"?</p>
-            <button id="deleteButton" type="submit">Delete this product </button>
+            <p>Bist du dir sicher, dass du "{{ that_one_product.title }}" löschen möchtest?</p>
+            <button id="deleteButton" type="submit">Produkt löschen</button>
             </form>
         </div>
     </div>

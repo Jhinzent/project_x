@@ -68,7 +68,7 @@ def pay(request):
         total = 0
     balance = myuser.points
     shopping_cart_is_empty = True
-    paid= False
+    paid = False
 
     if request.method == 'POST':
         myuser.set_points(total)
@@ -96,5 +96,6 @@ def pay(request):
                'balance': balance,
                'difference': balance - total,
                'paid': paid,
+               'shopping_cart_items': shopping_cart_items
                }
     return render(request, 'pay.html', context)
