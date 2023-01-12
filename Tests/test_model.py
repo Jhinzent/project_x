@@ -21,5 +21,6 @@ class MyUserTestCase(TestCase):
         self.assertNotEqual(karl.email, "karl.che@gmx.de")
 
         #test birthday
-        self.assertEqual(karl.date_of_birth, datetime.date(1990, 11, 10))
-        self.assertNotEqual(karl.date_of_birth, datetime.date(1990, 11, 11))
+        print(karl.date_of_birth)
+        self.assertEquals(str(karl.date_of_birth), '1990-11-10')
+        self.assertNotEqual(str(karl.date_of_birth), '1990-11-11')

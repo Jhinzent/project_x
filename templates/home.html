@@ -15,13 +15,21 @@
     {% if user.is_authenticated %}
     <!-- <a class="add-product-button" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Neues Produkt" href="{% url 'product-create' %}">+</a> -->
     <a class="add-product-button" href="{% url 'product-create' %}">
-        <b class="add-product-button-text">Add Product</b>
-        <div class="add-product-button-plus">+</div>
+        <div>
+            <div class="background-container">
+                <div class="add-button-background"><b class="add-product-button-text">Produkt hinzufügen</b></div>
+            </div>
+            <div class="add-product-button-plus">+</div>
+        </div>
     </a>
     {% else %}
-    <a class="add-product-button" href="{% url 'product-create' %}">
-        <b class="add-product-button-text">Add Product</b>
-        <div class="add-product-button-plus">+</div>
+    <a class="add-product-button" href="{% url 'login' %}">
+        <div>
+            <div class="background-container">
+                <div class="add-button-background"><b class="add-product-button-text">Produkt hinzufügen</b></div>
+            </div>
+            <div class="add-product-button-plus">+</div>
+        </div>
     </a>
     {% endif %}
 {% endblock %}
@@ -67,7 +75,7 @@
         </a>
     </div>
     <div class="carousel-item">
-        <a href="{% url 'product-list' %}Keidung andsign Accessoires">
+        <a href="{% url 'product-list' %}Kleidung andsign Accessoires">
       <img src="{% static '/img/home/kleidung.jpg' %}" class="d-block w-100" alt="kleidung">
         <div class="carousel-caption d-none d-md-block">
         <h4>Kleidung & Accessoires</h4>
@@ -77,11 +85,11 @@
   </div>
   <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Previous</span>
+    <span class="visually-hidden">Vorheriges</span>
   </button>
   <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
     <span class="carousel-control-next-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Next</span>
+    <span class="visually-hidden">Nächstes</span>
   </button>
 </div>
     </div>
@@ -253,4 +261,3 @@
     </div>
 </div>
 {% endblock %}
-
