@@ -35,7 +35,9 @@
                         <td class="centerContent">{{ item.product.price }}</td>
                         <td class="centerContent"><form method="POST">
                         {% csrf_token %}
-                            <a href="{% url 'item-delete' pk=item.id %}">Produkt vom Warenkorb löschen</a><br><br>
+                            <a href="{% url 'item-delete' pk=item.id %}">
+                                <img src="/static/img/Trash.png" alt="Trash Can" width="33" height="30">
+                            </a>
                          </form></td>
                         <td class="centerContent">{{ item.product.price }} Punkte</td>
                     </tr>

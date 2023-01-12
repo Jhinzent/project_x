@@ -15,31 +15,31 @@
             <div id="centerDiv">
                 <h2 id="payHeader">Zahlung</h2>
                 {% if paid %}
-                    Vielen Dank für deinen Einlauf!<br><br>
-                    <a href="{% url 'home' %}">
-                        <button class="button">Zurück zur Startseite</button>
+                    <b id="orderPaidHeader">Vielen Dank für deinen Einlauf!</b>
+                    <table id="paySuccTable">
+                        <tr id="tableHeader">
+                            <th>Product</th>
+                            <th class="centerHeader">Preis</th>
+                            <th class="centerHeader">Zwischensumme</th>
+                        </tr>
+                        {% for item in shopping_cart_items %}
+                        <tr id="tableData">
+                            <td id="productNameCell">
+                                <img id="product_picture" src="{{ item.product.product_picture.url }}">
+                                <div id="productName">{{ item.product.title }} / {{ item.product.get_type_display }}</div>
+                            </td>
+                            <td class="centerContent">{{ item.product.price }}</td>
+                            <td class="centerContent">{{ item.product.price }} Punkte</td>
+                        </tr>
+                    </table>
+                    <a class="homeButtonDiv" href="{% url 'home' %}">
+                        <button class="backToHomeButton" >Zurück zur Startseite</button>
                     </a>
-                    <table id="cartTable">
-                    <tr id="tableHeader">
-                        <th>Product</th>
-                        <th class="centerHeader">Preis</th>
-                        <th class="centerHeader">Zwischensumme</th>
-                    </tr>
-                    {% for item in shopping_cart_items %}
-                    <tr id="tableData">
-                        <td id="productNameCell">
-                            <img id="product_picture" src="{{ item.product.product_picture.url }}">
-                            <div id="productName">{{ item.product.title }} / {{ item.product.get_type_display }}</div>
-                        </td>
-                        <td class="centerContent">{{ item.product.price }}</td>
-                        <td class="centerContent">{{ item.product.price }} Punkte</td>
-                    </tr>
                     {% endfor %}
-                </table>
                 {% elif shopping_cart_is_empty %}
-                    Dein Warenkorb ist leer. Nichts zu bezahlen!<br><br>
-                    <a href="{% url 'home' %}">
-                        <button class="button">Zurück zur Startseite</button>
+                    <b id="shoppingCartEmptyHeader">Dein Warenkorb ist leer. Nichts zu bezahlen!</b>
+                    <a class="homeButtonDiv" href="{% url 'home' %}">
+                        <button class="backToHomeButton">Zurück zur Startseite</button>
                     </a>
                 {% else %}
                 <form method="POST">
