@@ -16,7 +16,7 @@ from django.utils.translation import gettext as _
 
 
 def signup(request):
-    global validation_error
+    #global validation_error
     if request.method == 'POST':
         form = MySignUpForm(request.POST, request.FILES)
         password1 = request.POST == 'password1'
@@ -25,13 +25,13 @@ def signup(request):
         if form.is_valid():
             form.save()
             return redirect('login')
-        elif password1 == False:
-            validation_error = get_pw_validation_error()
+        #elif password1 == False:
+            #validation_error = get_pw_validation_error()
     else:
         form = MySignUpForm()
     return render(request, 'signup.html', {
         'form': form,
-        'validation_error': validation_error
+        'validation_error': get_pw_validation_error()
     })
 
 
