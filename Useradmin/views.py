@@ -12,17 +12,33 @@ from django.views.generic.base import TemplateView
 from .filters import MyUserFilter
 from .forms import MySignUpForm, MyUserEditForm, CommentForm
 from .models import MyUser, Comment
+from django.utils.translation import gettext as _
 
 
 def signup(request):
+    global validation_error
     if request.method == 'POST':
         form = MySignUpForm(request.POST, request.FILES)
+        password1 = request.POST == 'password1'
+        pw = str(password1)
+        print('pw: ', pw)
         if form.is_valid():
             form.save()
             return redirect('login')
+        elif password1 == False:
+            validation_error = get_pw_validation_error()
     else:
         form = MySignUpForm()
-    return render(request, 'signup.html', {'form': form})
+    return render(request, 'signup.html', {
+        'form': form,
+        'validation_error': validation_error
+    })
+
+
+def get_pw_validation_error():
+    return _(
+        "Dein Passwort muss mindestens acht Buchstaben haben und darf nicht nur aus Zahlen bestehen. Es darf deinem Benutzernamen nicht zu sehr ähneln und darf nicht zu verbreitet sein."
+    )
 
 
 class MyLoginView(LoginView):
@@ -35,7 +51,7 @@ class MyLoginView(LoginView):
         return HttpResponseRedirect(self.get_success_url())
 
 
-def MyUserListView(request):
+def my_user_list_view(request):
     users = MyUser.objects.all()
     template_name = 'myuser_list.html'
     myFilter = MyUserFilter(request.GET, queryset=users)
