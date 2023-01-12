@@ -45,28 +45,28 @@ run_tests:
     - python3 manage.py test 
 
 #build docker image
-build_image:
-  stage: build
-  image: docker:20.10.16
-  tags:
-    - docker-20.10.16-dind
-  services:
-    - name: docker:20.10.16-dind
-      alias: docker
+#build_image:
+  #stage: build
+  #image: docker:20.10.16
+  #tags:
+    #- docker-20.10.16-dind
+  #services:
+    #- name: docker:20.10.16-dind
+      #alias: docker
       #command: ["--tls=false"]
 
-  variables:
+  #variables:
     # Tell docker CLI how to talk to Docker daemon; see
     # https://docs.gitlab.com/ee/ci/docker/using_docker_build.html#use-docker-in-docker-executor
-    DOCKER_HOST: tcp://docker:2375
+    #DOCKER_HOST: tcp://docker:2375
     # Use the overlayfs driver for improved performance:
-    DOCKER_DRIVER: overlay2
-    DOCKER_TLS_CERTDIR: ""
+    #DOCKER_DRIVER: overlay2
+    #DOCKER_TLS_CERTDIR: ""
 
-  before_script:
-    - docker login -u $DOCKER_USER -p $DOCKER_PASSWORD
-  script: 
-    - docker build -t maroka1011/memory_market1.0:mm1.0 .
-    - docker push maroka1011/memory_market1.0:mm1.0
+  #before_script:
+    #- docker login -u $DOCKER_USER -p $DOCKER_PASSWORD
+  #script: 
+    #- docker build -t maroka1011/memory_market1.0:mm1.0 .
+    #- docker push maroka1011/memory_market1.0:mm1.0
 
 
