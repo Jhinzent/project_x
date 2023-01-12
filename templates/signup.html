@@ -52,10 +52,13 @@
                             <p>Mindestlänge: 8 Zeichen</p>
                             <p>Darf kein häufig verwendetes Passwort sein.</p>
                             <p>Darf nicht nur aus Ziffern bestehen.</p>
-                            <p>Darf anderen Angbaben nicht ähneln.</p>
+                            <p>Darf anderen Angaben nicht ähneln.</p>
                         </div> <br><br>
                         <label for="id_username">Passwort bestätigen</label>
                         {{ form.password2 }}<br><br>
+                        {% if form.errors.password2 %}
+                            <div class='pw_error'>{{validation_error}}</div><br><br>
+                        {% endif %}
                         <label for="profilepic" id="signupProfilePicLabel">Profil Bild</label><br>
                         {{ form.profile_picture }}
                     </div>
