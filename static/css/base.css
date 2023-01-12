@@ -135,19 +135,25 @@ nav ul {
     text-decoration: none;
     width: 270px;
     height: 70px;
-    line-height: 65px;
+    line-height: 66px;
     text-align: center;
     border-radius: 70px;
-    background-color: #7ce3ef;
-    transition: transform .1s;
+}
+
+.add-product-button > div {
+    width: 100%;
+    transition: transform .5s;
 }
 
 .add-product-button-text {
     color: black;
-    margin: 0px 11.5px 0px 23px;
+    margin: 0px 81.5px 0px 23px;
 }
 
 .add-product-button-plus {
+    position: absolute;
+    right: 0px;
+    bottom: 0px;
     width: 70px;
     height: 70px;
     text-align: center;
@@ -157,10 +163,27 @@ nav ul {
     background-color: #212121;
 }
 
-.add-product-button:hover {
-    color: white;
-    transform: scale(1.1);
+.add-button-background {
+    transition: transform 0.5s;
+    border-radius: 70px;
+    width: 270px;
+    height: 70px;
+    background-color: #7ce3ef;
 }
+
+.background-container {
+    width: 235px;
+    overflow: hidden;
+}
+
+.add-product-button:hover .add-button-background {
+    transform: translateX(100%);
+}
+
+.add-product-button:hover > div {
+    transform: translateX(-70px);
+}
+
 
 #logincontainer {
     padding: 2.4% 0 0 0;
