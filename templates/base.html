@@ -41,6 +41,9 @@
         </form>
         <ul class="navbar-nav flex-row flex-nowrap float-end mb-2 mb-lg-0">
             {% if user.is_authenticated %}
+            <li id="logincontainer" class="nav-item">
+              <a id="loginbtn" class="form-rounded" href="{% url 'logout' %}">Ausloggen</a>
+            </li>
             {% else %}
             <li id="logincontainer" class="nav-item">
                 <a id="loginbtn" class="form-rounded" href="{% url 'login' %}">Einloggen</a>
@@ -69,6 +72,7 @@
   </div>
 </nav>
 <nav id="category-nav" class="navbar navbar-dark bg-dark flex-nowrap py-0">
+  <p id="shoppingCartNotification">Produkt zum Warenkorb hinzugefügt!</p>
   <div class="container-fluid flex-nowrap">
     <div class="d-flex flex-nowrap flex-grow-0 w-100">
       <ul id="category-ul" class="navbar-nav d-flex justify-content-evenly flex-row flex-nowrap w-75 mx-auto float-end mb-2 mb-lg-0">

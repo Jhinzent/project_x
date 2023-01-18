@@ -67,11 +67,21 @@
 }
 
 #comment{
-    border: 1px solid;
-    border-color: #9c9c9c;
+    border: 2px solid;
+    border-color: #a7a7a7;
     border-radius: 2px;
     margin-bottom: 2%;
     padding: 2%;
+}
+
+#commentOneUser{
+    border: 2px solid;
+    border-color: #a7a7a7;
+    border-radius: 2px;
+    margin-bottom: 2%;
+    padding: 2%;
+
+    background-color: aqua;
 }
 
 #commentForm textarea{
