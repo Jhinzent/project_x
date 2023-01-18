@@ -1,35 +1,46 @@
 {% extends 'base.html' %}
+{% load hash %}
 {% load static %}
 
 {% block css %}
     <link rel="stylesheet" href="{% static '/css/chat.css' %}" type="text/css">
+    <link rel="stylesheet" href="{% static '/css/chat/inbox.css' %}" type="text/css">
 {% endblock %}
 
 {% block content %}
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 p-5">
-                <h3>Deine Nachrichten</h3>
-            </div>
+<div id="background">
+    <div class="container inbox-container">
+        <div id="inner-container">
+        <div>
+            <h2>Deine Nachrichten</h2>
         </div>
-        <div class="row">
-            <div class="col-md-12 p-5">
-                <form method="GET" action="{% url 'create-thread' %}">
-                    <button class="btn btn-light p-3" type="submit">Neuer Chat</button>
-                </form>
-            </div>
+        <div id="inbox-body">
+        <div>
+            <form method="GET" action="{% url 'create-thread' %}">
+                <button class="new-chat" type="submit"><span>Neuer Chat</span><span>+</span></button>
+            </form>
         </div>
-        {% for thread in threads.all %}
-            <div class="row mb-3">
-                <div class="card col-md-12 p-5 shadow-sm">
+            <div class="chats-container mb-3">
+                {% for thread in threads.all %}
+                <a href="{% url 'thread' thread.pk %}" class="shadow-sm chats">
                     {% if thread.receiver == request.user %}
-                        <h5>{{ thread.user.username }}</h5>
+                        <img class="profile-picture" src="{{ thread.user.profile_picture.url }}">
+                        <div>
+                            <h5>{{ thread.user.username }}</h5>
+                            <p>{{ last_messages|hash:thread.pk }}</p>
+                        </div>
                     {% else %}
-                        <h5>{{ thread.receiver.username }}</h5>
+                        <img class="profile-picture" src="{{ thread.receiver.profile_picture.url }}">
+                        <div>
+                            <h5>{{ thread.receiver.username }}</h5>
+                            <p>{{ last_messages|hash:thread.pk }}</p>
+                        </div>
                     {% endif %}
-                    <a class="stretched-link" href="{% url 'thread' thread.pk %}"></a>
-                </div>
+                </a>
+                {% endfor %}
             </div>
-        {% endfor %}
+        </div>
+        </div>
     </div>
+</div>
 {% endblock content %}

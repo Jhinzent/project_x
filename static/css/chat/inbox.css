@@ -1,0 +1,93 @@
+h2 {
+    font-size: 23px;
+}
+
+#background{
+    background-image: url("/static/img/background.png");
+    padding: 20px;
+}
+
+.inbox-container {
+    margin: 1.5rem auto;
+    width: 190rem;
+    padding: 1.5%;
+    background-color: rgba(224, 224, 224, 0.664);
+    border-radius: 5px;
+}
+
+#inner-container {
+    background-color: rgb(255, 255, 255);
+    border-radius: 7px;
+    padding: 2%;
+    width: 100%;
+}
+
+.new-chat {
+    position: relative;
+    margin: 0.3rem 0 1rem 0;
+    height: 40px;
+    width: 120px;
+    background-color: #212121;
+    color: #7ce3ef;
+    border-radius: 7px;
+}
+
+.new-chat > span:last-of-type {
+    position: absolute;
+    top: -7.6%;
+    right: 6%;
+    font-size: 25px;
+}
+
+.new-chat > span:first-of-type {
+    float: left;
+}
+
+.chats-container {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.8rem;
+    margin: 1rem auto 0 auto;
+    width: 99%;
+}
+
+.chats {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    text-decoration: none;
+    border-radius: 3px;
+    color: black;
+    border: 1px solid rgba(200, 200, 200, 100%);
+    padding: 0;
+    height: 6.2rem;
+}
+
+.chats > div {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.9rem;
+    margin: 0 0 0.9rem 0.7rem;
+    overflow: hidden;
+}
+
+.chats > div > * {
+    margin: 0;
+}
+
+.chats > div > p {
+    color: rgb(80, 80, 80);
+    white-space: nowrap;
+    font-size: 16px;
+}
+
+.chats:hover {
+    color: black;
+    box-shadow: inset 0px 0px 10px 1px rgba(100,100,100,0.26) !important;
+}
+
+.profile-picture {
+    width: 5rem;
+    height: 5rem;
+    margin: 0 0 0 0.7rem;
+}
