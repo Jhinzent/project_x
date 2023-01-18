@@ -1,7 +1,7 @@
 .carousel-item img {
     object-fit: cover;
     object-position: center;
-    height: 55vh;
+    height: 40vh;
     overflow: hidden;
 }
 
@@ -315,7 +315,7 @@ a {
 
 #carousel {
     background-color: rgba(224, 224, 224, 0.75);
-    margin: 2rem 0 0 0;
+    /* margin: 2rem 0 0 0; */
 }
 
 #carousel h4 {
@@ -351,3 +351,9 @@ a {
     margin: 0 auto 0 auto;
 }
 
+/* seperator */
+
+#seperator {
+    background-color: rgba(196, 196, 196, 0.864);
+    height: 10px;
+}

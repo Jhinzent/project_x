@@ -36,22 +36,19 @@
 
 {% block content %}
 
+    {% if user.is_superuser %}
     <div id="admin-buttons">
-        {% if user.is_superuser %}
         <div>
             <a href="{% url 'myuser-list' %}">Alle User</a>
-        </div>
-        {% endif %}
-        {% if user.is_authenticated %}
-        <div>
             <a href="{% url 'product-list' %}">Alle Produkte</a>
         </div>
-        {% endif %}
     </div>
+    {% endif %}
 
+    <!-- <div id="seperator">&nbsp;</div> -->
 
 <div id="carousel">
-    <div id="carouselExampleControls" class="carousel slide mx-auto mt-4 w-50" data-bs-ride="carousel">
+    <div id="carouselExampleControls" class="carousel slide mx-auto mt-6 w-50" data-bs-ride="carousel">
         <div class="carousel-indicators">
     <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
     <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
@@ -113,7 +110,7 @@
 </div>
     </div>
 
-<h2 id="category-head">Kategorien</h2>
+<!-- <h2 id="category-head">Kategorien</h2>
 <div id="categories">
     <div>
         <div id="beauty"></div>
@@ -259,5 +256,5 @@
             </div>
         </a>
     </div>
-</div>
+</div> -->
 {% endblock %}
