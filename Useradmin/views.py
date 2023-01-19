@@ -1,7 +1,9 @@
+from django.contrib import messages
 from django.contrib.auth import (
-    login as auth_login,
+    login as auth_login, authenticate, login,
 )
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.views import LoginView
 from django.http import HttpResponseRedirect
 from django.shortcuts import render, redirect
@@ -61,7 +63,7 @@ def login_request(request):
                                                        "validation_error": login_error()})
 
 
-def loginerror():
+def login_error():
     return (
         "Dein Username oder Passwort ist falsch."
     )
