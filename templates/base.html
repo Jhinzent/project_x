@@ -23,7 +23,8 @@
 {% block add-button %}{% endblock %}
 {% if user.is_authenticated %}
     <div id="currency">
-        <div><i class="fa-solid fa-coins fa-xl mx-2"></i></div>
+        <img src="/static/img/currencyBackground.png" alt="currency Background" height="170px" width="170px">
+        <div><img src="/static/img/coin.png" alt="coin" height="50px" width="50px"></div>
         <div><span class="amount me-2">{{ user.points }}</span></div>
     </div>
 {% endif %}
