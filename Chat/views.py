@@ -5,7 +5,6 @@ from Chat.forms import ThreadForm, MessageForm
 from Chat.models import ThreadModel, MessageModel
 from Useradmin.models import MyUser
 
-
 class CreateThread(View):
     def get(self, request, *args, **kwargs):
         form = ThreadForm()
@@ -39,8 +38,21 @@ class CreateThread(View):
 class ListThreads(View):
     def get(self, request, *args, **kwargs):
         threads = ThreadModel.objects.filter(Q(user=request.user) | Q(receiver=request.user))
+
+        last_messages = dict();
+        for thread in threads:
+            thread_pk = thread.pk
+            message_list = MessageModel.objects.filter(thread__pk__contains=thread_pk)
+
+            last_message = message_list.last().body
+            if len(last_message) > 100:
+                last_message = last_message[0:100] + "..."
+
+            last_messages[thread_pk] = last_message
+
         context = {
-            'threads': threads
+            'threads': threads,
+            'last_messages': last_messages
         }
         return render(request, 'inbox.html', context)
 

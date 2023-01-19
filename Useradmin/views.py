@@ -1,7 +1,9 @@
+from django.contrib import messages
 from django.contrib.auth import (
-    login as auth_login,
+    login as auth_login, authenticate, login,
 )
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.views import LoginView
 from django.http import HttpResponseRedirect
 from django.shortcuts import render, redirect
@@ -41,14 +43,30 @@ def get_pw_validation_error():
     )
 
 
-class MyLoginView(LoginView):
-    template_name = 'registration/login.html'
+def login_request(request):
+    if request.method == "POST":
+        form = AuthenticationForm(request, data=request.POST)
+        if form.is_valid():
+            username = form.cleaned_data.get('username')
+            password = form.cleaned_data.get('password')
+            user = authenticate(username=username, password=password)
+            if user is not None:
+                login(request, user)
+                messages.info(request, f"You are now logged in as {username}.")
+                return redirect("home")
+            else:
+                messages.error(request, "Invalid username or password.")
+        else:
+            messages.error(request, "Invalid username or password.")
+    form = AuthenticationForm()
+    return render(request, 'registration/login.html', {"login_form": form,
+                                                       "validation_error": login_error()})
 
-    def form_valid(self, form):
-        """Security check complete. Log the user in. PERFORM CUSTOM CODE."""
-        auth_login(self.request, form.get_user())
-        form.get_user().execute_after_login()
-        return HttpResponseRedirect(self.get_success_url())
+
+def login_error():
+    return (
+        "Dein Username oder Passwort ist falsch."
+    )
 
 
 def my_user_list_view(request):
