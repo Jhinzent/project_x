@@ -50,8 +50,10 @@
                 <a id="loginbtn" class="form-rounded" href="{% url 'login' %}">Einloggen</a>
             </li>
             {% endif %}
+            {% if user.is_authenticated %}
           <li class="nav-item" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Nachrichten">
           <a class="nav-link" href="{% url 'list-threads' %}"><i class="fa-solid fa-message fa-lg mx-2"></i></a>
+          {% endif %}
         </li>
             {% if user.is_authenticated %}
         <li class="nav-item" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Profil">
@@ -61,6 +63,7 @@
             {% if user.is_authenticated %}
         <li id="warenkorb" class="nav-item me-5" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Warenkorb">
           <a class="nav-link" href="{% url 'shopping-cart-show' %}"><i class="fa-solid fa-cart-shopping fa-lg"></i>
+            
 
                 {% if request.user.count_shopping_cart_items >= 1 %}
             <span>{{ request.user.count_shopping_cart_items }}</span>
