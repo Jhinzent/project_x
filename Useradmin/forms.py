@@ -7,7 +7,7 @@ class MySignUpForm(UserCreationForm):
 
     def __init__(self, *args, **kwargs):
         super(MySignUpForm, self).__init__(*args, **kwargs)
-        YEARS = [x for x in range(1940, 2022)]
+        YEARS = [x for x in range(1940, 2024)]
         self.fields['date_of_birth'].widget = forms.SelectDateWidget(years=YEARS)
 
     class Meta:
@@ -21,7 +21,7 @@ class MyUserEditForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super(MyUserEditForm, self).__init__(*args, **kwargs)
-        YEARS = [x for x in range(1940, 2022)]
+        YEARS = [x for x in range(1940, 2024)]
         self.fields['date_of_birth'].widget = forms.SelectDateWidget(years=YEARS)
 
     class Meta:

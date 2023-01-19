@@ -39,7 +39,8 @@ def signup(request):
 
 def get_pw_validation_error():
     return _(
-        "Dein Passwort muss mindestens acht Buchstaben haben und darf nicht nur aus Zahlen bestehen. Es darf deinem Benutzernamen nicht zu sehr ähneln und darf nicht zu verbreitet sein."
+        "Dein Passwort muss mindestens acht Buchstaben haben und darf nicht nur aus Zahlen bestehen. Es darf deinem "
+        "Benutzernamen nicht zu sehr ähneln und darf nicht zu verbreitet sein. "
     )
 
 
