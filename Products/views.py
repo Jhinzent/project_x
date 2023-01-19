@@ -12,6 +12,11 @@ from Products.models import Product
 def productListView(request, **kwargs):
     category = None
     search = None
+
+    shoppingcarts = ShoppingCart.objects.filter(myuser=request.user)
+    shoppinggcart = shoppingcarts.first()
+    shoppingcart_items = ShoppingCartItem.objects.filter(shopping_cart=shoppinggcart)
+
     try:
         category = kwargs['category']
     except KeyError:
@@ -19,13 +24,25 @@ def productListView(request, **kwargs):
 
     if(category):
         products = Product.objects.filter(type=category.replace('andsign', '&'), is_sold=False)
+        for product in products:
+            if not shoppingcart_items is None:
+                if shoppingcart_items.filter(product=product):
+                    products = Product.objects.filter(type=category.replace('andsign', '&'), is_sold=False).exclude(id=product.id)
     else:
         if request.GET.get('searched'):
             search = request.GET.get('searched')
             print("hier" + search)
             products = Product.objects.filter(title__contains=search, is_sold=False)
+            for product in products:
+                if not shoppingcart_items is None:
+                    if shoppingcart_items.filter(product=product):
+                        products = Product.objects.filter(title__contains=search, is_sold=False).exclude(id=product.id)
         else:
             products = Product.objects.filter(is_sold=False)
+            for product in products:
+                if not shoppingcart_items is None:
+                    if shoppingcart_items.filter(product=product):
+                        products = Product.objects.filter(is_sold=False).exclude(id=product.id)
 
     page_num = request.GET.get('page', 1)
     print(page_num);
@@ -100,7 +117,7 @@ def product_detail(request, **kwargs):
             print(request.user)
             print(product)
             # return redirect('product-detail', kwargs['pk'])
-            return redirect('product-list')
+            return redirect('home')
     else:
         product_id = kwargs['pk']
         product = Product.objects.get(id=product_id)
