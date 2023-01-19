@@ -3,26 +3,28 @@
 
 {% block css %}
     <link rel="stylesheet" href="{% static '/css/chat.css' %}" type="text/css">
+    <link rel="stylesheet" href="{% static '/css/chat/create-thread.css' %}" type="text/css">
 {% endblock %}
 
 {% block content %}
-    <div class="container">
-        <div class="row mt-5">
-            <div class="col-md-3 col-sm-6">
-                <a href="{% url 'list-threads' %}" class="btn btn-light">Zurück zu allen Nachrichten</a>
-            </div>
+<div id="background">
+    <div id="inner-container">
+    <div id="create-thread-container">
+        <div id="back-button">
+            <a href="{% url 'list-threads' %}" class="btn btn-light"><img src="{% static 'img/chat/turn-left.png' %}">Zurück zu allen Nachrichten</a>
         </div>
-        <div class="row justify-content-center mt-5">
-            <div class="col-md-5 col-sm-12">
-                <h5>Starte einen neuen Chat</h5>
-            </div>
-        </div>
-        <div class="row justify-content-center mt-3 mb-5">
-            <div class="col-md-5 col-sm-12">
+        <div id="create-body">
+            <h5>Starte einen neuen Chat</h5>
+
+            <div id="form-body">
                 <form method="POST">
                     {% csrf_token %}
                     <p>Wem willst du schreiben? Gib hier den Benutzernamen ein.</p>
-                    {{ form.as_p }}
+                    <p>
+                        {{ form.username_receiver.errors }}
+                        {{ form.username_receiver }}
+                        <span class="focus-border"></span>
+                    </p>
                     <div class="d-grid gap-2">
                         <button type="submit" class="btn btn-success mt-3">Weiter</button>
                     </div>
@@ -30,4 +32,6 @@
             </div>
         </div>
     </div>
+    </div>
+</div>
 {% endblock content %}
