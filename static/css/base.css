@@ -260,29 +260,36 @@ nav ul {
     width: 100%;
 }
 
+/* Currency */
+
 #currency {
     position: fixed;
     display: flex;
     flex-direction: row;
-    padding: 0 1% 0 0;
     top: 67px;
     right: 0;
     z-index: 2;
-    background-color: #212121;
 }
 
 #currency div:first-of-type {
-    position: relative;
-    top: 7px;
+    position: absolute;
+    top: 63px;
+    left: 10px
 }
 
 #currency div:last-of-type {
-    margin: 0 0 0 4%;
+    position: absolute;
+    top: 62px;
+    right: 5px;
 }
 
 #currency span,
 #currency i {
     color: #7ce3ef;
+}
+
+#currency span{
+    font-size: 2em;
 }
 
 #category-nav a {
