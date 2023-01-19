@@ -56,7 +56,7 @@
                         </table>
                         <button type="submit" name="empty" id="emptyCart"><b>Warenkorb leeren</b></button>
                     </div>
-                    {% if balance > 0 %}
+                    {% if balance >= 0 %}
                         <button type="submit" name="pay" id="payButton"><b>Zahlen</b></button>
                     {% else %}
                         <div id="cannotPayDiv">
