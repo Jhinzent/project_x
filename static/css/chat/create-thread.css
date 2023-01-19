@@ -1,0 +1,102 @@
+#background{
+    background-image: url("/static/img/background.png");
+    padding: 20px;
+}
+
+#inner-container {
+    width: 35rem;
+    height: 28rem;
+    margin: 1rem auto;
+    padding: 1.5%;
+    background-color: rgba(224, 224, 224, 0.664);
+    border-radius: 5px;
+}
+
+#create-thread-container {
+    position: relative;
+    background-color: rgb(255, 255, 255);
+    border-radius: 7px;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#create-body {
+    position: absolute;
+    top: 66%;
+    left: 50%;
+    display: flex;
+    width: fit-content;
+    margin: 0;
+    transform: translate(-50%, -66%);
+    align-items: center;
+    flex-direction: column;
+}
+
+#form-body > form > p:last-of-type {
+    width: 80%;
+    margin: 0 auto;
+    position: relative;
+}
+
+#form-body > form > p:last-of-type > input {
+    width: 100%;
+    padding: 5px 0;
+    text-align: center;
+    border: 0;
+    border-top-style: hidden;
+    border-right-style: hidden;
+    border-left-style: hidden;
+    border-bottom: 1px solid rgb(100, 100, 100);
+    border-bottom-style: groove;
+    background-color: rgb(247, 247, 247);
+    transition: border-bottom 0.4s;
+}
+
+#form-body > form > p:last-of-type > input ~ .focus-border {
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: #3399FF;
+    transition: 0.4s;
+}
+
+#form-body > form > p:last-of-type > input:focus ~ .focus-border {
+    width: 100%;
+    transition: 0.4s;
+    left: 0;
+}
+
+#form-body > form > p:last-of-type > input:focus {
+    outline: none;
+    border-bottom: 1px solid rgb(200, 200, 200);
+}
+
+#form-body > form > p:last-of-type > input::placeholder {
+    color: rgba(160, 160, 160, 1);
+    font-size: 17px;
+}
+
+#form-body > form > p:first-of-type {
+    white-space: nowrap;
+}
+
+#form-body > form > * {
+    margin: 1.9rem 0;
+}
+
+#back-button > a > img {
+    margin: 0 0.35rem 0 0;
+    width: 14px;
+    height: 14px;
+    color: rgb(190, 190, 190);
+    transform: translateY(-16%);
+}
+
+#back-button > a {
+    font-size: 14px;
+    padding: 1.3%;
+    color: rgb(90, 90, 90);
+}

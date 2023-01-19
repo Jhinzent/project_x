@@ -9,7 +9,7 @@ from Shoppingcart.models import ShoppingCart
 
 class MyUser(AbstractUser):
     date_of_birth = models.DateField()
-    points = models.IntegerField(default=100)
+    points = models.IntegerField(default=20)
     profile_picture = models.ImageField(upload_to='profile_pictures/', default='profile_pictures/standard.png')
 
     def count_shopping_cart_items(self):
