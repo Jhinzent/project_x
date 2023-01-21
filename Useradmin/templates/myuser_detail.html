@@ -42,6 +42,12 @@
                         <td><div class="rightRow">{{ that_one_user.email }}</div></td>
                     </tr>
                     </table>
+                <div>
+                    <a href="{% url 'thread' thread.pk %}">
+                        {% csrf_token %}
+                        <button class="button">Nachricht schreiben</button>
+                    </a>
+                </div>
             </div>
         </div>
         <div id="wrapperEditAndComments">
@@ -110,7 +116,7 @@
                 </a>
                 {% endif %}
                 {% if author != that_one_user and user.is_authenticated %}
-                <h3 id="postCommentHeader">Gib ein Kommentar zum Profil von {{ that_one_user }} ab</h3>
+                <h3 id="postCommentHeader">Gib einen Kommentar zum Profil von {{ that_one_user }} ab</h3>
                 <form id="commentForm" method="POST">
                     {% csrf_token %}
                     <textarea name="text" cols="45" rows="6" maxlength="500" id="id_text" data-dashlane-rid="f1a8bf994d4e545b"></textarea>
