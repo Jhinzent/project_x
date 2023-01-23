@@ -150,3 +150,7 @@ def vote(request, pk: str, up_or_down: str):
         comment.vote(author, up_or_down)
 
     return redirect('myuser-detail', pk=userprofile_id)
+
+
+def datenschutz(request):
+    return render(request, 'datenschutz.html', {})

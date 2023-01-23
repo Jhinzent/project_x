@@ -69,7 +69,7 @@
                 {% endif %}
 
                 {% for comment in comments %}
-                    {% if that_one_user.username == comment.author.username %}
+                    {% if user.id == comment.author.id %}
                     <div id="commentOneUser">
                         <b style="color: darkgreen">{{ comment.author.username }} an dem {{ comment.timestamp }}</b><br>
                         {{ comment.text }}<br><br>
