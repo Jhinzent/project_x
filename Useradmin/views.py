@@ -10,7 +10,11 @@ from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
 from django.views import generic
 from django.views.generic import UpdateView
-from django.views.generic.base import TemplateView
+from django.views.generic.base import TemplateView, View
+
+from Chat.forms import ThreadForm
+from Chat.models import ThreadModel
+from Chat.views import CreateThread
 from .filters import MyUserFilter
 from .forms import MySignUpForm, MyUserEditForm, CommentForm
 from .models import MyUser, Comment
@@ -96,10 +100,20 @@ def myuser_detail(request, **kwargs):
             print(form.errors)
 
     comments = Comment.objects.filter(userprofile=myuser)
+
+    if ThreadModel.objects.filter(user=request.user, receiver=myuser).exists():
+        thread = ThreadModel.objects.filter(user=request.user, receiver=myuser)[0]
+        print('in if (thread, user, receiver: ', thread, request.user, myuser)
+    else:
+        thread = ThreadModel(user=request.user, receiver=myuser)
+        thread.save()
+        print('in else (thread, user, receiver: ', thread, request.user, myuser)
+
     context = {'that_one_user': myuser,
                'comments': comments,
                'comment_form': CommentForm,
-               'author': author}
+               'author': author,
+               'thread': thread}
     return render(request, 'myuser_detail.html', context)
 
 
