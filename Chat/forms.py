@@ -6,4 +6,4 @@ class ThreadForm(forms.Form):
 
 
 class MessageForm(forms.Form):
-    message = forms.CharField(label='', max_length=1000)
+    message = forms.CharField(label='', max_length=1000, widget=forms.TextInput(attrs={'placeholder': 'Schreibe eine Nachricht'}))

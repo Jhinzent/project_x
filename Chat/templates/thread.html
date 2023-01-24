@@ -3,53 +3,75 @@
 
 {% block css %}
     <link rel="stylesheet" href="{% static '/css/chat.css' %}" type="text/css">
+    <link rel="stylesheet" href="{% static '/css/chat/thread.css' %}" type="text/css">
 {% endblock %}
 
 {% block content %}
-    <div class="col-md-3 col-sm-6">
-        <a href="{% url 'list-threads' %}" class="btn btn-light">Zurück zu deinen Nachrichten</a>
+    <div id="background">
+        <div id="inner-container">
+            <div id="thread-container">
+    <div id="back-button">
+            <a href="{% url 'list-threads' %}" class="btn"><img src="{% static 'img/chat/turn-left.png' %}">Zurück zu allen Nachrichten</a>
     </div>
-    <div class="container">
-        <div class="row">
-            <div class="card col-md-12 mt-5 p-3 shadow-sm">
+    <div class="">
+            <div id="head">
                 {% if thread.receiver == request.user %}
-                    <h5>{{ thread.user.username }}</h5>
+                        <a href="{% url 'myuser-detail' thread.user.id %}">
+                            <div class="user-info">
+                            <img class="profile-picture" src="{{ thread.user.profile_picture.url }}">
+                            <h5>{{ thread.user.username }}</h5>
+                                </div>
+                        </a>
                 {% else %}
+                    <a href="{% url 'myuser-detail' thread.receiver.id %}">
+                        <div class="user-info">
+                        <img class="profile-picture" src="{{ thread.receiver.profile_picture.url }}">
                         <h5>{{ thread.receiver.username }}</h5>
+                            </div>
+                    </a>
                 {% endif %}
             </div>
-        </div>
         {% if message_list.all.count == 0 %}
-            <div class="row my-5">
-                <div class="col-md-12">
-                    <p class="empty-text">Noch keine Nachrichten</p>
-                </div>
+            <div>
+                <p class="empty-text">Noch keine Nachrichten</p>
             </div>
         {% endif %}
-        {% for message in message_list %}
-            <div class="row">
-                <div class="col-md-12 my-1">
+            <div id="message-container">
+                {% for message in message_list %}
                     {% if message.sender_user == request.user %}
-                        <div class="sent-message my-3">
+                        <div class="sent-message message">
                             <p>{{ message.body }}</p>
                         </div>
                     {% elif message.receiver_user == request.user%}
-                        <div class="received-message my-3">
+                        <div class="received-message message">
                             <p>{{ message.body }}</p>
                         </div>
                     {% endif %}
-                </div>
+                {% endfor %}
             </div>
-        {% endfor %}
-        <div class="row">
-            <div class="card col-md-12 p-3 shadow-sm">
-                <form method="POST" action="{% url 'create-message' thread.pk %}" enctype="multipart/form-data">
-                    {% csrf_token %}        {{ form.as_p }}
-                    <div class="d-grid gap-2 mt-3">
-                        <button class="btn btn-light" type="submit">Senden</button>
+        <div id="form-container">
+                <form id="form" method="POST" action="{% url 'create-message' thread.pk %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+                        {{ form.message.errors }}
+                    <div id="input-container">
+                        {{ form.message }}
+                        <span class="focus-bg"></span>
                     </div>
+
+                        <button class="btn" type="submit">Senden</button>
                 </form>
-            </div>
         </div>
     </div>
+        </div>
+        </div>
+    </div>
+    <script>
+    function updateScroll() {
+        var element = document.getElementById("message-container");
+        element.scrollTop = element.scrollHeight;
+    }
+
+    document.documentElement.scrollTop = document.documentElement.scrollHeight;
+    updateScroll();
+    </script>
 {% endblock content %}
