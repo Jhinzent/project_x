@@ -42,12 +42,16 @@
                         <td><div class="rightRow">{{ that_one_user.email }}</div></td>
                     </tr>
                     </table>
+                {% if that_one_user.id != user.id %}
                 <div>
+                    {% if that_one_user.id != user.id %}
                     <a href="{% url 'thread' thread.pk %}">
                         {% csrf_token %}
                         <button class="button">Nachricht schreiben</button>
                     </a>
+                    {% endif %}
                 </div>
+                {% endif %}
             </div>
         </div>
         <div id="wrapperEditAndComments">
@@ -68,7 +72,8 @@
                     {% endif %}
                 {% endif %}
 
-                {% for comment in comments %}
+                <div id="commentScrollContainer">
+                    {% for comment in comments %}
                     {% if user.id == comment.author.id %}
                     <div id="commentOneUser">
                         <b style="color: darkgreen">{{ comment.author.username }} an dem {{ comment.timestamp }}</b><br>
@@ -98,7 +103,8 @@
                         </a>
                     </div>
                     {% endif %}
-                {% endfor %}
+                    {% endfor %}
+                </div>
             </div>
             <div id="editLogoutContent">
                 {% if that_one_user.id == user.id %}

@@ -24,13 +24,6 @@ class ProductTestCase(TestCase):
         self.assertIsNotNone(auto.product_picture)
         self.assertIs(auto.product_picture.__class__, ImageFieldFile)
 
-    #TODO attrs must be set to required
-    #def test_product_is_not_created_without_required_attrs(self):
-        # required attributes should be: title, type, description, product_picture
-        #auto2 = Product.objects.get(title="WeißerVWGolf")
-
-        #self.assertIsNone(auto2)
-
     def test_edit_product_post_has_status_code_OK(self):
         Product.objects.get(title="SchwarzerVWGolf")
         url = reverse('product-edit', args=[1])
