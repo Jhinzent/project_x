@@ -5,6 +5,7 @@ from Chat.forms import ThreadForm, MessageForm
 from Chat.models import ThreadModel, MessageModel
 from Useradmin.models import MyUser
 
+
 class CreateThread(View):
     def get(self, request, *args, **kwargs):
         form = ThreadForm()
@@ -38,17 +39,44 @@ class CreateThread(View):
 class ListThreads(View):
     def get(self, request, *args, **kwargs):
         threads = ThreadModel.objects.filter(Q(user=request.user) | Q(receiver=request.user))
-
-        last_messages = dict();
+        last_messages = dict()
         for thread in threads:
             thread_pk = thread.pk
             message_list = MessageModel.objects.filter(thread__pk__contains=thread_pk)
-
-            last_message = message_list.last().body
-            if len(last_message) > 100:
-                last_message = last_message[0:100] + "..."
+            if message_list.last() is None:
+                tmp_message = MessageModel(
+                         thread=thread,
+                         sender_user=request.user,
+                         receiver_user=thread.receiver,
+                         body="")
+                tmp_message.save()
+                last_message = tmp_message.body
+            else:
+                last_message = message_list.last().body
+                if len(last_message) > 100:
+                    last_message = last_message[0:100] + "..."
 
             last_messages[thread_pk] = last_message
+            #last_message = MessageModel(
+            #     thread=thread,
+            #     sender_user=request.user,
+            #     receiver_user=thread.receiver,
+            #     body="")
+            #
+            # message_list = MessageModel.objects.filter(thread__pk__contains=thread_pk)
+            #
+            # for message in message_list:
+            #     if not message:
+            #         print('no message')
+            #         last_message.save()
+            #         last_message = last_message.body
+            #
+            #     else:
+            #         last_message = message_list.last().body
+            #         if len(last_message) > 100:
+            #             last_message = last_message[0:100] + "..."
+            #
+            # last_messages[thread_pk] = last_message
 
         context = {
             'threads': threads,
