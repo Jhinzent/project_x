@@ -43,10 +43,12 @@
                     </tr>
                     </table>
                 <div>
+                    {% if that_one_user.id != user.id %}
                     <a href="{% url 'thread' thread.pk %}">
                         {% csrf_token %}
                         <button class="button">Nachricht schreiben</button>
                     </a>
+                    {% endif %}
                 </div>
             </div>
         </div>
