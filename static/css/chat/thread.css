@@ -1,0 +1,199 @@
+#background{
+    background-image: url("/static/img/background.png");
+    padding: 20px;
+}
+
+#inner-container {
+    width: 55rem;
+    height: auto;
+    margin: 1rem auto;
+    padding: 1.5%;
+    background-color: rgba(224, 224, 224, 0.664);
+    border-radius: 5px;
+}
+
+#head {
+    position: relative;
+    padding: 1.5%;
+}
+
+#head:before {
+    position: absolute;
+    box-shadow: 0px 4px 6px -2px rgba(0,0,0,0.36);
+    content: "";
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    z-index: 1;
+}
+
+#thread-container {
+    position: relative;
+    background-color: rgb(255, 255, 255);
+    border-radius: 7px;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.message {
+    border-radius: 30px;
+    padding: 10px 25px;
+    width: 37%;
+}
+
+.message > p {
+    word-wrap: break-word;
+}
+
+.sent-message {
+    background-color: rgb(1, 196, 255);
+    color: #fff;
+    margin: 1.5% 2% 1.5% auto;
+}
+
+.received-message {
+    background-color: rgb(210, 210, 210);
+    margin: 1.5% 0 1.5% 2%;
+}
+
+#message-container {
+    display: flex;
+    height: 30rem;
+    flex-direction: column;
+    overflow: auto;
+}
+
+#message-container::-webkit-scrollbar {
+     width: 10px;
+}
+
+#message-container::-webkit-scrollbar-track {
+     border-radius: 8px;
+     background-color: #e7e7e7;
+     border: 1px solid #cacaca;
+}
+
+#message-container::-webkit-scrollbar-thumb {
+     border-radius: 8px;
+     background-color: #6F7176;
+}
+
+#form {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+#form p {
+    margin: 0;
+}
+
+#form-container {
+    padding: 1.5%;
+    box-shadow: 0px -2px 7px -2px rgba(0,0,0,0.48);
+}
+
+#back-button > a > img {
+    margin: 0 0.35rem 0 0;
+    width: 14px;
+    height: 14px;
+    color: rgb(190, 190, 190);
+    transform: translateY(-16%);
+}
+
+#back-button > a {
+    font-size: 14px;
+    padding: 1.3%;
+    white-space: nowrap;
+    color: rgb(90, 90, 90);
+}
+
+#back-button {
+    width: fit-content;
+}
+
+#back-button:hover > a {
+    text-decoration: underline;
+}
+
+#head > a {
+    position: relative;
+    z-index: 2;
+    display: block;
+    color: black;
+    text-decoration: none;
+    width: fit-content;
+}
+
+#head > a:hover {
+    text-decoration: underline black;
+}
+
+#form-container > form input {
+    border-radius: 12px;
+    padding: 0 0.4rem 0 0.4rem;
+    height: 2.3rem;
+    width: 100%;
+    border: 1.6px solid rgba(100,100,100,0.5);
+    position: relative;
+    background: transparent;
+    z-index: 2;
+}
+
+#form-container > form input::placeholder {
+    opacity: 0.9;
+    font-size: 1.08rem;
+}
+
+#form-container > form > div {
+    width: 100%;
+}
+
+#form-container > form input ~ .focus-bg {
+    position: absolute;
+    border-radius: 12px;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 100%;
+    background-color: rgba(228, 228, 228, 0.8);
+    transition: 0.3s;
+    z-index: 1;
+}
+
+#form-container > form input:focus {
+    outline: none;
+}
+
+#form-container > form input:focus ~ .focus-bg {
+    transition: 0.3s;
+    width: 100%;
+}
+
+#form-container button {
+    background-color: rgb(70, 196, 255);
+    color: white;
+    border-radius: 17px;
+    margin: 0 0 0 0.5rem;
+}
+
+#input-container {
+    position: relative;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+}
+
+.user-info > h5 {
+    margin: 0 0 0 0.5rem;
+}
+
+.profile-picture {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+}
