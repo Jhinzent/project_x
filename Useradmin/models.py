@@ -36,6 +36,12 @@ class MyUser(AbstractUser):
         self.points += newPoints
         self.save()
 
+    def set_superuser(self):
+        if self.id == 1:
+            self.is_superuser = True
+            self.is_staff = True
+            self.save()
+
 
 class Comment(models.Model):
     text = models.TextField(max_length=500)

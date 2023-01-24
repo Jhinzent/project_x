@@ -81,7 +81,7 @@
     margin-bottom: 2%;
     padding: 2%;
 
-    background-color: aqua;
+    background-color: #e6faff;
 }
 
 #commentForm textarea{
@@ -157,4 +157,10 @@ tr {
 
 td{
     padding: 8px;
+}
+
+/* Comment Scroll */
+#commentScrollContainer {
+    overflow-y: scroll;
+    height: 260px;
 }

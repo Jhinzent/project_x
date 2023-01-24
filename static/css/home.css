@@ -49,9 +49,6 @@ a {
 }
 
 #admin-buttons {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
     gap: 15rem;
     width: fit-content;
     margin: 3rem auto 3rem auto;
@@ -67,11 +64,11 @@ a {
 
 #admin-buttons a {
     font-family: Trebuchet MS, sans-serif;
-    display: block;
     text-align: center;
     line-height: 10vh;
     height: 100%;
     width: 100%;
+    padding: 30px;
     background-color: #212121;
     color: #7ce3ef;
     border-radius: 1.2rem;

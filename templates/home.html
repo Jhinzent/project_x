@@ -38,10 +38,8 @@
 
     {% if user.is_superuser %}
     <div id="admin-buttons">
-        <div>
-            <a href="{% url 'myuser-list' %}">Alle User</a>
-            <a href="{% url 'product-list' %}">Alle Produkte</a>
-        </div>
+        <a href="{% url 'myuser-list' %}">Alle User</a>
+        <a href="{% url 'product-list' %}">Alle Produkte</a>
     </div>
     {% endif %}
 

@@ -1,0 +1,57 @@
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static '/css/datenschutz.css' %}" type="text/css">
+{% endblock %}
+
+{% block content %}
+<div id="background">
+    <a href="{% url 'home' %}">
+        <button>Zurück zur Homepage</button>
+    </a>
+    <div id="content">
+        <h1>Datenschutzerklärung</h1>
+        <p>
+            Was ist das Ziel unserer Webseite und wann wird ein User oder ein Produkt gesperrt.
+            Wir wollen alles daran setzen, einen sicheren und fairen Marktplatz für unsere Käufer und Verkäufer bereitzustellen. Die Nächten Punkte sollen verdeutlichen wann ein Produkt oder ein User gesperrt wird umso eine sichere Plattform für unsere Nutzer zu schaffen.
+            Ein User Wird Gesperrt wenn er des Öfteren auch nach Ermannung unzulässige Artikel anbietet. Zudem wird ein User gesperrt wenn er seinen Mahnungen nicht nachgeht. Eine Ermahnung gibt es wenn der User sich nicht an die Grundsätze unser Webseite hält.
+        </p>
+        <p>
+            Was darf nicht oder nur unter gewissen Bedingungen verkauft werden auf unsere Webseite.
+            Wir erlauben keine gefälschten Artikel oder unbefugte Kopien in Angeboten bei eBay.
+            Angebote oder Artikel, die zu Verstößen gegen Urheber- oder Markenrechte ermutigen oder Verstöße ermöglichen, sind unzulässig.
+    
+            Nicht jugendfreie Artikel und Angebote mit Sexartikeln müssen in der richtigen Kategorie eingestellt werden und unseren Richtlinien entsprechen.
+    
+            Für die meisten nicht jugendfreien Artikel gelten bestimmte Einschränkungen oder Verbote. Wir überprüfen den Inhalt der Angebotsbeschreibung, die Bilder und Kategorien, um zu bestimmen, ob ein Artikel zulässig ist.
+            Angebote, die Hass, Gewalt oder Diskriminierung fördern oder verherrlichen, sind nicht erlaubt.
+            Elektronischen Geräte, die zum Übertragen oder Empfangen von Signalen verwendet werden, müssen den gesetzlichen Bestimmungen.
+            Gefahrstoffe (z. B. Giftstoffe, Explosivstoffe und gesundheitsschädliche Chemikalien), radioaktive Stoffe, sowie Waren, die gefährliche Stoffe enthalten oder freisetzen können sind auf eBay grundsätzlich verboten.
+            Drogen, Drogenzubehör und drogenähnliche Substanzen sind bei MemoryMarket unzulässig.
+            Es ist verboten, Kleidungsstücke, Ausweise und Gegenstände aus sicherheitsrelevanten Bereichen bei uns anzubieten.
+            Der Handel mit Menschen, menschlichen Körperteilen, menschlichen Überresten oder Artikeln, die Körperteile enthalten, ist nicht erlaubt.
+            Es ist nicht zulässig, private Informationen bei eBay zu verkaufen. Dazu gehören auch Artikel im Zusammenhang mit sozialen Netzwerken sowie Software oder Tools zum Versenden unerwünschter Nachrichten.
+            Unzulässig sind Pflanzen, Pflanzenteile (z.B. Schnittblumen), Früchte und Samen, die aufgrund von Einfuhrbestimmungen verboten sind.
+            Es ist verboten, Artikel anzubieten, die nicht den gesetzlichen Bestimmungen (insbesondere des Produktsicherheitsgesetzes) entsprechen.
+            Haustiere und die meisten lebenden Tiere sind bei uns unzulässig.
+        <p>
+            Der Verkauf oder das Anbieten von Dienstleistungen, die illegal oder sexueller Natur sind oder gegen unsere Allgemeinen Geschäftsbedingungen verstoßen, ist bei uns nicht zulässig.
+            Schusswaffen dürfen aufgrund der strengen gesetzlichen Einschränkungen bei uns nicht eingestellt werden.
+            Der Verkauf von Arzneimitteln und die Erbringung von ärztlichen Leistungen sind gesetzlich streng reguliert.
+            Immaterielle Artikel oder Artikel, deren Erhalt durch die Käufer nicht bestätigt werden kann, sind nicht zulässig.
+            Bei uns ist es nicht gestattet, Artikel anzubieten, die den Nationalsozialismus oder extremistisches und/oder verfassungsfeindliches Gedankengut verherrlichen oder verharmlosen.
+            Angebote, mit gewaltverherrlichenden Artikeln sind verboten.
+        </p>
+        <p>
+            Nicht zulässig sind:
+            von Behörden ausgestellte offizielle Dokumente wie z.B. Ausweise, Reisepässe, Führerscheine, Fahrzeugbriefe, Genehmigungen und Lizenzen
+            Schriftstücke oder andere Unterlagen, die den Anschein erwecken sollen, von einer Behörde ausgestellt worden zu sein, sowie ausgefüllte Antragsformulare für diese Dokumente
+            Dokumente, die den Missbrauch von Titeln oder Berufsbezeichnungen ermöglichen
+            Gültige Kfz-Kennzeichen oder Kennzeichen, die wie gültige Kennzeichen aussehen
+            Artikel, die hauptsächlich dazu dienen sollen, behördliche Dokumente zu ändern oder zu fälschen
+            Behördenstempel
+            User können Produkte melden diese Meldung wird dann an den Admin(uns) weiter geleitet und wir können dann entscheiden ob das Produkt gesperrt wird oder nicht.
+        </p>
+    </div>
+</div>
+{% endblock %}
