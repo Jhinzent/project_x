@@ -44,12 +44,11 @@ class ListThreads(View):
             thread_pk = thread.pk
             message_list = MessageModel.objects.filter(thread__pk__contains=thread_pk)
 
-            if message_list.last():
-                last_message = message_list.last().body
-                if len(last_message) > 100:
-                    last_message = last_message[0:100] + "..."
+            last_message = message_list.last().body
+            if len(last_message) > 100:
+                last_message = last_message[0:100] + "..."
 
-                last_messages[thread_pk] = last_message
+            last_messages[thread_pk] = last_message
 
         context = {
             'threads': threads,
