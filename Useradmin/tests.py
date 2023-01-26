@@ -40,27 +40,21 @@ class VoteTestCase(TestCase):
         self.assertEqual(up_vote.up_or_down, "U")
         self.assertEqual(up_vote.comment, comment)
 
-    # def test_vote_cannot_be_changed(self):
-    #     # vote must be either up or down, cannot be both authored by the same user
-    #     voting = MyUser.objects.get(username="miri")
-    #     commented_on = MyUser.objects.get(username="susi")
-    #     comment = Comment.objects.get(text="ganz schlecht")
-    #     #up_vote = Vote.objects.get(author=voting)
-    #     down_vote = Vote.objects.create(up_or_down="D", userprofile=commented_on, author=voting, comment=comment)
-    #     #down_vote.save()
-    #
-    #     #client = Client()
-    #
-    #     #url = reverse('myuser-comment-vote', args=[MyUser.objects.get(username="susi").pk, "D"])
-    #     #client.post(url, {'up_or_down': 'D', 'userprofile': commented_on, 'author': voting, 'comment': comment})
-    #     #self.assertTrue(mock_function_vote.called)
-    #
-    #
-    #     # make sure the up vote is deleted
-    #     #self.assertIsNone(up_vote)
-    #
-    #     # make sure the vote by this user is an up vote
-    #
-    #     votes_by_voting_for_this_comment = Vote.objects.filter(author=voting, comment=comment)
-    #     #self.assertEqual(votes_by_voting_for_this_comment.up_or_down, "U")
-    #     self.assertEquals(votes_by_voting_for_this_comment, 1)
+    def test_vote_cannot_be_changed(self):
+        # vote must be either up or down, cannot be both authored by the same user
+        voting = MyUser.objects.get(username="miri")
+        commented_on = MyUser.objects.get(username="susi")
+        comment = Comment.objects.get(text="ganz schlecht")
+        #up_vote = Vote.objects.get(author=voting)
+        down_vote = Vote.objects.create(up_or_down="D", userprofile=commented_on, author=voting, comment=comment)
+
+        client = Client()
+        url = reverse('myuser-comment-vote', args=[MyUser.objects.get(username="susi").pk, "D"])
+        client.post(url, {'up_or_down': 'D', 'userprofile': commented_on, 'author': voting, 'comment': comment})
+        url2 = reverse('myuser-comment-vote', args=[MyUser.objects.get(username="susi").pk, "U"])
+        client.post(url2, {'up_or_down': 'U', 'userprofile': commented_on, 'author': voting, 'comment': comment})
+        # make sure the vote by this user is an up vote
+
+        votes_by_voting_for_this_comment = Vote.objects.filter(author=voting, comment=comment)
+
+        self.assertEquals(len(votes_by_voting_for_this_comment), 1)
