@@ -92,6 +92,7 @@
 <h3 class="mt-5 mb-4">Vorgestellte Produkte</h3>
 <div class="product-slider">
     {% for product in random_products %}
+    {% if not product.is_sold %}
     <div>
         <a href="{% url 'product-detail' product.id %}">
             {% if product.product_picture %}
@@ -104,6 +105,7 @@
             </div>
         </a>
     </div>
+    {% endif %}
     {% endfor %}
 </div>
     </div>
