@@ -1,16 +1,21 @@
 from django.test import TestCase
-
-from Chat.models import ThreadModel
+from Chat.models import ThreadModel, MessageModel
 from Useradmin.models import MyUser
+
 
 class ChatTestCase(TestCase):
     def test_thread_is_created(self):
-        # thread is only created if there isn't already a thread with this sender and receiver
-        sender = MyUser.objects.create(username="karl", password="karlchen", email="karl.chen@gmx.de",
+        sender = MyUser.objects.create(username="karli", password="karlchen", email="karl.chen@gmx.de",
                                        date_of_birth="1990-11-10")
-        receiver = MyUser.objects.create(username="susi", password="trivial1", date_of_birth="1990-11-10")
-        thread = ThreadModel(user=sender, receiver=receiver)
-        thread.save()
+        receiver = MyUser.objects.create(username="susie", password="trivial1", date_of_birth="1990-11-10")
+        thread = ThreadModel.objects.create(user=sender, receiver=receiver)
         self.assertIsNotNone(thread)
 
+    def test_message_is_created(self):
+        sender = MyUser.objects.create(username="kalle", password="karlchen", email="karl.chen@gmx.de",
+                                       date_of_birth="1990-11-10")
+        receiver = MyUser.objects.create(username="betty", password="trivial1", date_of_birth="1990-11-10")
+        thread = ThreadModel.objects.create(user=sender, receiver=receiver)
+        message = MessageModel.objects.create(thread=thread, sender_user=sender, receiver_user=receiver, body="Hallo")
+        self.assertIsNotNone(message)
 
