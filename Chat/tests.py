@@ -18,3 +18,4 @@ class ChatTestCase(TestCase):
         thread = ThreadModel.objects.create(user=sender, receiver=receiver)
         message = MessageModel.objects.create(thread=thread, sender_user=sender, receiver_user=receiver, body="Hallo")
         self.assertIsNotNone(message)
+
