@@ -20,9 +20,9 @@ from .forms import MySignUpForm, MyUserEditForm, CommentForm
 from .models import MyUser, Comment
 from django.utils.translation import gettext as _
 
+# @authors: Maren Krumbein
 
 def signup(request):
-    # global validation_error
     if request.method == 'POST':
         form = MySignUpForm(request.POST, request.FILES)
         password1 = request.POST == 'password1'
@@ -31,8 +31,6 @@ def signup(request):
         if form.is_valid():
             form.save()
             return redirect('login')
-        # elif password1 == False:
-        # validation_error = get_pw_validation_error()
     else:
         form = MySignUpForm()
     return render(request, 'signup.html', {
@@ -97,6 +95,7 @@ def myuser_detail(request, **kwargs):
         form = CommentForm(request.POST)
         form.instance.author = author
         form.instance.userprofile = myuser
+        # überprüfe, ob User nicht sein eigenes Profil kommentiert
         if form.is_valid() and form.instance.author != form.instance.userprofile:
             form.save()
         else:
@@ -104,13 +103,13 @@ def myuser_detail(request, **kwargs):
 
     comments = Comment.objects.filter(userprofile=myuser)
 
+    # Finde Thread des Users mit dem User aus diesem Profil, wenn er existiert, sonst erstelle neuen
+    # (Dies ist der zweite mögliche Zugang zu den Nachrichten/Chats - diesmal über die User-Detail-Ansicht)
     if ThreadModel.objects.filter(user=request.user, receiver=myuser).exists():
         thread = ThreadModel.objects.filter(user=request.user, receiver=myuser)[0]
-        print('in if (thread, user, receiver: ', thread, request.user, myuser)
     else:
         thread = ThreadModel(user=request.user, receiver=myuser)
         thread.save()
-        print('in else (thread, user, receiver: ', thread, request.user, myuser)
 
     context = {'that_one_user': myuser,
                'comments': comments,

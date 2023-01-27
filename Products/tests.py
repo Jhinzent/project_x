@@ -6,7 +6,10 @@ from django.test import Client
 from Products.models import Product
 from Useradmin.models import MyUser
 
+# author: Maren Krumbein
 
+
+# Test CRUD Funktionalitäten für die Produkt-Klasse
 class ProductTestCase(TestCase):
     def setUp(self):
         user = MyUser.objects.create(username="karl", password="karlchen", email="karl.chen@gmx.de", date_of_birth="1990-11-10")

@@ -5,7 +5,10 @@ from Chat.forms import ThreadForm, MessageForm
 from Chat.models import ThreadModel, MessageModel
 from Useradmin.models import MyUser
 
+# @author: Maren Krumbein
 
+
+# View zum Erstellen eines Threads (=Chatverlauf) zwischen zwei Usern
 class CreateThread(View):
     def get(self, request, *args, **kwargs):
         form = ThreadForm()
@@ -17,15 +20,17 @@ class CreateThread(View):
     def post(self, request, *args, **kwargs):
         form = ThreadForm(request.POST)
         username = request.POST.get('username_receiver')
-        print('username from POST: ', username)
+
+        # versuche Thread zu erstellen; wenn Exception passiert, gehe zurück zu create-thread Formular
         try:
-            print('in try block')
             receiver = MyUser.objects.get(username=username)
-            print('receiver: ', receiver)
+
+            # überprüfe, ob es den Thread zwischen den spezifizierten Usern schon gibt; wenn ja, leite zu diesem weiter
             if ThreadModel.objects.filter(user=request.user, receiver=receiver).exists():
                 thread = ThreadModel.objects.filter(user=request.user, receiver=receiver)[0]
                 return redirect('thread', pk=thread.pk)
 
+            # wenn nicht, erstelle neuen Thread mit den spezifizierten Usern und leite zu diesem weiter
             if form.is_valid():
                 sender_thread = ThreadModel(user=request.user, receiver=receiver)
                 sender_thread.save()
@@ -36,13 +41,18 @@ class CreateThread(View):
             return redirect('create-thread')
 
 
+# View zum Darstellen der Threads (Chatverläufe mit anderen Usern) eines Users --> dessen Inbox
 class ListThreads(View):
     def get(self, request, *args, **kwargs):
+        # Filtere Threads nach dem im request übergebenen User
         threads = ThreadModel.objects.filter(Q(user=request.user) | Q(receiver=request.user))
         last_messages = dict()
+
+        # stelle letzte gesendete Nachrichten in der Inbox als Vorschau dar
         for thread in threads:
             thread_pk = thread.pk
             message_list = MessageModel.objects.filter(thread__pk__contains=thread_pk)
+            # wenn es noch keine Messages gibt, wird eine leere Nachricht (body='') erstellt
             if message_list.last() is None:
                 tmp_message = MessageModel(
                          thread=thread,
@@ -85,15 +95,17 @@ class ListThreads(View):
         return render(request, 'inbox.html', context)
 
 
+# View zum Erstellen neuer Nachrichten im Thread mit der übergebenen ID (pk)
 class CreateMessage(View):
     def post(self, request, pk, *args, **kwargs):
         thread = ThreadModel.objects.get(pk=pk)
+
+        # Zuordnung der Rollen des Users aus dem request als Sender oder Empfänger der Nachricht
         if thread.receiver == request.user:
             receiver = thread.user
-            print('receiver request.user: ', receiver)
         else:
             receiver = thread.receiver
-            print('receiver thread.receiver: ', receiver)
+
         message = MessageModel(
             thread=thread,
             sender_user=request.user,
@@ -104,6 +116,7 @@ class CreateMessage(View):
         return redirect('thread', pk=pk)
 
 
+# View, der einen einzelnen Thread zwischen zwei Usern darstellt
 class ThreadView(View):
     def get(self, request, pk, *args, **kwargs):
         form = MessageForm()
