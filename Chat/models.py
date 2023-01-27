@@ -1,17 +1,18 @@
-#from datetime import timezone
-
 from django.db import models
 from django.conf import settings
 from django.utils import timezone
 
+# @author: Maren Krumbein
+# Modelle für die Direktnachrichten-Funktionalität (Chat)
 
+# Modell für einen Thread, dh ein Chatverlauf zwischen zwei Personen
 class ThreadModel(models.Model):
-
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='+')
     receiver = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='+')
     has_unread = models.BooleanField(default=False)
 
 
+# Modell für Nachrichten, die in einem spezifischen Thread zwischen zwei Usern versendet werden
 class MessageModel(models.Model):
     thread = models.ForeignKey('ThreadModel', related_name='+', on_delete=models.CASCADE, blank=True, null=True)
     sender_user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='+')

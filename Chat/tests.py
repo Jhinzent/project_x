@@ -2,7 +2,10 @@ from django.test import TestCase
 from Chat.models import ThreadModel, MessageModel
 from Useradmin.models import MyUser
 
+# @author: Maren Krumbein
 
+
+# Teste, dass Thread und Message erfolgreich erstellt werden
 class ChatTestCase(TestCase):
     def test_thread_is_created(self):
         sender = MyUser.objects.create(username="karli", password="karlchen", email="karl.chen@gmx.de",
