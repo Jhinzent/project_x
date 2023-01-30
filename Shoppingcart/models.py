@@ -6,7 +6,7 @@ from django.utils import timezone
 from Products.models import Product
 
 
-class ShoppingCart(models.Model):
+class ShoppingCart(models.Model): # Phillipp
     timestamp = models.DateTimeField(default=timezone.now)
     myuser = models.ForeignKey(settings.AUTH_USER_MODEL,
                                on_delete=models.CASCADE,
@@ -63,7 +63,7 @@ class ShoppingCart(models.Model):
             item.product_owner.save()
 
 
-class ShoppingCartItem(models.Model):
+class ShoppingCartItem(models.Model): # Maren
     # product_id = models.IntegerField()
     # product_name = models.CharField(max_length=100)
     # price = models.IntegerField()

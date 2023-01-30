@@ -7,7 +7,7 @@ from django.contrib.auth.models import AbstractUser
 from Shoppingcart.models import ShoppingCart
 
 
-class MyUser(AbstractUser):
+class MyUser(AbstractUser): #Sandra
     date_of_birth = models.DateField()
     points = models.IntegerField(default=20)
     profile_picture = models.ImageField(upload_to='profile_pictures/', default='profile_pictures/standard.png')
@@ -43,7 +43,7 @@ class MyUser(AbstractUser):
             self.save()
 
 
-class Comment(models.Model):
+class Comment(models.Model): # Phillipp
     text = models.TextField(max_length=500)
     timestamp = models.DateTimeField(auto_now_add=True)
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='%(class)s_author')
@@ -111,7 +111,7 @@ class Comment(models.Model):
         return self.get_comment_prefix() + ' (' + self.author.username + ' / ' + str(self.timestamp) + ')'
 
 
-class Vote(models.Model):
+class Vote(models.Model): # Laura
     VOTE_TYPES = [
         ('U', 'up'),
         ('D', 'down'),

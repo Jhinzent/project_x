@@ -7,7 +7,7 @@ from Useradmin.models import MyUser
 
 # @author: Maren Krumbein
 
-
+# Maren
 # View zum Erstellen eines Threads (=Chatverlauf) zwischen zwei Usern
 class CreateThread(View):
     def get(self, request, *args, **kwargs):
@@ -40,7 +40,7 @@ class CreateThread(View):
         except:
             return redirect('create-thread')
 
-
+# Maren
 # View zum Darstellen der Threads (Chatverläufe mit anderen Usern) eines Users --> dessen Inbox
 class ListThreads(View):
     def get(self, request, *args, **kwargs):
@@ -94,7 +94,7 @@ class ListThreads(View):
         }
         return render(request, 'inbox.html', context)
 
-
+# Laura
 # View zum Erstellen neuer Nachrichten im Thread mit der übergebenen ID (pk)
 class CreateMessage(View):
     def post(self, request, pk, *args, **kwargs):
@@ -115,7 +115,7 @@ class CreateMessage(View):
         message.save()
         return redirect('thread', pk=pk)
 
-
+# Sandra
 # View, der einen einzelnen Thread zwischen zwei Usern darstellt
 class ThreadView(View):
     def get(self, request, pk, *args, **kwargs):

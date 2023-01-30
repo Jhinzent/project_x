@@ -4,7 +4,7 @@ from traitlets import Integer
 
 from Shoppingcart.models import ShoppingCart, ShoppingCartItem
 
-
+#Maren
 def delete_item(request, **kwargs):
     item_id = kwargs['pk']
     # If the request method is POST, delete the item from the database
@@ -24,6 +24,7 @@ def delete_item(request, **kwargs):
         return render(request, 'shopping-cart-item-delete.html', context)
 
 
+#Sandra
 # Login requirement for the view function 'show_shopping_cart'
 @login_required(login_url='/useradmin/login')
 def show_shopping_cart(request):
@@ -77,7 +78,7 @@ def show_shopping_cart(request):
             # Render the shopping cart template with the context variables
             return render(request, 'shopping-cart.html', context)
 
-
+#Maren
 @login_required(login_url='/useradmin/login')
 def pay(request):
     # Get the current user

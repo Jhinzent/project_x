@@ -22,6 +22,8 @@ from django.utils.translation import gettext as _
 
 # @authors: Maren Krumbein
 
+
+#Sandra
 def signup(request):
     if request.method == 'POST':
         form = MySignUpForm(request.POST, request.FILES)
@@ -38,14 +40,14 @@ def signup(request):
         'validation_error': get_pw_validation_error()
     })
 
-
+ # Sandra
 def get_pw_validation_error():
     return _(
         "Dein Passwort muss mindestens acht Buchstaben haben und darf nicht nur aus Zahlen bestehen. Es darf deinem "
         "Benutzernamen nicht zu sehr ähneln und darf nicht zu verbreitet sein. "
     )
 
-
+ # Sandra
 def login_request(request):
     if request.method == "POST":
         form = AuthenticationForm(request, data=request.POST)
@@ -74,7 +76,7 @@ def login_error():
         "Dein Username oder Passwort ist falsch."
     )
 
-
+ # Laura
 def my_user_list_view(request):
     users = MyUser.objects.all()
     template_name = 'myuser_list.html'
@@ -84,7 +86,7 @@ def my_user_list_view(request):
     context = {'users': users, 'filter': myFilter}
     return render(request, template_name, context)
 
-
+ # Sandra
 def myuser_detail(request, **kwargs):
     myuser_id = kwargs['pk']
     myuser = MyUser.objects.get(id=myuser_id)
@@ -118,7 +120,7 @@ def myuser_detail(request, **kwargs):
                'thread': thread}
     return render(request, 'myuser_detail.html', context)
 
-
+# Sandra
 def myuser_edit(request, pk):
     myuser = MyUser.objects.get(id=pk)
     if myuser == request.user:
@@ -136,7 +138,7 @@ def myuser_edit(request, pk):
     context = {'form': form}
     return render(request, 'myuser_edit.html', context)
 
-
+# Laura
 @login_required(login_url='/useradmin/login')
 def vote(request, pk: str, up_or_down: str):
     comment = Comment.objects.get(id=int(pk))
@@ -153,6 +155,6 @@ def vote(request, pk: str, up_or_down: str):
 
     return redirect('myuser-detail', pk=userprofile_id)
 
-
+# Laura
 def datenschutz(request):
     return render(request, 'datenschutz.html', {})

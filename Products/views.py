@@ -8,7 +8,7 @@ from .forms import ProductForm
 
 from Products.models import Product
 
-
+# Phillipp
 # view function to display products in the shopping cart
 def productListView(request, **kwargs):
     # initialize category and search variables
@@ -87,6 +87,7 @@ def productListView(request, **kwargs):
                                                  'size_page_obj': size_page_obj})
 
 
+#Phillipp
 # Definition of the productListViewOwn function
 def productListViewOwn(request):
     # Initialize search to None
@@ -123,7 +124,7 @@ def productListViewOwn(request):
     # Render the product-own.html template with the queryset, search value, and ownProductSize
     return render(request, 'product-own.html', {'ownproduct': ownproduct, 'search': search, 'ownProductSize': ownProductSize})
 
-
+#Phillipp
 # This function implements the view for a list of products that the current user has bought.
 def productListViewBought(request):
     # Initialize the search variable to None
@@ -163,7 +164,7 @@ def productListViewBought(request):
     return render(request, 'product-bought.html',
                   {'boughtproduct': boughtproduct, 'search': search, 'boughtProductSize': boughtProductSize})
 
-
+#Maren
 def product_detail(request, **kwargs):
 
     # Check if the request method is POST
@@ -236,7 +237,7 @@ def product_detail(request, **kwargs):
         return render(request, 'product-detail.html', context)
 
 
-
+#Sandra
 class ProductCreateView(CreateView):
     model = Product
     form_class = ProductForm
@@ -247,7 +248,7 @@ class ProductCreateView(CreateView):
         form.instance.myuser = self.request.user
         return super().form_valid(form)
 
-
+#Laura
 def product_delete(request, **kwargs):
     product_id = kwargs['pk']
     if request.method == 'POST':
@@ -260,7 +261,7 @@ def product_delete(request, **kwargs):
         context = {'that_one_product': that_one_product_in_my_function_based_view}
         return render(request, 'product-delete.html', context)
 
-
+#Maren
 def product_edit(request, pk):
     product = Product.objects.get(id=pk)
     if product.myuser == request.user:
@@ -277,7 +278,7 @@ def product_edit(request, pk):
     context = {'form': form}
     return render(request, 'product-edit.html', context)
 
-
+#Phillipp
 def add_item(request, pk):
     if request.method == "POST":
         if "addShoppingCart" in request.POST:
