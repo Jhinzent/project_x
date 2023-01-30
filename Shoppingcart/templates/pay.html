@@ -1,4 +1,4 @@
-{% extends 'home.html' %}
+{% extends 'base.html' %}
 {% load static %}
 
 {% block title %}Zahlung{% endblock %}
@@ -8,20 +8,24 @@
     <link rel="stylesheet" href="{% static '/css/shoppingcart/shopping-cart-pay.css' %}" type="text/css">
 {% endblock %}
 
+<!-- Author: Vinzent -->
 {% block content %}
 <div id="background">
     <div id="content">
         <div id="contentContainer">
             <div id="centerDiv">
                 <h2 id="payHeader">Zahlung</h2>
+                <!-- Anzeige wenn Kauf erfolgreich abgeschlossen wurde -->
                 {% if paid %}
                     <b id="orderPaidHeader">Vielen Dank für deinen Einlauf!</b>
+                    <!-- Informationen zu neuen Punktestand -->
                     <table id="paySuccTable">
                         <tr id="tableHeader">
                             <th>Product</th>
                             <th class="centerHeader">Preis</th>
                             <th class="centerHeader">Zwischensumme</th>
                         </tr>
+                        <!-- Informationen zu eingekauften Produkten -->
                         {% for item in shopping_cart_items %}
                         <tr id="tableData">
                             <td id="productNameCell">
@@ -36,14 +40,17 @@
                         <button class="backToHomeButton" >Zurück zur Startseite</button>
                     </a>
                     {% endfor %}
+                <!-- Warenkorb Leer -->
                 {% elif shopping_cart_is_empty %}
                     <b id="shoppingCartEmptyHeader">Dein Warenkorb ist leer. Nichts zu bezahlen!</b>
                     <a class="homeButtonDiv" href="{% url 'home' %}">
                         <button class="backToHomeButton">Zurück zur Startseite</button>
                     </a>
                 {% else %}
+                <!-- Wenn Zahlung noch nicht abgeschlossen ist -->
                 <form method="POST">
                 {% csrf_token %}
+                    <!-- Informationen zu altem Punktestand -->
                     <table id="payTable">
                         <tr>
                             <td><b>Gesamtsumme:</b></td>

@@ -1,8 +1,11 @@
-/* Background */
+/* Author: Vinzent */
+
+/* Hintergrund */
 
 #background {
   background-image: url("/static/img/background.png");
   padding: 20px;
+  min-height: 77vh;
 }
 
 #content {
@@ -14,6 +17,8 @@
   padding: 1.5%;
   background-color: rgba(224, 224, 224, 0.664);
 }
+
+/* Inahlt */
 
 #contentContainer {
   background-color: rgb(255, 255, 255);
@@ -31,7 +36,7 @@
   display: grid;
 }
 
-/* Paying Table */
+/* Zahlungstabelle */
 
 #payTable td {
   padding: 15px;
@@ -49,10 +54,50 @@
   margin-right: 50px;
 }
 
-/* Payed Table */
+/* Überschrift */
 
+#payHeader {
+  text-align: center;
 
-/* Table */
+  margin-top: 10%;
+}
+
+/* Zahlungs-Button */
+
+#payButton {
+  padding: 10px;
+  border-style: solid;
+  border-width: 3px;
+  border-color: rgb(80, 205, 209);
+  background-color: rgb(250, 250, 250);
+
+  width: 70%;
+  margin-top: 20%;
+  margin-left: 15%;
+}
+
+/* Weiter-stöbern-Button */
+
+#keepShoppingDiv {
+  background-color: rgb(232, 232, 232);
+  border-radius: 10px;
+
+  width: 70%;
+  margin-left: 15%;
+  text-align: center;
+
+  color: rgb(105, 105, 105);
+  font-size: medium;
+
+  margin-top: 15%;
+  margin-bottom: 10%;
+}
+
+#keepShoppingLabel {
+  text-decoration: none;
+}
+
+/* Zahlung erfolgreich Tabelle */
 
 #paySuccTable{
     width: 100%;
@@ -84,51 +129,6 @@
     text-align: center;
 }
 
-/* */
-#payHeader {
-  text-align: center;
-
-  margin-top: 10%;
-}
-
-#payButton {
-  padding: 10px;
-  border-style: solid;
-  border-width: 3px;
-  border-color: rgb(80, 205, 209);
-  background-color: rgb(250, 250, 250);
-
-  width: 70%;
-  margin-top: 20%;
-  margin-left: 15%;
-}
-
-#keepShoppingDiv {
-  background-color: rgb(232, 232, 232);
-  border-radius: 10px;
-
-  width: 70%;
-  margin-left: 15%;
-  text-align: center;
-
-  color: rgb(105, 105, 105);
-  font-size: medium;
-
-  margin-top: 15%;
-  margin-bottom: 10%;
-}
-
-#keepShoppingLabel {
-  text-decoration: none;
-}
-
-#product_picture {
-  height: 150px;
-  width: 150px;
-}
-
-/* Successful Paid */
-
 #orderPaidHeader {
   margin-top: 5%;
   text-align: center;
@@ -156,4 +156,9 @@
 
 a {
     text-decoration: none;
+}
+
+#product_picture {
+  height: 150px;
+  width: 150px;
 }

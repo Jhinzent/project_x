@@ -8,6 +8,7 @@
 {% block title %}Profil bearbeiten{% endblock %}
 
 {% block content %}
+<!-- Author: Vinzent -->
 <div id="background">
     <div id="content">
         <div id="contentContainer">
@@ -15,6 +16,7 @@
             <form method="POST" enctype="multipart/form-data">
             {% csrf_token %}
             <div id="formContent">
+                <!-- Tabelle mit Eingabefeldern -->
                 <table>
                     <tr>
                         <div class='error'>{{form.errors.username}}</div>
@@ -38,6 +40,7 @@
                         <td><div class="rightRow">{{ form.email }}</div></td>
                     </tr>
                 </table>
+                <!-- Profil Bild ändern -->
                 <div id="picContainer">
                     <p>Profil Bild: {{ form.profile_picture }}</p>
                 </div>

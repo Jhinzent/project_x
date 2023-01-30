@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="{% static '/css/products/product-create.css' %}" type="text/css">
 {% endblock %}
 
+<!-- Author: Vinzent -->
 {% block content %}
 <div id="background">
     <div id="content">
@@ -15,6 +16,7 @@
             <form method="POST" enctype="multipart/form-data">
             {% csrf_token %}
             <h2 id="pageHeader">Produkt hinzufügen</h2>
+            <!-- Eingabe -->
             <div id="tableDiv">
                 <table>
                     <tr>
@@ -31,7 +33,7 @@
                     </tr>
                     <tr>
                         <td>Bild:</td>
-                        <td class="rightRow">{{ form.product_picture }}</td>
+                        <td id="pictureFileText">{{ form.product_picture }}</td>
                     </tr>
                 </table>
             </div>

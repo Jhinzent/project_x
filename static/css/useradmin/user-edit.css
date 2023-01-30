@@ -1,88 +1,86 @@
+/* Author: Vinzent  */
+
 /* Background */
 
-#content{
-    border-radius: 5px;
-    height: 100%;
-    width: 850px;
-    margin: 0 auto;
-    margin-top: 20px;
-    padding: 1.5%;
-    background-color: rgba(224, 224, 224, 0.664);
-    display: flex;
+#content {
+  border-radius: 5px;
+  height: 100%;
+  width: 850px;
+  margin: 0 auto;
+  margin-top: 20px;
+  padding: 1.5%;
+  background-color: rgba(224, 224, 224, 0.664);
+  display: flex;
 
-    margin-bottom: 11%;
+  margin-bottom: 11%;
 }
 
-#background{
-    background-image: url("/static/img/background.png");
-    padding: 20px;
+#background {
+  background-image: url("/static/img/background.png");
+  padding: 20px;
 }
 
-#contentContainer{
-    background-color: rgb(255, 255, 255);
-    border-radius: 7px;
-    padding: 2.5%;
-    min-width:max-content;
-    width: 100%;
+#contentContainer {
+  background-color: rgb(255, 255, 255);
+  border-radius: 7px;
+  padding: 2.5%;
+  min-width: max-content;
+  width: 100%;
 }
 
-#formContent{
-    display: flex;
+/* Inhalt */
+
+#formContent {
+  display: flex;
 }
 
-#formContent table{
-    width:50%
+/* Tabelle */
+
+#formContent table {
+  width: 50%;
 }
 
-#picContainer a{
-    display: flex;
-    max-width: 10%;
+.rightRow {
+  margin-left: 10%;
+  margin-right: 0px;
+  width: 100%;
 }
 
-#picContainer {
-    width: 50%;
-    margin-left: 15px;
-
-    border: 3px solid rgb(244, 244, 244);
-    border-radius: 5px;
-    padding: 2%;
-}
-
-.rightRow{
-    margin-left: 10%;
-    margin-right: 0px;
-    width: 100%;
-}
-
-.rightRow input{
-    border-radius: 3px;
-    border-width: 2px;
-    border-color: rgb(0, 110, 110);
-    padding: 3px;
+.rightRow input {
+  border-radius: 3px;
+  border-width: 2px;
+  border-color: rgb(0, 110, 110);
+  padding: 3px;
 }
 
 table {
-    border-collapse: separate; 
-    border-spacing: 0px 12px;
+  border-collapse: separate;
+  border-spacing: 0px 12px;
 }
+
+/* Profilbild ändern */
+
+#picContainer a {
+  display: flex;
+  max-width: 10%;
+}
+
+#picContainer {
+  width: 50%;
+  margin-left: 15px;
+
+  border: 3px solid rgb(244, 244, 244);
+  border-radius: 5px;
+  padding: 2%;
+}
+
+/* Submit Button */
 
 #editSubmitButton {
-    margin-left: 39%;
-    width: 20%;
-    padding: 1% 0% 1% 0px;
-    border-color: rgb(0, 147, 147);
-    border-radius: 5%;
-    margin-top: 5%;
-}
-
-#id_date_of_birth_month,
-#id_date_of_birth_day,
-#id_date_of_birth_year{
-    border-color: rgb(0, 92, 92);
-    border-width: 2px;
-    border-radius: 5%;
-}
-
-#id_date_of_birth_month{
-    width: ;
+  margin-left: 39%;
+  width: 20%;
+  padding: 1% 0% 1% 0px;
+  border-color: rgb(0, 147, 147);
+  border-radius: 5%;
+  margin-top: 5%;
 }
