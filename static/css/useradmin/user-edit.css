@@ -62,7 +62,9 @@ table {
 
 #picContainer a {
   display: flex;
-  max-width: 10%;
+  max-width: 34ch;
+  text-overflow: clip;
+  overflow: hidden;
 }
 
 #picContainer {
