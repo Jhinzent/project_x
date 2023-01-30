@@ -25,7 +25,7 @@
                     {% csrf_token %}
                     <div id="signupInputDiv">
                         <div class='error'>{{form.errors.username}}</div>
-                        <label for="id_username">Benutzername</label>
+                        <label for="id_username">Benutzername *</label>
                         {{ form.username }}
                         <i class="fa-solid fa-circle-info" id="usernameInfoIcon"></i>
                         <div id="usernameInfoDiv" class="infoDiv">
@@ -37,15 +37,15 @@
                         <label for="id_username">Nachname</label>
                         {{ form.last_name }}<br><br>
                         <div class='error'>{{form.errors.email}}</div>
-                        <label for="id_username">E-Mail</label>
+                        <label for="id_username">E-Mail *</label>
                         {{ form.email }}<br><br>
-                        <label for="id_username">Geburtsdatum</label>
+                        <label for="id_username">Geburtsdatum *</label>
                         {{ form.date_of_birth }}
                         <i class="fa-solid fa-circle-info" id="dateOfBirthInfoIcon"></i>
                         <div id="dateOfBirthInfoDiv" class="infoDiv">
                             <p>Format: JJJJ-MM-TT</p>
                         </div> <br><br>
-                        <label for="id_username">Passwort</label>
+                        <label for="id_username">Passwort *</label>
                         {{ form.password1 }}
                         <i class="fa-solid fa-circle-info" id="passwordInfoIcon"></i>
                         <div id="passwordInfoDiv" class="infoDiv">
@@ -54,7 +54,7 @@
                             <p>Darf nicht nur aus Ziffern bestehen.</p>
                             <p>Darf anderen Angaben nicht ähneln.</p>
                         </div> <br><br>
-                        <label for="id_username">Passwort bestätigen</label>
+                        <label for="id_username">Passwort bestätigen *</label>
                         {{ form.password2 }}<br><br>
                         {% if form.errors.password2 %}
                             <div class='pw_error'>{{validation_error}}</div><br><br>
