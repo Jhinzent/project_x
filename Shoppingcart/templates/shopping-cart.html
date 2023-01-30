@@ -8,24 +8,29 @@
     <link rel="stylesheet" href="{% static '/css/shoppingcart/shopping-cart-detail.css' %}" type="text/css">
 {% endblock %}
 
+<!-- Author: Vinzent -->
 {% block content %}
 <div id="background">
     <div id="content">
         <div id="contentContainer">
             <h2>Warenkorb</h2>
             <div id="cartTopContainer">
+                <!-- Wenn Warenkorb leer ist -->
                 {% if shopping_cart_is_empty %}
                 <div id="emptyCartLabel">
                     <b>Dein Warenkorb ist leer</b>
                 </div>
+                <!-- Wenn Warenkorb Produkte enthält -->
                 {% else %}
                 <table id="cartTable">
+                    <!-- Tabellenüberschriften -->
                     <tr id="tableHeader">
                         <th>Produkt</th>
                         <th class="centerHeader">Preis</th>
                         <th class="centerHeader">Löschen</th>
                         <th class="centerHeader">Zwischensumme</th>
                     </tr>
+                    <!-- Produktinformationen -->
                     {% for item in shopping_cart_items %}
                     <tr id="tableData">
                         <td id="productNameCell">
@@ -47,6 +52,7 @@
             <div>
                 <form method="POST">
                 {% csrf_token %}
+                    <!-- Summierter Produktpreis -->
                     <div id="emptyAndTotal">
                         <table id="totalTable">
                             <tr>
@@ -54,11 +60,14 @@
                                 <td><b>{{ total }} Punkte</b></td>
                             </tr>
                         </table>
+                        <!-- gesamten Warenkorb leeren -->
                         <button type="submit" name="empty" id="emptyCart"><b>Warenkorb leeren</b></button>
                     </div>
+                    <!-- Bezahl-Button -->
                     {% if balance >= 0 %}
                         <button type="submit" name="pay" id="payButton"><b>Zahlen</b></button>
                     {% else %}
+                        <!-- Info sollte Währung nicht ausreichen -->
                         <div id="cannotPayDiv">
                             <p id="cannotPayText">Du hast nicht genug Punkte!</p>
                             <a href="#" onclick="return false;" id="payButtonFake"><b>Zahlen</b></a>

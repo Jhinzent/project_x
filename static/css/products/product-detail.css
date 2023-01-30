@@ -1,4 +1,6 @@
-/* Background */
+/* Author: Vinzent */
+
+/* Hintergrund */
 
 #background{
     background-image: url("/static/img/background.png");
@@ -16,6 +18,8 @@
     background-color: rgba(224, 224, 224, 0.664);
 }
 
+/* Innerer Container */
+
 #contentContainerTop,
 #descrContainer{
     background-color: rgb(255, 255, 255);
@@ -31,8 +35,6 @@
     display: flex;
     margin-top: 2%;
 }
-
-/* Inner Containers */
 
 #topContent{
     display: flex;
@@ -53,28 +55,41 @@
     background-color: rgb(246, 246, 246);
 }
 
-#linksContainer a{
+/* Edit Buttons */
+
+#linksContainer div{
     border-radius: 7px;
 
     padding: 3.5%;
 
-    background-color: #848484;
+    background-color: #c6f5ff;
+    color: black;
+    font-weight:500;
+}
 
-    color: white;
+#linksContainer a{
     text-decoration: none;
+    text-align: center;
+    height: 0px
 }
 
 #linksContainer{
     border-top-style: solid;
     border-width: 2px;
+    padding: 8% 0% 0% 0%;
+}
 
-    padding: 17% 0% 0% 0%;
+/* Produktbeschreibung */
+.productDetailMarginButton{
+    margin-top: 8%;
 }
 
 #descrContainerInner {
     word-wrap: break-word;
     width:400px; 
 }
+
+/* zum Warenkorb hinzufügen Button*/
 
 #descrContainer,
 #buttonContainer{
@@ -91,7 +106,18 @@
     width: 100%;
 }
 
-/* Product Picture */
+.extraButtons{
+    width: 100%;
+
+    padding: 5% 0% 5% 0px;
+
+    border-color: rgb(0, 147, 147);
+    border-radius: 4%;
+
+    font-weight: bolder;
+}
+
+/* Produkt Bild */
 
 #product_picture{
     object-fit: cover;
@@ -105,7 +131,7 @@
     background-color: white;
 }
 
-/* Info Table */
+/* Info Tabelle */
 
 table {
     border-collapse: collapse;
@@ -129,11 +155,13 @@ tr,td{
     overflow: hidden;
 }
 
-/* */
+/* Überschrift */
 
 h2{
     margin-bottom: 10%;
 }
+
+/* Benutzer Verlinkung */
 
 #userHREF{
     border-radius: 7px;
@@ -144,29 +172,4 @@ h2{
 
     text-decoration: none;
     color: rgb(0, 0, 0);
-}
-
-.extraButtons{
-    width: 100%;
-
-    padding: 5% 0% 5% 0px;
-
-    border-color: rgb(0, 147, 147);
-    border-radius: 4%;
-
-    font-weight: bolder;
-}
-
-#bottomButton{
-    margin-top: 10%;
-}
-
-#buttonHeader{
-    background-color: rgb(234, 234, 234);
-    border-radius: 5px;
-
-    text-align: center;
-
-    padding: 6%;
-    margin-bottom: 15%;
 }

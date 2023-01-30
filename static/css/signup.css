@@ -1,3 +1,7 @@
+/* Author: Vinzent */
+
+/* Hintergrund */
+
 #signupContent{
     border-radius: 5px;
     min-width: 400px;
@@ -14,6 +18,8 @@
     padding: 20px;
 }
 
+/* I-Symbol Text*/
+
 .infoDiv{
     display: none;
     position: absolute;
@@ -25,10 +31,6 @@
     border-radius: 10px;
 
     padding: 15px;
-}
-
-.pw_error{
-    color: #941f1f;
 }
 
 #usernameInfoIcon:hover + #usernameInfoDiv {
@@ -43,11 +45,21 @@
     display: block;
 }
 
+/* Error */
+
+.pw_error{
+    color: #941f1f;
+}
+
+/* Überschrift */
+
 #signupHeading{
     margin-top: 30px;
     text-align: center;
     font-weight: bold;
 }
+
+/* Eingabefelder */
 
 #signupForm{
     margin-top: 60px;
@@ -104,6 +116,8 @@
     margin-left: 30px;
     margin-bottom: 60px
 }
+
+/* Signup-Button */
 
 #signupButton{
     border-style: hidden;

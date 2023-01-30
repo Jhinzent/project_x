@@ -10,6 +10,7 @@
 
 {% block title %}Registrierung{% endblock %}
 
+<!-- Author: Vinzent -->
 {% block content %}
     {% if user.is_authenticated %}
         {% block logged_in_content %}
@@ -21,12 +22,14 @@
         <div id="signupBackground">
             <div id="signupContent">
                 <h2 id="signupHeading">Registrierung</h2>
+                <!-- Eingabefelder -->
                 <form method="post" id="signupForm" enctype="multipart/form-data">
                     {% csrf_token %}
                     <div id="signupInputDiv">
                         <div class='error'>{{form.errors.username}}</div>
                         <label for="id_username">Benutzername</label>
                         {{ form.username }}
+                        <!-- Info Anzeige -->
                         <i class="fa-solid fa-circle-info" id="usernameInfoIcon"></i>
                         <div id="usernameInfoDiv" class="infoDiv">
                             <p>Erforderlich. 150 Zeichen oder weniger.</p>
@@ -41,12 +44,14 @@
                         {{ form.email }}<br><br>
                         <label for="id_username">Geburtsdatum</label>
                         {{ form.date_of_birth }}
+                        <!-- Info Anzeige -->
                         <i class="fa-solid fa-circle-info" id="dateOfBirthInfoIcon"></i>
                         <div id="dateOfBirthInfoDiv" class="infoDiv">
                             <p>Format: JJJJ-MM-TT</p>
                         </div> <br><br>
                         <label for="id_username">Passwort</label>
                         {{ form.password1 }}
+                        <!-- Info Anzeige -->
                         <i class="fa-solid fa-circle-info" id="passwordInfoIcon"></i>
                         <div id="passwordInfoDiv" class="infoDiv">
                             <p>Mindestlänge: 8 Zeichen</p>

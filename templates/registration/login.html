@@ -10,6 +10,7 @@
 
 {% block title %}Einloggen{% endblock %}
 
+<!-- Author: Vinzent -->
 {% block content %}
     {% if user.is_authenticated %}
         {% block logged_in_content %}
@@ -23,7 +24,7 @@
                 <h2 id="loginHeading">Einloggen</h2>
                 <form method="post" id="loginForm">
                 {% csrf_token %}
-
+                <!-- Eingabefelder -->
                 <label for="username" id="usernameLoginLabel">Nutzername:</label><br>
                 <input type="text" id="usernameLoginInput" name="username" placeholder="Nutzername hier"> <br>
                 <label for="password" id="passwordLoginLabel">Passwort:</label><br>
