@@ -35,10 +35,14 @@
     <h2>Gekaufte Produkte</h2>
     <div class="list-group">
         {% if boughtProductSize == 0 %}
-            <h3>Du hast noch keine Produkte gekauft. Kaufe jetzt Produkte, um sie hier zu sehen!</h3>
-            <div>
-            <a href="{% url 'product-list' %}">Alle Produkte</a>
+        <div id="content">
+            <div id="contentContainer">
+                <h3 id="ownProductsNoProductsText">Du hast noch keine Produkte gekauft. Kaufe jetzt Produkte, um sie hier zu sehen!</h3>
+                <div id="ownProductsButton">
+                    <a href="{% url 'product-create' %}">Alle Produkte</a>
+                </div>
             </div>
+        </div>
         {% else %}
             {% for product in boughtproduct %}
                 {% if product.is_sold %}

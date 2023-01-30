@@ -35,10 +35,14 @@
     <h2>Eigene Produkte</h2>
     <div class="list-group">
         {% if ownProductSize == 0 %}
-            <h3>Du hast noch keine Produkte hochgeladen. Lade jetzt Produkte hoch, um sie hier zu sehen!</h3>
-            <div>
-            <a href="{% url 'product-create' %}">Eigenes Produkt hinzufügen</a>
+        <div id="content">
+            <div id="contentContainer">
+                <h3 id="ownProductsNoProductsText">Du hast noch keine Produkte hochgeladen. Lade jetzt Produkte hoch, um sie hier zu sehen!</h3>
+                <div id="ownProductsButton">
+                    <a href="{% url 'product-create' %}">Eigenes Produkt hinzufügen</a>
+                </div>
             </div>
+        </div>
         {% else %}
             {% for product in ownproduct %}
                 <div onclick="window.location='{% url 'product-detail' product.id %}'" tabindex="1" class="list-group-item" aria-current="true">
