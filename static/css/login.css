@@ -1,3 +1,7 @@
+/* Author: Vinzent */
+
+/* Hintergrund */
+
 #loginContent{
     border-radius: 5px;
     width: 25%;
@@ -12,7 +16,10 @@
 #loginBackground{
     background-image: url("../img/background.png");
     padding: 20px;
+    min-height: 77vh;
 }
+
+/* Inhalt */
 
 #loginHeading{
     margin-top: 50px;
@@ -24,6 +31,12 @@
     margin-top: 50px;
 }
 
+#signupBody{
+    margin-top: 15%;
+}
+
+/* Input Felder */
+
 #usernameLoginInput,
 #passwordLoginInput,
 #loginButton,
@@ -31,10 +44,6 @@
     display: table;
     margin: 0 auto;
     margin-bottom: 5%;
-}
-
-#signupBody{
-    margin-top: 15%;
 }
 
 #signupBody>h4{
@@ -81,6 +90,8 @@
 #passwordLoginLabel{
     margin-top: 20px;
 }
+
+/* Login-Button*/
 
 #loginButton{
     border-style: hidden;
