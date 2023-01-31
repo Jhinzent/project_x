@@ -2,70 +2,77 @@
 {% load static %}
 
 {% block css %}
-    <link rel="stylesheet" href="{% static '/css/chat.css' %}" type="text/css">
-    <link rel="stylesheet" href="{% static '/css/chat/thread.css' %}" type="text/css">
+<link rel="stylesheet" href="{% static '/css/chat.css' %}" type="text/css">
+<link rel="stylesheet" href="{% static '/css/chat/thread.css' %}" type="text/css">
 {% endblock %}
 
+<!-- Author: Elian -->
+
 {% block content %}
-    <div id="background">
-        <div id="inner-container">
-            <div id="thread-container">
-    <div id="back-button">
-            <a href="{% url 'list-threads' %}" class="btn"><img src="{% static 'img/chat/turn-left.png' %}">Zurück zu allen Nachrichten</a>
-    </div>
-    <div class="">
-            <div id="head">
-                {% if thread.receiver == request.user %}
-                        <a href="{% url 'myuser-detail' thread.user.id %}">
-                            <div class="user-info">
+<div id="background">
+    <div id="inner-container">
+        <div id="thread-container">
+            <div id="back-button">
+                <a href="{% url 'list-threads' %}" class="btn"><img src="{% static 'img/chat/turn-left.png' %}">Zurück
+                    zu allen Nachrichten</a>
+            </div>
+            <div class="">
+                <div id="head">
+                    {% if thread.receiver == request.user %}
+                    <a href="{% url 'myuser-detail' thread.user.id %}">
+                        <div class="user-info">
                             <img class="profile-picture" src="{{ thread.user.profile_picture.url }}">
                             <h5>{{ thread.user.username }}</h5>
-                                </div>
-                        </a>
-                {% else %}
+                        </div>
+                    </a>
+                    {% else %}
+                    <!-- User Info -->
                     <a href="{% url 'myuser-detail' thread.receiver.id %}">
                         <div class="user-info">
-                        <img class="profile-picture" src="{{ thread.receiver.profile_picture.url }}">
-                        <h5>{{ thread.receiver.username }}</h5>
-                            </div>
+                            <img class="profile-picture" src="{{ thread.receiver.profile_picture.url }}">
+                            <h5>{{ thread.receiver.username }}</h5>
+                        </div>
                     </a>
-                {% endif %}
-            </div>
-        {% if message_list.all.count == 0 %}
-            <div>
-                <p class="empty-text">Noch keine Nachrichten</p>
-            </div>
-        {% endif %}
-            <div id="message-container">
-                {% for message in message_list %}
-                    {% if message.sender_user == request.user %}
-                        <div class="sent-message message">
-                            <p>{{ message.body }}</p>
-                        </div>
-                    {% elif message.receiver_user == request.user%}
-                        <div class="received-message message">
-                            <p>{{ message.body }}</p>
-                        </div>
                     {% endif %}
-                {% endfor %}
-            </div>
-        <div id="form-container">
-                <form id="form" method="POST" action="{% url 'create-message' thread.pk %}" enctype="multipart/form-data">
-                    {% csrf_token %}
-                        {{ form.message.errors }}
-                    <div id="input-container">
-                        {{ form.message }}
-                        <span class="focus-bg"></span>
+                </div>
+                {% if message_list.all.count == 0 %}
+                <div>
+                    <p class="empty-text">Noch keine Nachrichten</p>
+                </div>
+                {% endif %}
+                <!-- Chat Body -->
+                <div id="message-container">
+                    {% for message in message_list %}
+                    {% if message.sender_user == request.user %}
+                    <div class="sent-message message">
+                        <p>{{ message.body }}</p>
                     </div>
+                    {% elif message.receiver_user == request.user%}
+                    <div class="received-message message">
+                        <p>{{ message.body }}</p>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+                <!-- Nachrichten Eingabefeld -->
+                <div id="form-container">
+                    <form id="form" method="POST" action="{% url 'create-message' thread.pk %}"
+                          enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {{ form.message.errors }}
+                        <div id="input-container">
+                            {{ form.message }}
+                            <span class="focus-bg"></span>
+                        </div>
 
                         <button class="btn" type="submit">Senden</button>
-                </form>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
-        </div>
-        </div>
-    </div>
-    <script>
+</div>
+<script>
     function updateScroll() {
         var element = document.getElementById("message-container");
         element.scrollTop = element.scrollHeight;
@@ -73,5 +80,6 @@
 
     document.documentElement.scrollTop = document.documentElement.scrollHeight;
     updateScroll();
-    </script>
+
+</script>
 {% endblock content %}

@@ -6,255 +6,115 @@
 {% bootstrap_javascript %}
 
 {% block css %}
-    <link rel="stylesheet" href="{% static '/css/home.css' %}" type="text/css">
+<link rel="stylesheet" href="{% static '/css/home.css' %}" type="text/css">
 {% endblock %}
 
 {% block title %}Memory Market{% endblock %}
 
+<!-- Produkt hinzufügen Button -->
 {% block add-button %}
-    {% if user.is_authenticated %}
-    <!-- <a class="add-product-button" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Neues Produkt" href="{% url 'product-create' %}">+</a> -->
-    <a class="add-product-button" href="{% url 'product-create' %}">
-        <div>
-            <div class="background-container">
-                <div class="add-button-background"><b class="add-product-button-text">Produkt hinzufügen</b></div>
-            </div>
-            <div class="add-product-button-plus">+</div>
+{% if user.is_authenticated %}
+<a class="add-product-button" href="{% url 'product-create' %}">
+    <div>
+        <div class="background-container">
+            <div class="add-button-background"><b class="add-product-button-text">Produkt hinzufügen</b></div>
         </div>
-    </a>
-    {% else %}
-    <a class="add-product-button" href="{% url 'login' %}">
-        <div>
-            <div class="background-container">
-                <div class="add-button-background"><b class="add-product-button-text">Produkt hinzufügen</b></div>
-            </div>
-            <div class="add-product-button-plus">+</div>
+        <div class="add-product-button-plus">+</div>
+    </div>
+</a>
+{% else %}
+<a class="add-product-button" href="{% url 'login' %}">
+    <div>
+        <div class="background-container">
+            <div class="add-button-background"><b class="add-product-button-text">Produkt hinzufügen</b></div>
         </div>
-    </a>
-    {% endif %}
+        <div class="add-product-button-plus">+</div>
+    </div>
+</a>
+{% endif %}
 {% endblock %}
 
+<!-- Author: Elian -->
 {% block content %}
 
-    {% if user.is_superuser %}
-    <div id="admin-buttons">
-        <a href="{% url 'myuser-list' %}">Alle User</a>
-        <a href="{% url 'product-list' %}">Alle Produkte</a>
-    </div>
-    {% endif %}
+<!-- Admin Buttons -->
+{% if user.is_superuser %}
+<div id="admin-buttons">
+    <a href="{% url 'myuser-list' %}">Alle User</a>
+    <a href="{% url 'product-list' %}">Alle Produkte</a>
+</div>
+{% endif %}
 
-    <!-- <div id="seperator">&nbsp;</div> -->
-
+<!-- Kategorien Carousel -->
 <div id="carousel">
     <div id="carouselExampleControls" class="carousel slide mx-auto mt-6 w-50" data-bs-ride="carousel">
         <div class="carousel-indicators">
-    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
-    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
-  </div>
-  <div class="carousel-inner">
-    <div class="carousel-item active">
-        <a href="{% url 'product-list' %}Sport">
-      <img src="{% static '/img/home/sport.jpg' %}" class="d-block w-100" alt="sport">
-        <div class="carousel-caption d-none d-md-block">
-        <h4>Sport</h4>
-      </div>
-        </a>
-    </div>
-    <div class="carousel-item">
-        <a href="{% url 'product-list' %}Möbel andsign Wohnen">
-      <img src="{% static '/img/home/moebel.jpg' %}" class="d-block w-100" alt="möbel">
-        <div class="carousel-caption d-none d-md-block">
-        <h4>Möbel & Wohnen</h4>
-      </div>
-        </a>
-    </div>
-    <div class="carousel-item">
-        <a href="{% url 'product-list' %}Kleidung andsign Accessoires">
-      <img src="{% static '/img/home/kleidung.jpg' %}" class="d-block w-100" alt="kleidung">
-        <div class="carousel-caption d-none d-md-block">
-        <h4>Kleidung & Accessoires</h4>
-      </div>
-        </a>
-    </div>
-  </div>
-  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
-    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Vorheriges</span>
-  </button>
-  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
-    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Nächstes</span>
-  </button>
-</div>
-    </div>
-<div id="products-div" class="mb-5">
-<h3 class="mt-5 mb-4">Vorgestellte Produkte</h3>
-<div class="product-slider">
-    {% for product in random_products %}
-    {% if not product.is_sold %}
-    <div>
-        <a href="{% url 'product-detail' product.id %}">
-            {% if product.product_picture %}
-            <div class="crop">
-                <img src="{{ product.product_picture.url }}" width="150" height="150">
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <a href="{% url 'product-list' %}Sport">
+                    <img src="{% static '/img/home/sport.jpg' %}" class="d-block w-100" alt="sport">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h4>Sport</h4>
+                    </div>
+                </a>
             </div>
-            {% endif %}
-            <div class="ps-1">
-                <i class="fa-solid fa-coins me-2"></i><span>{{ product.price }}</span>
+            <div class="carousel-item">
+                <a href="{% url 'product-list' %}Möbel andsign Wohnen">
+                    <img src="{% static '/img/home/moebel.jpg' %}" class="d-block w-100" alt="möbel">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h4>Möbel & Wohnen</h4>
+                    </div>
+                </a>
             </div>
-        </a>
+            <div class="carousel-item">
+                <a href="{% url 'product-list' %}Kleidung andsign Accessoires">
+                    <img src="{% static '/img/home/kleidung.jpg' %}" class="d-block w-100" alt="kleidung">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h4>Kleidung & Accessoires</h4>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls"
+                data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Vorheriges</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls"
+                data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Nächstes</span>
+        </button>
     </div>
-    {% endif %}
-    {% endfor %}
 </div>
-    </div>
 
-<!-- <h2 id="category-head">Kategorien</h2>
-<div id="categories">
-    <div>
-        <div id="beauty"></div>
-        <a href="{% url 'product-list' %}Beauty andsign Gesundheit">
-            <div>
-                <span>Beauty & Gesundheit</span>
-                <img style="margin: 1.1rem 0 0 0.4rem;" width="29" height="29" src="{% static '/img/home/category-icons/creme2.png' %}">
-            </div>
-        </a>
+<!-- Vorgestellte Produkte Slider -->
+<div id="products-div" class="mb-5">
+    <h3 class="mt-5 mb-4">Vorgestellte Produkte</h3>
+    <div class="product-slider">
+        {% for product in random_products %}
+        {% if not product.is_sold %}
+        <div>
+            <a href="{% url 'product-detail' product.id %}">
+                {% if product.product_picture %}
+                <div class="crop">
+                    <img src="{{ product.product_picture.url }}" width="150" height="150">
+                </div>
+                {% endif %}
+                <div class="ps-1">
+                    <i class="fa-solid fa-coins me-2"></i><span>{{ product.price }}</span>
+                </div>
+            </a>
+        </div>
+        {% endif %}
+        {% endfor %}
     </div>
-    <div>
-        <div id="buecher"></div>
-        <a href="{% url 'product-list' %}Bücher andsign Zeitschriften">
-            <div>
-                <span>Bücher & Zeitschriften</span>
-                <img style="margin: 1.1rem 0 0 0.4rem" width="26" height="26" src="{% static '/img/home/category-icons/buch.png' %}">
-            </div>
-        </a>
-    </div>
-    <div>
-        <div id="business"></div>
-        <a href="{% url 'product-list' %}Business andsign Industrie">
-            <div>
-                <span>Business & Industrie</span>
-                <img style="margin: 1.05rem 0 0 0.4rem" width="26.5" height="26.5" src="{% static '/img/home/category-icons/briefcase.png' %}">
-            </div>
-        </a>
-    </div>
-    <div>
-        <div id="elektronik"></div>
-        <a href="{% url 'product-list' %}Elektronik">
-            <div>
-                <span>Elektronik</span>
-                <img style="margin: 1.19rem 0 0 0.4rem" width="27" height="27" src="{% static '/img/home/category-icons/elektronik.png' %}">
-            </div>
-        </a>
-    </div>
-    <div>
-        <div id="fahrzeug"></div>
-        <a href="{% url 'product-list' %}Fahrzeug">
-            <div>
-                <span>Fahrzeug</span>
-                <img style="margin: 1.1rem 0 0 0.4rem" width="33" height="33" src="{% static '/img/home/category-icons/auto.png' %}">
-            </div>
-        </a>
-    </div>
-    <div>
-        <div id="filme"></div>
-        <a href="{% url 'product-list' %}Filme andsign Serien">
-            <div>
-                <span>Filme & Serien</span>
-                <img style="margin: 1.1rem 0 0 0.2rem" width="26.5" height="26.5" src="{% static '/img/home/category-icons/popcorn.png' %}">
-            </div>
-        </a>
-    </div>
-    <div>
-        <div id="handy"></div>
-        <a href="{% url 'product-list' %}Handy andsign Kommunikation">
-            <div>
-                <span>Handy & Kommunikation</span>
-                <img style="margin: 1.2rem 0 0 0.1rem" width="26" height="26" src="{% static '/img/home/category-icons/handy.png' %}">
-            </div>
-        </a>
-    </div>
-    <div>
-        <div id="haus"></div>
-        <a href="{% url 'product-list' %}Haus andsign Garten">
-            <div>
-                <span>Haus & Garten</span>
-                <img style="margin: 1.1rem 0 0 0.4rem" width="26" height="26" src="{% static '/img/home/category-icons/haus.png' %}">
-            </div>
-        </a>
-    </div>
-    <div>
-        <div id="kleidung"></div>
-        <a href="{% url 'product-list' %}Kleidung andsign Accessoires">
-            <div>
-                <span>Kleidung & Accessiores</span>
-                <img style="margin: 1rem 0 0 0.4rem" width="29" height="29" src="{% static '/img/home/category-icons/kleidung.png' %}">
-            </div>
-        </a>
-    </div>
-    <div>
-        <div id="musik"></div>
-        <a href="{% url 'product-list' %}Musik">
-            <div>
-                <span>Musik</span>
-                <img style="margin: 1.25rem 0 0 0.3rem" width="25.5" height="25.5" src="{% static '/img/home/category-icons/musik.png' %}">
-            </div>
-        </a>
-    </div>
-    <div>
-        <div id="videospiele"></div>
-        <a href="{% url 'product-list' %}PC- andsign Videospiele">
-            <div>
-                <span>PC- & Videospiele</span>
-                <img style="margin: 1.05rem 0 0 0.4rem" width="27.5" height="27.5" src="{% static '/img/home/category-icons/controller.png' %}">
-            </div>
-        </a>
-    </div>
-    <div>
-        <div id="reisen"></div>
-        <a href="{% url 'product-list' %}Reisen">
-            <div>
-                <span>Reisen</span>
-                <img style="margin: 1rem 0 0 0.2rem" width="30" height="30" src="{% static '/img/home/category-icons/koffer.png' %}">
-            </div>
-        </a>
-    </div>
-    <div>
-        <div id="sammeln"></div>
-        <a href="{% url 'product-list' %}Sammeln andsign Seltenes">
-            <div>
-                <span>Sammeln & Seltenes</span>
-                <img style="margin: 1.2rem 0 0 0.3rem" width="27.5" height="27.5" src="{% static '/img/home/category-icons/sammeln.png' %}">
-            </div>
-        </a>
-    </div>
-    <div>
-        <div id="sonstiges"></div>
-        <a href="{% url 'product-list' %}Sonstiges">
-            <div>
-                <span>Sonstiges</span>
-                <img style="margin: 1.35rem 0 0 0.4rem" width="22" height="22" src="{% static '/img/home/category-icons/other.png' %}">
-            </div>
-        </a>
-    </div>
-    <div>
-        <div id="spielzeug"></div>
-        <a href="{% url 'product-list' %}Spielzeug">
-            <div>
-                <span>Spielzeug</span>
-                <img style="margin: 1.25rem 0 0 0.5rem" width="27.5" height="27.5" src="{% static '/img/home/category-icons/spielzeug.png' %}">
-            </div>
-        </a>
-    </div>
-    <div>
-        <div id="sport"></div>
-        <a href="{% url 'product-list' %}Sport">
-            <div>
-                <span>Sport</span>
-                <img style="margin: 1.33rem 0 0 0.5rem" width="23" height="23" src="{% static '/img/home/category-icons/sport.png' %}">
-            </div>
-        </a>
-    </div>
-</div> -->
+</div>
 {% endblock %}
