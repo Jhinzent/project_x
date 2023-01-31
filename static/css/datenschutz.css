@@ -15,7 +15,7 @@ h1 {
 #content {
     margin-left: 28%;
     margin-right: 28%;
-    height: 120vh;
+    height: max-content;
 
     padding: 1%;
 
