@@ -4,67 +4,69 @@
 {% load static %}
 
 {% block css %}
-    <link rel="stylesheet" href="{% static '/css/chat.css' %}" type="text/css">
-    <link rel="stylesheet" href="{% static '/css/chat/inbox.css' %}" type="text/css">
+<link rel="stylesheet" href="{% static '/css/chat.css' %}" type="text/css">
+<link rel="stylesheet" href="{% static '/css/chat/inbox.css' %}" type="text/css">
 {% endblock %}
 
+<!-- Produkt hinzufügen Button -->
 {% block add-button %}
-    {% if user.is_authenticated %}
-    <!-- <a class="add-product-button" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Neues Produkt" href="{% url 'product-create' %}">+</a> -->
-    <a class="add-product-button" href="{% url 'product-create' %}">
-        <div>
-            <div class="background-container">
-                <div class="add-button-background"><b class="add-product-button-text">Produkt hinzufügen</b></div>
-            </div>
-            <div class="add-product-button-plus">+</div>
+{% if user.is_authenticated %}
+<a class="add-product-button" href="{% url 'product-create' %}">
+    <div>
+        <div class="background-container">
+            <div class="add-button-background"><b class="add-product-button-text">Produkt hinzufügen</b></div>
         </div>
-    </a>
-    {% else %}
-    <a class="add-product-button" href="{% url 'login' %}">
-        <div>
-            <div class="background-container">
-                <div class="add-button-background"><b class="add-product-button-text">Produkt hinzufügen</b></div>
-            </div>
-            <div class="add-product-button-plus">+</div>
+        <div class="add-product-button-plus">+</div>
+    </div>
+</a>
+{% else %}
+<a class="add-product-button" href="{% url 'login' %}">
+    <div>
+        <div class="background-container">
+            <div class="add-button-background"><b class="add-product-button-text">Produkt hinzufügen</b></div>
         </div>
-    </a>
-    {% endif %}
+        <div class="add-product-button-plus">+</div>
+    </div>
+</a>
+{% endif %}
 {% endblock %}
 
 {% block content %}
 <div id="background">
     <div class="container inbox-container">
         <div id="inner-container">
-        <div>
-            <h2>Deine Nachrichten</h2>
-        </div>
-        <div id="inbox-body">
-        <div>
-            <form method="GET" action="{% url 'create-thread' %}">
-                <button class="new-chat" type="submit"><span>Neuer Chat</span><span>+</span></button>
-            </form>
-        </div>
-            <div class="chats-container mb-3">
-                {% for thread in threads.all %}
-                <a href="{% url 'thread' thread.pk %}" class="shadow-sm chats">
-                    <!-- je nachdem, ob der eingeloggte User Empfänger oder Sender des Threads ist, wird entweder dessen Name oder der andere angezeigt  -->
-                    {% if thread.receiver == request.user %}
+            <div>
+                <h2>Deine Nachrichten</h2>
+            </div>
+            <div id="inbox-body">
+                <!-- Neuer Chat Button -->
+                <div>
+                    <form method="GET" action="{% url 'create-thread' %}">
+                        <button class="new-chat" type="submit"><span>Neuer Chat</span><span>+</span></button>
+                    </form>
+                </div>
+                <!-- Chat Liste -->
+                <div class="chats-container mb-3">
+                    {% for thread in threads.all %}
+                    <a href="{% url 'thread' thread.pk %}" class="shadow-sm chats">
+                        <!-- je nachdem, ob der eingeloggte User Empfänger oder Sender des Threads ist, wird entweder dessen Name oder der andere angezeigt  -->
+                        {% if thread.receiver == request.user %}
                         <img class="profile-picture" src="{{ thread.user.profile_picture.url }}">
                         <div>
                             <h5>{{ thread.user.username }}</h5>
                             <p>{{ last_messages|hash:thread.pk }}</p>
                         </div>
-                    {% else %}
+                        {% else %}
                         <img class="profile-picture" src="{{ thread.receiver.profile_picture.url }}">
                         <div>
                             <h5>{{ thread.receiver.username }}</h5>
                             <p>{{ last_messages|hash:thread.pk }}</p>
                         </div>
-                    {% endif %}
-                </a>
-                {% endfor %}
+                        {% endif %}
+                    </a>
+                    {% endfor %}
+                </div>
             </div>
-        </div>
         </div>
     </div>
 </div>
