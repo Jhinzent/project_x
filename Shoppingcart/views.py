@@ -124,6 +124,11 @@ def pay(request):
         # Delete the shopping cart
         ShoppingCart.objects.get(myuser=myuser).delete()
 
+    else:
+        if shopping_cart:
+            # shopping_cart = shopping_cart.first()
+            shopping_cart_is_empty = False
+
     # Create context for the template
     context = {'shopping_cart_is_empty': shopping_cart_is_empty,
                'total': total,
