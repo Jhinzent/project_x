@@ -20,7 +20,7 @@ from .forms import MySignUpForm, MyUserEditForm, CommentForm
 from .models import MyUser, Comment
 from django.utils.translation import gettext as _
 
-# @authors: Maren Krumbein
+# @authors: Sandra, Laura, Maren
 
 
 #Sandra
@@ -40,7 +40,7 @@ def signup(request):
         'validation_error': get_pw_validation_error()
     })
 
- # Sandra
+# Maren
 def get_pw_validation_error():
     return _(
         "Dein Passwort muss mindestens acht Buchstaben haben und darf nicht nur aus Zahlen bestehen. Es darf deinem "
@@ -86,7 +86,7 @@ def my_user_list_view(request):
     context = {'users': users, 'filter': myFilter}
     return render(request, template_name, context)
 
- # Sandra
+ # Sandra, Maren
 def myuser_detail(request, **kwargs):
     myuser_id = kwargs['pk']
     myuser = MyUser.objects.get(id=myuser_id)
@@ -156,5 +156,5 @@ def vote(request, pk: str, up_or_down: str):
     return redirect('myuser-detail', pk=userprofile_id)
 
 # Laura
-def datenschutz(request):
-    return render(request, 'datenschutz.html', {})
+def agb(request):
+    return render(request, 'agb.html', {})
