@@ -1,3 +1,4 @@
+<!-- @author: Maren, Elian -->
 {% extends 'base.html' %}
 {% load hash %}
 {% load static %}
@@ -46,6 +47,7 @@
             <div class="chats-container mb-3">
                 {% for thread in threads.all %}
                 <a href="{% url 'thread' thread.pk %}" class="shadow-sm chats">
+                    <!-- je nachdem, ob der eingeloggte User Empfänger oder Sender des Threads ist, wird entweder dessen Name oder der andere angezeigt  -->
                     {% if thread.receiver == request.user %}
                         <img class="profile-picture" src="{{ thread.user.profile_picture.url }}">
                         <div>

@@ -43,7 +43,7 @@ class MyUser(AbstractUser): #Sandra
             self.save()
 
 
-class Comment(models.Model): # Phillipp
+class Comment(models.Model): # Phillipp, Maren
     text = models.TextField(max_length=500)
     timestamp = models.DateTimeField(auto_now_add=True)
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='%(class)s_author')
@@ -111,7 +111,7 @@ class Comment(models.Model): # Phillipp
         return self.get_comment_prefix() + ' (' + self.author.username + ' / ' + str(self.timestamp) + ')'
 
 
-class Vote(models.Model): # Laura
+class Vote(models.Model): # Laura, Maren
     VOTE_TYPES = [
         ('U', 'up'),
         ('D', 'down'),

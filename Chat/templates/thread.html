@@ -1,3 +1,4 @@
+<!-- @author: Maren, Elian -->
 {% extends 'base.html' %}
 {% load static %}
 
@@ -15,6 +16,7 @@
     </div>
     <div class="">
             <div id="head">
+                <!-- je nachdem, ob der eingeloggte User Empfänger oder Sender des Threads ist, wird entweder dessen Name und Profilphoto oder der des anderen Users angezeigt  -->
                 {% if thread.receiver == request.user %}
                         <a href="{% url 'myuser-detail' thread.user.id %}">
                             <div class="user-info">
@@ -33,7 +35,7 @@
             </div>
         {% if message_list.all.count == 0 %}
             <div>
-                <p class="empty-text">Noch keine Nachrichten</p>
+                <p class="empty-text" style="margin-top: 30px">Noch keine Nachrichten</p>
             </div>
         {% endif %}
             <div id="message-container">

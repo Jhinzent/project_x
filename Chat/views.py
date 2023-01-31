@@ -5,7 +5,7 @@ from Chat.forms import ThreadForm, MessageForm
 from Chat.models import ThreadModel, MessageModel
 from Useradmin.models import MyUser
 
-# @author: Maren Krumbein
+# @authors: Maren, Laura, Sandra
 
 # Maren
 # View zum Erstellen eines Threads (=Chatverlauf) zwischen zwei Usern
@@ -67,26 +67,6 @@ class ListThreads(View):
                     last_message = last_message[0:100] + "..."
 
             last_messages[thread_pk] = last_message
-            #last_message = MessageModel(
-            #     thread=thread,
-            #     sender_user=request.user,
-            #     receiver_user=thread.receiver,
-            #     body="")
-            #
-            # message_list = MessageModel.objects.filter(thread__pk__contains=thread_pk)
-            #
-            # for message in message_list:
-            #     if not message:
-            #         print('no message')
-            #         last_message.save()
-            #         last_message = last_message.body
-            #
-            #     else:
-            #         last_message = message_list.last().body
-            #         if len(last_message) > 100:
-            #             last_message = last_message[0:100] + "..."
-            #
-            # last_messages[thread_pk] = last_message
 
         context = {
             'threads': threads,

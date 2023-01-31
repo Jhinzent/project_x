@@ -44,8 +44,7 @@ urlpatterns = [
     path('products/', include('Products.urls')),
     path('shoppingcart/', include('Shoppingcart.urls')),
     path('inbox/', include('Chat.urls')),
-    path('favicon.ico', RedirectView.as_view(url=staticfiles_storage.url('favicon.ico'))
-         )
+    path('favicon.ico', RedirectView.as_view(url=staticfiles_storage.url('favicon.ico')))
 ]
 
 if settings.DEBUG:

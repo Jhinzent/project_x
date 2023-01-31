@@ -8,5 +8,5 @@ urlpatterns = [
     path('show/<int:pk>/', views.myuser_detail, name='myuser-detail'),
     path('edit/myuser/<int:pk>/', views.myuser_edit, name='myuser-edit'),
     path('show/<int:pk>/vote/<str:up_or_down>/', views.vote, name='myuser-comment-vote'),
-    path('datenschutz/', views.datenschutz, name='datenschutz')
+    path('agb/', views.agb, name='agb')
 ]
