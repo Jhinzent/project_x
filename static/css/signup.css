@@ -133,3 +133,9 @@
 
     background-image:url("../img/backgroundGrayDark.png");
 }
+
+/* Pflichtfeld Text*/
+
+.requiredText{
+    color: #868686;
+}

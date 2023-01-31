@@ -27,6 +27,7 @@
                     {% csrf_token %}
                     <div id="signupInputDiv">
                         <div class='error'>{{form.errors.username}}</div>
+                        <small class="requiredText">Pflichtfeld *</small><br>
                         <label for="id_username">Benutzername *</label>
                         {{ form.username }}
                         <!-- Info Anzeige -->
