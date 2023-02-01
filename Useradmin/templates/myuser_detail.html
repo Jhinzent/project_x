@@ -76,7 +76,7 @@
                 <div id="commentScrollContainer">
                     {% for comment in comments %}
                     <!-- Anpassung von Kommentarfarbe je nach User: eigenes Profil/eigener Kommentar -> ausgegraut, es kann nicht gevotet werden -->
-                    {% if user.id == comment.author.id %}
+                    {% if user.id == comment.author.id or that_one_user.id == user.id %}
                         <div id="commentOneUser">
                             <!-- Kommentar Infos -->
                             <b style="color: darkgreen">{{ comment.author.username }} an dem {{ comment.timestamp }}</b><br>

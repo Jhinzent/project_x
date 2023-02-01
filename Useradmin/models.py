@@ -85,17 +85,10 @@ class Comment(models.Model): # Phillipp, Maren
             print('nothing needed')
             # Vote.objects.filter(author=myuser, comment=self, up_or_down=U_or_D, userprofile=self.userprofile).delete()
         else:
-            #U_or_D2 = 'D'
-            #if up_or_down == 'down':
-            #    U_or_D2 = 'U'
-            #Vote.objects.filter(author=myuser, comment=self, up_or_down=U_or_D2, userprofile=self.userprofile).delete()
-            print('username', myuser.username)
-            print('comment id', self.id)
-            print('userprofile points:', self.userprofile.points)
             if U_or_D == 'U':
-                self.userprofile.points += 1
-                self.userprofile.save()
-                print('userprofile points new:', self.userprofile.points)
+                self.author.points += 1
+                self.author.save()
+
             vote = Vote.objects.create(up_or_down=U_or_D,
                                        author=myuser,
                                        comment=self,
