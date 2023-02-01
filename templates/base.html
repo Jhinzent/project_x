@@ -19,144 +19,205 @@
     <title>{% block title %}Memory Market{% endblock %}</title>
 </head>
 
+<!-- Author: Vinzent, Elian -->
+
 <body>
 {% block add-button %}{% endblock %}
-{% if user.is_authenticated %}
-    <div id="currency">
-        <img src="/static/img/currencyBackground.png" alt="currency Background" height="170px" width="170px">
-        <div><img src="/static/img/coin.png" alt="coin" height="50px" width="50px"></div>
-        <div><span class="amount me-2">{{ user.points }}</span></div>
-    </div>
-{% endif %}
-    <nav class="mainnav navbar navbar-dark bg-dark flex-nowrap pb-0">
-  <div class="container-fluid flex-nowrap">
-    <div class="d-flex flex-nowrap flex-grow-0 w-100" id="navbarSupportedContent">
-        <a class="navbar-brand logo" href="{% url 'home' %}"><img id="logo" src="{% static '/img/home/logo.png' %}"></a>
-        <form class="d-flex flex-nowrap pe-4" role="search" method="get" action="{% url "product-list" %}">
-          <div class="input-group flex-nowrap" >
-              <input class="form-control form-rounded shadow-none" type="text" placeholder="Suche nach Artikeln..." aria-label="Search"
-                aria-describedby="button-addon2" name="searched">
-              <button class="btn bg-white form-rounded" type="submit" id="button-addon2"><i
-                class="fa-solid fa-magnifying-glass" name="suchbutton"></i></button>
-          </div>
-        </form>
-        <ul class="navbar-nav flex-row flex-nowrap float-end mb-2 mb-lg-0">
-            {% if user.is_authenticated %}
-            <li id="logincontainer" class="nav-item">
-              <a id="loginbtn" class="form-rounded" href="{% url 'logout' %}">Ausloggen</a>
-            </li>
-            {% else %}
-            <li id="logincontainer" class="nav-item">
-                <a id="loginbtn" class="form-rounded" href="{% url 'login' %}">Einloggen</a>
-            </li>
-            {% endif %}
-            {% if user.is_authenticated %}
-          <li class="nav-item" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Nachrichten">
-          <a class="nav-link" href="{% url 'list-threads' %}"><i class="fa-solid fa-message fa-lg mx-2"></i></a>
-          {% endif %}
-        </li>
-            {% if user.is_authenticated %}
-        <li class="nav-item" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Profil">
-            <a class="nav-link" href="{% url 'myuser-detail' user.id %}"><i class="fa-solid fa-user fa-lg mx-2"></i></a>
-        </li>
-            {% endif %}
-            {% if user.is_authenticated %}
-        <li id="warenkorb" class="nav-item me-5" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Warenkorb">
-          <a class="nav-link" href="{% url 'shopping-cart-show' %}"><i class="fa-solid fa-cart-shopping fa-lg"></i>
-            
 
-                {% if request.user.count_shopping_cart_items >= 1 %}
-            <span>{{ request.user.count_shopping_cart_items }}</span>
+<!-- Währung Anzeige, wenn eingeloggt -->
+{% if user.is_authenticated %}
+<div id="currency">
+    <img src="/static/img/currencyBackground.png" alt="currency Background" height="170px" width="170px">
+    <div><img src="/static/img/coin.png" alt="coin" height="50px" width="50px"></div>
+    <div><span class="amount me-2">{{ user.points }}</span></div>
+</div>
+{% endif %}
+
+<!-- Navbar -->
+<nav class="mainnav navbar navbar-dark bg-dark flex-nowrap pb-0">
+    <div class="container-fluid flex-nowrap">
+        <div class="d-flex flex-nowrap flex-grow-0 w-100" id="navbarSupportedContent">
+            <!-- Logo -->
+            <a class="navbar-brand logo" href="{% url 'home' %}"><img id="logo" src="{% static '/img/home/logo.png' %}"></a>
+            <!-- Suchfeld -->
+            <form class="d-flex flex-nowrap pe-4" role="search" method="get" action="{% url " product-list
+            " %}">
+            <div class="input-group flex-nowrap">
+                <input class="form-control form-rounded shadow-none" type="text" placeholder="Suche nach Artikeln..."
+                       aria-label="Search"
+                       aria-describedby="button-addon2" name="searched">
+                <button class="btn bg-white form-rounded" type="submit" id="button-addon2"><i
+                        class="fa-solid fa-magnifying-glass" name="suchbutton"></i></button>
+            </div>
+            </form>
+            <ul class="navbar-nav flex-row flex-nowrap float-end mb-2 mb-lg-0">
+                <!-- Login / Logout Button -->
+                {% if user.is_authenticated %}
+                <li id="logincontainer" class="nav-item">
+                    <a id="loginbtn" class="form-rounded" href="{% url 'logout' %}">Ausloggen</a>
+                </li>
+                {% else %}
+                <li id="logincontainer" class="nav-item">
+                    <a id="loginbtn" class="form-rounded" href="{% url 'login' %}">Einloggen</a>
+                </li>
                 {% endif %}
-              {% endif %}
-          </a>
-        </li>
-      </ul>
+                <!-- Nachrichten -->
+                {% if user.is_authenticated %}
+                <li class="nav-item" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Nachrichten">
+                    <a class="nav-link" href="{% url 'list-threads' %}"><i
+                            class="fa-solid fa-message fa-lg mx-2"></i></a>
+                    {% endif %}
+                </li>
+                <!-- Profil -->
+                {% if user.is_authenticated %}
+                <li class="nav-item" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Profil">
+                    <a class="nav-link" href="{% url 'myuser-detail' user.id %}"><i
+                            class="fa-solid fa-user fa-lg mx-2"></i></a>
+                </li>
+                {% endif %}
+                <!-- Warenkorb -->
+                {% if user.is_authenticated %}
+                <li id="warenkorb" class="nav-item me-5" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                    data-bs-title="Warenkorb">
+                    <a class="nav-link" href="{% url 'shopping-cart-show' %}"><i
+                            class="fa-solid fa-cart-shopping fa-lg"></i>
+
+
+                        {% if request.user.count_shopping_cart_items >= 1 %}
+                        <span>{{ request.user.count_shopping_cart_items }}</span>
+                        {% endif %}
+                        {% endif %}
+                    </a>
+                </li>
+            </ul>
+        </div>
     </div>
-  </div>
 </nav>
+
+<!-- Kategorien-Leiste -->
 <nav id="category-nav" class="navbar navbar-dark bg-dark flex-nowrap py-0">
-  <div class="container-fluid flex-nowrap">
-    <div class="d-flex flex-nowrap flex-grow-0 w-100">
-      <ul id="category-ul" class="navbar-nav d-flex justify-content-evenly flex-row flex-nowrap w-75 mx-auto float-end mb-2 mb-lg-0">
-          <li class="nav-item">
-              <div class="dropdown">
-          <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button onclick="location.href='{% url 'product-list' %}Kleidung andsign Accessoires'" class="dropbtn">Kleidung & Accessoires</button></a>
-              <div class="dropdown-content">
-                  <a href="{% url 'product-list' %}Beauty andsign Gesundheit">Beauty & Gesundheit</a>
-                  <a href="{% url 'product-list' %}Uhren andsign Schmuck">Uhren & Schmuck</a>
-              </div>
-              </div>
-        </li>
-          <li class="divider-container"><div class="divider"></div></li>
-          <li class="nav-item">
-              <div class="dropdown">
-          <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button onclick="location.href='{% url 'product-list' %}Sammeln andsign Seltenes'" class="dropbtn">Sammeln & Seltenes</button></a>
-              <div class="dropdown-content">
-                  <a href="{% url 'product-list' %}Briefmarken">Briefmarken</a>
-                  <a href="{% url 'product-list' %}Münzen">Münzen</a>
-              </div>
-              </div>
-        </li>
-          <li><div class="divider"></div></li>
-          <li class="nav-item">
-              <div class="dropdown">
-          <a class="nav-link" href="{% url 'product-list' %}Elektronik" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button onclick="location.href='{% url 'product-list' %}Elektronik'" class="dropbtn">Elektronik</button></a>
-              <div class="dropdown-content">
-                  <a href="{% url 'product-list' %}Computer, Tablets andsign Netzwerk">Computer, Tablets & Netzwerk</a>
-                  <a href="{% url 'product-list' %}Filme andsign Serien">Filme & Serien</a>
-                  <a href="{% url 'product-list' %}Foto andsign Camcorder">Foto & Camcorder</a>
-                  <a href="{% url 'product-list' %}Handy andsign Kommunikation">Handy & Kommunikation</a>
-                  <a href="{% url 'product-list' %}Musik">Musik</a>
-                  <a href="{% url 'product-list' %}PC- andsign Videospiele">PC- & Videospiele</a>
-                  <a href="{% url 'product-list' %}TV, Video andsign Audio">TV, Video & Audio</a>
-              </div>
-              </div>
-        </li>
-          <li><div class="divider"></div></li>
-          <li class="nav-item">
-              <div class="dropdown">
-          <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button onclick="location.href='{% url 'product-list' %}Haus andsign Garten'" class="dropbtn">Haus & Garten</button></a>
-              <div class="dropdown-content">
-                  <a href="{% url 'product-list' %}Garten andsign Terasse">Garten & Terasse</a>
-                  <a href="{% url 'product-list' %}Haushaltsgeräte">Haushaltsgeräte</a>
-                  <a href="{% url 'product-list' %}Haustierbedarf">Haustierbedarf</a>
-                  <a href="{% url 'product-list' %}Möbel andsign Wohnen">Möbel & Wohnen</a>
-              </div>
-              </div>
-        </li>
-          <li><div class="divider"></div></li>
-          <li class="nav-item">
-              <div class="dropdown">
-          <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button onclick="location.href='{% url 'product-list' %}Business andsign Industrie'" class="dropbtn">Business & Industrie</button></a>
-              <div class="dropdown-content">
-                  <a href="{% url 'product-list' %}Büro andsign Schreibwaren">Büro & Schreibwaren</a>
-                  <a href="{% url 'product-list' %}Heimwerk">Heimwerk</a>
-              </div>
-              </div>
-        </li>
-          <li><div class="divider"></div></li>
-          <li class="nav-item">
-              <div class="dropdown">
-          <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><button onclick="location.href='{% url 'product-list' %}Sonstiges'" class="dropbtn">Sonstiges</button></a>
-              <div class="dropdown-content">
-                  <a href="{% url 'product-list' %}Baby">Baby</a>
-                  <a href="{% url 'product-list' %}Fahrzeug">Fahrzeug</a>
-                  <a href="{% url 'product-list' %}Bastel- andsign Künstlerbedarf">Bastel- & Künstlerbedarf</a>
-                  <a href="{% url 'product-list' %}Bücher andsign Zeitschriften">Bücher & Zeitschriften</a>
-                  <a href="{% url 'product-list' %}Feinschmecker">Feinschmecker</a>
-                  <a href="{% url 'product-list' %}Spielzeug">Spielzeug</a>
-                  <a href="{% url 'product-list' %}Reisen">Reisen</a>
-                  <a href="{% url 'product-list' %}Sport">Sport</a>
-                  <a href="{% url 'product-list' %}Tickets">Tickets</a>
-              </div>
-              </div>
-        </li>
-      </ul>
+    <div class="container-fluid flex-nowrap">
+        <div class="d-flex flex-nowrap flex-grow-0 w-100">
+            <ul id="category-ul"
+                class="navbar-nav d-flex justify-content-evenly flex-row flex-nowrap w-75 mx-auto float-end mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <div class="dropdown">
+                        <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <button onclick="location.href='{% url 'product-list' %}Kleidung andsign Accessoires'"
+                                    class="dropbtn">Kleidung & Accessoires
+                            </button>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="{% url 'product-list' %}Beauty andsign Gesundheit">Beauty & Gesundheit</a>
+                            <a href="{% url 'product-list' %}Uhren andsign Schmuck">Uhren & Schmuck</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="divider-container">
+                    <div class="divider"></div>
+                </li>
+                <li class="nav-item">
+                    <div class="dropdown">
+                        <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <button onclick="location.href='{% url 'product-list' %}Sammeln andsign Seltenes'"
+                                    class="dropbtn">Sammeln & Seltenes
+                            </button>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="{% url 'product-list' %}Briefmarken">Briefmarken</a>
+                            <a href="{% url 'product-list' %}Münzen">Münzen</a>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="divider"></div>
+                </li>
+                <li class="nav-item">
+                    <div class="dropdown">
+                        <a class="nav-link" href="{% url 'product-list' %}Elektronik" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            <button onclick="location.href='{% url 'product-list' %}Elektronik'" class="dropbtn">
+                                Elektronik
+                            </button>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="{% url 'product-list' %}Computer, Tablets andsign Netzwerk">Computer, Tablets &
+                                Netzwerk</a>
+                            <a href="{% url 'product-list' %}Filme andsign Serien">Filme & Serien</a>
+                            <a href="{% url 'product-list' %}Foto andsign Camcorder">Foto & Camcorder</a>
+                            <a href="{% url 'product-list' %}Handy andsign Kommunikation">Handy & Kommunikation</a>
+                            <a href="{% url 'product-list' %}Musik">Musik</a>
+                            <a href="{% url 'product-list' %}PC- andsign Videospiele">PC- & Videospiele</a>
+                            <a href="{% url 'product-list' %}TV, Video andsign Audio">TV, Video & Audio</a>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="divider"></div>
+                </li>
+                <li class="nav-item">
+                    <div class="dropdown">
+                        <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <button onclick="location.href='{% url 'product-list' %}Haus andsign Garten'"
+                                    class="dropbtn">Haus & Garten
+                            </button>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="{% url 'product-list' %}Garten andsign Terasse">Garten & Terasse</a>
+                            <a href="{% url 'product-list' %}Haushaltsgeräte">Haushaltsgeräte</a>
+                            <a href="{% url 'product-list' %}Haustierbedarf">Haustierbedarf</a>
+                            <a href="{% url 'product-list' %}Möbel andsign Wohnen">Möbel & Wohnen</a>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="divider"></div>
+                </li>
+                <li class="nav-item">
+                    <div class="dropdown">
+                        <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <button onclick="location.href='{% url 'product-list' %}Business andsign Industrie'"
+                                    class="dropbtn">Business & Industrie
+                            </button>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="{% url 'product-list' %}Büro andsign Schreibwaren">Büro & Schreibwaren</a>
+                            <a href="{% url 'product-list' %}Heimwerk">Heimwerk</a>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="divider"></div>
+                </li>
+                <li class="nav-item">
+                    <div class="dropdown">
+                        <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <button onclick="location.href='{% url 'product-list' %}Sonstiges'" class="dropbtn">
+                                Sonstiges
+                            </button>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="{% url 'product-list' %}Baby">Baby</a>
+                            <a href="{% url 'product-list' %}Fahrzeug">Fahrzeug</a>
+                            <a href="{% url 'product-list' %}Bastel- andsign Künstlerbedarf">Bastel- &
+                                Künstlerbedarf</a>
+                            <a href="{% url 'product-list' %}Bücher andsign Zeitschriften">Bücher & Zeitschriften</a>
+                            <a href="{% url 'product-list' %}Feinschmecker">Feinschmecker</a>
+                            <a href="{% url 'product-list' %}Spielzeug">Spielzeug</a>
+                            <a href="{% url 'product-list' %}Reisen">Reisen</a>
+                            <a href="{% url 'product-list' %}Sport">Sport</a>
+                            <a href="{% url 'product-list' %}Tickets">Tickets</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
     </div>
-  </div>
 </nav>
-    {% block content %}Base Block{% endblock %}
+
+<!-- Inhalt -->
+{% block content %}Base Block{% endblock %}
+
 <footer>
 <div class="footer">
 <div class="row">
@@ -171,13 +232,13 @@
     <span>
         Copyright © 2021 - All rights reserved
     </span>
-</div>
-</div>
+        </div>
+    </div>
 </footer>
 <script type="text/javascript" src="//code.jquery.com/jquery-1.11.0.min.js"></script>
 <script type="text/javascript" src="//code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
 <script type="text/javascript" src="{% static '/css/slick/slick.min.js' %}"></script>
-  <script type="text/javascript">
+<script type="text/javascript">
     $(document).ready(function () {
       $('.product-slider').slick({
         infinite: false,
@@ -187,11 +248,13 @@
         slidesToScroll: 2
       });
     });
-  </script>
+
+</script>
 <script type="text/javascript">
     const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
     const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
-  </script>
+
+</script>
 </body>
 
 </html>
