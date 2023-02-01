@@ -40,8 +40,7 @@
             <!-- Logo -->
             <a class="navbar-brand logo" href="{% url 'home' %}"><img id="logo" src="{% static '/img/home/logo.png' %}"></a>
             <!-- Suchfeld -->
-            <form class="d-flex flex-nowrap pe-4" role="search" method="get" action="{% url " product-list
-            " %}">
+            <form class="d-flex flex-nowrap pe-4" role="search" method="get" action="{% url 'product-list' %}">
             <div class="input-group flex-nowrap">
                 <input class="form-control form-rounded shadow-none" type="text" placeholder="Suche nach Artikeln..."
                        aria-label="Search"
@@ -66,8 +65,8 @@
                 <li class="nav-item" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Nachrichten">
                     <a class="nav-link" href="{% url 'list-threads' %}"><i
                             class="fa-solid fa-message fa-lg mx-2"></i></a>
-                    {% endif %}
                 </li>
+                {% endif %}
                 <!-- Profil -->
                 {% if user.is_authenticated %}
                 <li class="nav-item" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Profil">
@@ -82,13 +81,12 @@
                     <a class="nav-link" href="{% url 'shopping-cart-show' %}"><i
                             class="fa-solid fa-cart-shopping fa-lg"></i>
 
-
                         {% if request.user.count_shopping_cart_items >= 1 %}
                         <span>{{ request.user.count_shopping_cart_items }}</span>
                         {% endif %}
-                        {% endif %}
                     </a>
                 </li>
+                {% endif %}
             </ul>
         </div>
     </div>
