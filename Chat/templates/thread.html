@@ -37,15 +37,11 @@
                 </div>
                 {% if message_list.all.count == 0 %}
                 <div>
-                    <p class="empty-text">Noch keine Nachrichten</p>
+                    <p class="empty-text" style="margin-top: 30px">Noch keine Nachrichten</p>
                 </div>
                 {% endif %}
             </div>
-        {% if message_list.all.count == 0 %}
-            <div>
-                <p class="empty-text" style="margin-top: 30px">Noch keine Nachrichten</p>
-            </div>
-        {% endif %}
+
             <!-- Chat Body -->
             <div id="message-container">
                 {% for message in message_list %}
