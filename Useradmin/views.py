@@ -110,8 +110,8 @@ def myuser_detail(request, **kwargs):
     if ThreadModel.objects.filter(user=request.user, receiver=myuser).exists():
         thread = ThreadModel.objects.filter(user=request.user, receiver=myuser)[0]
     else:
-        thread = ThreadModel(user=request.user, receiver=myuser)
-        thread.save()
+        thread = ThreadModel.objects.create(user=request.user, receiver=myuser)
+        #thread.save()
 
     context = {'that_one_user': myuser,
                'comments': comments,
